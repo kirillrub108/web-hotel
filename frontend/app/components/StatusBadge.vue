@@ -10,17 +10,21 @@ defineProps<{ status: DisplayStatus }>()
 
 <style scoped>
 .status {
-  display: inline-block;
-  padding: 3px 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 4px 11px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.78rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .status--pending {
-  background: var(--surface-warm);
-  color: var(--accent-dark);
+  border-color: #eadfbd;
+  background: #f7f1df;
+  color: #826522;
 }
 
 .status--confirmed,

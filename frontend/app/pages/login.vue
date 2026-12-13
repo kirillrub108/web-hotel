@@ -35,7 +35,7 @@ useHead({ title: 'Вход — Kivana' })
 </script>
 
 <template>
-  <section class="section">
+  <section class="section auth-section">
     <div class="container">
       <form class="card form-card" @submit.prevent="submit">
         <h1>Вход</h1>

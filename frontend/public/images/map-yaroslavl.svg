@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700" role="img" aria-label="Схема расположения гостиницы у Волжской набережной">
+  <defs>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8c9bd"/><stop offset="1" stop-color="#729f91"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#153c2b" flood-opacity=".22"/></filter>
+    <pattern id="blocks" width="170" height="130" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)"><rect width="170" height="130" fill="#e7ede2"/><rect x="18" y="16" width="105" height="70" rx="12" fill="#f8f8ef"/><path d="M0 108h170M145 0v130" stroke="#d2ddcf" stroke-width="10"/></pattern>
+  </defs>
+  <rect width="1200" height="700" fill="#e8eee3"/>
+  <rect width="1200" height="700" fill="url(#blocks)"/>
+  <path d="M-80 65C180 170 170 350 415 405S850 330 1280 590" stroke="#f8f8ef" stroke-width="188" fill="none"/>
+  <path d="M-80 65C180 170 170 350 415 405S850 330 1280 590" stroke="url(#river)" stroke-width="152" fill="none"/>
+  <path d="M-80 65C180 170 170 350 415 405S850 330 1280 590" stroke="#d5e6dc" stroke-width="3" stroke-dasharray="30 32" fill="none" opacity=".7"/>
+  <path d="M65 0q145 230 410 282t440 350M270 0q40 168 238 242M0 518q245-88 460-25t395 207M720 0q-45 180 30 310t230 390" stroke="#fff" stroke-width="17" fill="none"/>
+  <path d="M65 0q145 230 410 282t440 350M270 0q40 168 238 242M0 518q245-88 460-25t395 207M720 0q-45 180 30 310t230 390" stroke="#c8d5c7" stroke-width="2" fill="none"/>
+  <g fill="#9db693"><circle cx="820" cy="135" r="58"/><circle cx="890" cy="170" r="42"/><circle cx="765" cy="188" r="38"/><circle cx="165" cy="540" r="48"/><circle cx="230" cy="570" r="34"/></g>
+  <path d="M835 235q-90 65-160 42t-142 22" stroke="#287553" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 18" fill="none"/>
+  <g transform="translate(555 180)" filter="url(#shadow)">
+    <path d="M0 0a74 74 0 0 1 148 0c0 62-74 130-74 130S0 62 0 0Z" fill="#174f38"/>
+    <circle cx="74" cy="72" r="45" fill="#f7f8ee"/>
+    <path d="M45 88V51l29-20 29 20v37Z" fill="#c9e6a7"/>
+    <path d="M67 88V64h14v24M41 52h66" stroke="#174f38" stroke-width="5" fill="none"/>
+  </g>
+  <g transform="translate(920 405)">
+    <rect width="210" height="60" rx="30" fill="#fff" opacity=".95"/>
+    <circle cx="32" cy="30" r="9" fill="#287553"/>
+    <text x="54" y="37" fill="#315443" font-family="Arial, sans-serif" font-size="21" font-weight="600">Волжская наб.</text>
+  </g>
+  <g transform="translate(70 70)">
+    <rect width="170" height="56" rx="28" fill="#fff" opacity=".92"/>
+    <path d="M27 33q8-17 16 0M35 16v20" stroke="#678875" stroke-width="3" fill="none"/>
+    <text x="56" y="36" fill="#567262" font-family="Arial, sans-serif" font-size="19">река Волга</text>
+  </g>
+</svg>

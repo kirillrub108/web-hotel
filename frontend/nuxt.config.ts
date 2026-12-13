@@ -15,8 +15,13 @@ export default defineNuxtConfig({
         // viewport-fit=cover включает env(safe-area-inset-*) для липких элементов на устройствах с вырезом.
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'Гостиница Kivana в центре Ярославля: номера от эконома до апартаментов, завтрак, парковка.' },
+        { name: 'theme-color', content: '#103e2d' },
       ],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'preload', href: '/fonts/manrope-400.ttf', as: 'font', type: 'font/ttf', crossorigin: 'anonymous' },
+        { rel: 'preload', href: '/fonts/manrope-700.ttf', as: 'font', type: 'font/ttf', crossorigin: 'anonymous' },
+      ],
     },
   },
   runtimeConfig: {

@@ -28,7 +28,7 @@ useHead({ title: 'Регистрация — Kivana' })
 </script>
 
 <template>
-  <section class="section">
+  <section class="section auth-section">
     <div class="container">
       <div v-if="sentTo" class="card form-card">
         <h1>Проверьте почту</h1>
