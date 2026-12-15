@@ -8,8 +8,11 @@ PNG -> report/assets/screens/, видимый текст каждой стран
 Каждый кадр проверяется до сохранения: страница загрузилась, нужный текст виден, это не страница ошибки Nuxt,
 списки не пустые, картинка не однотонная. Любое расхождение — исключение и ненулевой код выхода.
 
-Сценарий меняет данные: регистрирует гостью Елену Смирнову (только при первом запуске), создаёт заявку Анны (с комментарием -> на разборе),
-которую затем подтверждает администратор. Поэтому повторный запуск каждый раз берёт новые свободные даты.
+Сценарий меняет данные: при каждом полном прогоне регистрирует гостью Елену Смирнову с уникальным демо-адресом,
+создаёт заявку Анны (с комментарием -> на разборе), которую затем подтверждает администратор. Если у Анны нет
+подтверждённой брони, для демонстрации заказа услуг создаёт её через API. Для расчёта со скидкой создаёт общую
+акцию с уникальным кодом. Повторный запуск каждый раз берёт новые свободные даты и заново снимает все кадры, включая
+регистрацию и подтверждение почты.
 """
 
 import argparse
@@ -34,7 +37,7 @@ TEXT = ROOT / "report" / "build" / "screens_text"
 VIEWPORT = {"width": 1366, "height": 768}
 MSK = timezone(timedelta(hours=3))
 ANNA_COMMENT = "Приедем поздно, около 23:00. Пожалуйста, поставьте детскую кроватку."
-NEW_GUEST = ("Елена Смирнова", "elena.smirnova@demo.kivana.ru")  # гость, который регистрируется на сайте
+NEW_GUEST_NAME = "Елена Смирнова"  # гостья, которая регистрируется на сайте при каждом полном прогоне
 ANALOGS = [
     "https://azimuthotels.com/ru",
     "https://cosmosgroup.ru",
@@ -197,16 +200,25 @@ def capture_admin_only(browser: Browser) -> None:
 def capture_site(browser: Browser) -> None:
     c = creds()
 
-    # Администратор входит первым: через его API проверяем, зарегистрирована ли уже Елена (повторный запуск).
+    # Администратор входит первым: его сессия понадобится для кадров админки после сценариев гостя и клиента.
     m = new_page(browser)
     login(m, c["ADMIN_EMAIL"], c["ADMIN_PASSWORD"], "/admin")
-    full_name, new_email = NEW_GUEST
-    found = m.request.get(f"{SITE}/api/admin/clients", params={"search": new_email}).json()["total"]
+    full_name = NEW_GUEST_NAME
+    new_email = f"elena.smirnova.{datetime.now(MSK):%Y%m%d%H%M%S}@demo.kivana.ru"
+    report_promo = f"REPORT-{datetime.now(MSK):%y%m%d%H%M%S}"
+    r = m.request.post(f"{SITE}/api/admin/promos", data={
+        "code": report_promo, "title": "Скидка 10% от трёх ночей", "description": "Для всех гостей.",
+        "kind": "percent", "value": 10, "valid_from": datetime.now(MSK).date().isoformat(),
+        "valid_to": (datetime.now(MSK).date() + timedelta(days=90)).isoformat(),
+        "min_nights": 3, "room_id": None, "user_id": None,
+    })
+    if not r.ok:
+        raise ShotError(f"Не удалось создать акцию для скриншотов: {r.status} {r.text()[:300]}")
 
     # ---------- Гость ----------
     g = new_page(browser)
     go(g, "/")
-    shot(g, "01_home_guest", "Популярные номера", rows=".grid .room")
+    shot(g, "01_home_guest", "Номера для любого путешествия", rows=".grid .room")
     go(g, "/login")
     shot(g, "02_login", "Забыли пароль?")
 
@@ -216,15 +228,11 @@ def capture_site(browser: Browser) -> None:
     g.fill("#password", f"amber {secrets.token_hex(3)} river {secrets.token_hex(3)}")
     g.locator("input[type=checkbox]").check()
     shot(g, "03_register_filled", "Длина подходит.")
-    if found:
-        # Дубликат не создаём: форму не отправляем, 04 и 05 остаются от первого запуска.
-        print(f"skip 04_register_done, 05_verify_email: {new_email} уже зарегистрирована")
-    else:
-        g.get_by_role("button", name="Зарегистрироваться").click()
-        shot(g, "04_register_done", "Проверьте почту")
-        go(g, mail_link(new_email, "verify-email"))
-        g.get_by_role("button", name="Подтвердить email").click()
-        shot(g, "05_verify_email", "Email подтверждён")
+    g.get_by_role("button", name="Зарегистрироваться").click()
+    shot(g, "04_register_done", "Проверьте почту")
+    go(g, mail_link(new_email, "verify-email"))
+    g.get_by_role("button", name="Подтвердить email").click()
+    shot(g, "05_verify_email", "Email подтверждён")
 
     go(g, "/forgot-password")
     g.fill("#email", new_email)
@@ -236,13 +244,13 @@ def capture_site(browser: Browser) -> None:
     shot(g, "32_reset_password", "Сохранить пароль")
 
     go(g, "/services")
-    shot(g, "17_services", "Завтрак в номер", full=True, rows=".card")
+    shot(g, "17_services", "Завтрак в номер", full=True, rows=".service")
     go(g, "/contacts")
     shot(g, "18_contacts", "Контакты")
     go(g, "/privacy")
     shot(g, "30_privacy", "Обработка персональных данных")
     go(g, "/rooms/semeyny")
-    shot(g, "33_room_card_guest", "Войдите, чтобы забронировать")
+    shot(g, "33_room_card_guest", "Войти и забронировать")
     go(g, "/no-such-page")
     expect(g.get_by_text("Такой страницы нет")).to_be_visible()
     save(g, "34_error_404", full=False)
@@ -268,9 +276,11 @@ def capture_site(browser: Browser) -> None:
     a.fill("#guests", "3")
     a.fill("#phone", "+7 900 111-22-33")
     a.fill("#comment", ANNA_COMMENT)
-    if a.locator("#promo_offer option").count() > 1:
-        a.select_option("#promo_offer", index=1)
+    expect(a.locator(f"#promo_offer option[value='{report_promo}']")).to_have_count(1)
+    a.select_option("#promo_offer", value=report_promo)
     expect(a.locator(".booking__total")).to_be_visible()
+    expect(a.locator(".booking__quote")).to_contain_text("Скидка:")
+    expect(a.locator(".booking__total")).to_contain_text("18")
     shot(a, "10_booking_form_filled", "Итого:", full=True)
     a.locator(".booking__submit").click()
     shot(a, "11_booking_submitted", "Заявка отправлена")
@@ -282,8 +292,19 @@ def capture_site(browser: Browser) -> None:
 
     bookings = a.request.get(f"{SITE}/api/account/bookings").json()
     current = next((b for b in bookings if b["display_status"] == "in_stay"), None) or next(
-        b for b in sorted(bookings, key=lambda b: b["check_in"]) if b["display_status"] == "confirmed"
+        (b for b in sorted(bookings, key=lambda b: b["check_in"]) if b["display_status"] == "confirmed"), None
     )
+    if current is None:
+        service_check_in, service_check_out = free_window("standart", 2, 2, 21)
+        room = a.request.get(f"{SITE}/api/rooms/standart").json()
+        r = a.request.post(f"{SITE}/api/bookings", data={
+            "room_id": room["id"], "guest_name": "Анна Лебедева", "phone": "+7 900 111-22-33",
+            "check_in": service_check_in.isoformat(), "check_out": service_check_out.isoformat(),
+            "guests": 2, "comment": "",
+        })
+        if not r.ok or r.json()["status"] != "confirmed":
+            raise ShotError(f"Не удалось создать подтверждённую бронь Анны: {r.status} {r.text()[:300]}")
+        current = r.json()
     go(a, f"/account/bookings/{current['id']}")
     shot(a, "14_account_booking_detail", "История", full=True)
 
