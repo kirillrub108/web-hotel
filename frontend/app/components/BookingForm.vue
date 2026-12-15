@@ -243,6 +243,8 @@ async function submit(): Promise<void> {
 <style scoped>
 .booking {
   padding: var(--space-2);
+  border-color: var(--border);
+  box-shadow: none;
 }
 
 @media (min-width: 640px) {

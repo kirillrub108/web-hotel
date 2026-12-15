@@ -23,7 +23,7 @@ useHead({ title: 'Восстановление пароля — Kivana' })
 </script>
 
 <template>
-  <section class="section">
+  <section class="section auth-section">
     <div class="container">
       <div v-if="isSent" class="card form-card">
         <h1>Проверьте почту</h1>

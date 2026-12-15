@@ -77,7 +77,7 @@ ROOMS = [
         "capacity": 1,
         "area": 14,
         "amenities": ["Односпальная кровать", "Душ", "Письменный стол", "Wi-Fi", "Фен"],
-        "image": "/images/rooms/econom.svg",
+        "image": "/images/rooms/econom.avif",
         "is_available": True,
     },
     {
@@ -99,7 +99,7 @@ ROOMS = [
             "Wi-Fi",
             "Сейф",
         ],
-        "image": "/images/rooms/standart.svg",
+        "image": "/images/rooms/standart.avif",
         "is_available": True,
     },
     {
@@ -121,7 +121,7 @@ ROOMS = [
             "Кондиционер",
             "Wi-Fi",
         ],
-        "image": "/images/rooms/studiya.svg",
+        "image": "/images/rooms/studiya.avif",
         "is_available": True,
     },
     {
@@ -143,7 +143,7 @@ ROOMS = [
             "Кондиционер",
             "Wi-Fi",
         ],
-        "image": "/images/rooms/semeyny.svg",
+        "image": "/images/rooms/semeyny.avif",
         "is_available": True,
     },
     {
@@ -166,7 +166,7 @@ ROOMS = [
             "Мини-бар",
             "Wi-Fi",
         ],
-        "image": "/images/rooms/lyuks.svg",
+        "image": "/images/rooms/lyuks.avif",
         "is_available": True,
     },
     {
@@ -189,7 +189,7 @@ ROOMS = [
             "Две ванные комнаты",
             "Wi-Fi",
         ],
-        "image": "/images/rooms/apartamenty.svg",
+        "image": "/images/rooms/apartamenty.avif",
         "is_available": True,
     },
 ]

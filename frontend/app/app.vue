@@ -3,8 +3,9 @@ await useCurrentUser().load()
 </script>
 
 <template>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
   <AppHeader />
-  <main>
+  <main id="main-content" tabindex="-1">
     <NuxtPage />
   </main>
   <AppFooter />

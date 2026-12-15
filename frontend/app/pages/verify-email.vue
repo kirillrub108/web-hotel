@@ -24,7 +24,7 @@ useHead({ title: 'Подтверждение email — Kivana', meta: [{ name: '
 </script>
 
 <template>
-  <section class="section">
+  <section class="section auth-section">
     <div class="container">
       <div class="card form-card">
         <h1>Подтверждение email</h1>

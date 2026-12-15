@@ -15,7 +15,6 @@ if (!room.value) {
 
 useHead({ title: room.value.name + ' — Kivana' })
 
-// Липкая кнопка «Забронировать» нужна на телефоне, пока форма брони и подвал вне экрана.
 const aside = ref<HTMLElement | null>(null)
 const isAsideVisible = ref(false)
 const isFooterVisible = ref(false)
@@ -32,29 +31,48 @@ onMounted(() => {
 </script>
 
 <template>
-  <section v-if="room" class="section">
+  <section v-if="room" class="room-page">
     <div class="container">
-      <p class="crumbs">
-        <NuxtLink to="/rooms">Номера</NuxtLink> / {{ room.name }}
-      </p>
+      <nav class="crumbs" aria-label="Хлебные крошки">
+        <NuxtLink to="/rooms">Номера</NuxtLink><span>/</span><span>{{ room.name }}</span>
+      </nav>
+
+      <div class="room-heading">
+        <div>
+          <p class="eyebrow">Ваш отдых в Kivana</p>
+          <h1>{{ room.name }}</h1>
+        </div>
+        <span class="room-heading__status" :class="{ 'room-heading__status--off': !room.is_available }">
+          <span />{{ room.is_available ? 'Доступен для бронирования' : 'Временно недоступен' }}
+        </span>
+      </div>
 
       <div class="layout">
-        <div>
-          <img class="photo" :src="room.image" :alt="room.name" width="900" height="600">
+        <div class="content">
+          <div class="photo-wrap">
+            <img class="photo" :src="room.image.replace(/\.svg$/, '.avif')" :alt="'Интерьер номера «' + room.name + '»'" width="1600" height="1067" fetchpriority="high">
+          </div>
 
-          <h1>{{ room.name }}</h1>
-          <p class="meta">
-            <span class="tag">до {{ room.capacity }} гостей</span>
-            <span class="tag">{{ room.area }} м²</span>
-            <span class="tag">{{ room.price_per_night.toLocaleString('ru-RU') }} ₽ за ночь</span>
-          </p>
+          <div class="meta">
+            <span><AppIcon name="users" :size="19" />до {{ room.capacity }} {{ room.capacity === 1 ? 'гостя' : 'гостей' }}</span>
+            <span><AppIcon name="area" :size="19" />{{ room.area }} м²</span>
+            <span><AppIcon name="wifi" :size="19" />Бесплатный Wi-Fi</span>
+          </div>
 
-          <p>{{ room.description }}</p>
+          <div class="description">
+            <p class="eyebrow">О номере</p>
+            <h2>Продуманный комфорт</h2>
+            <p>{{ room.description }}</p>
+          </div>
 
-          <h2>Что в номере</h2>
-          <ul class="amenities">
-            <li v-for="item in room.amenities" :key="item">{{ item }}</li>
-          </ul>
+          <div class="amenities-block">
+            <h2>Что вас ждёт</h2>
+            <ul class="amenities">
+              <li v-for="item in room.amenities" :key="item">
+                <span><AppIcon name="check" :size="16" /></span>{{ item }}
+              </li>
+            </ul>
+          </div>
 
           <p v-if="!room.is_available" class="notice notice--error">
             Номер временно снят с продажи. Выберите другой или позвоните нам.
@@ -62,28 +80,35 @@ onMounted(() => {
         </div>
 
         <aside id="booking" ref="aside" class="aside">
+          <div class="aside__price">
+            <span>Стоимость проживания</span>
+            <p>{{ room.price_per_night.toLocaleString('ru-RU') }} ₽ <small>/ ночь</small></p>
+            <span class="aside__note"><AppIcon name="shield" :size="15" />Без онлайн-предоплаты</span>
+          </div>
+
           <div v-if="!room.is_available" class="card gate">
+            <span class="gate__icon"><AppIcon name="calendar" :size="25" /></span>
             <h2>Номер недоступен</h2>
             <p>Мы подберём похожий вариант на ваши даты.</p>
             <NuxtLink class="button" to="/rooms">Смотреть другие номера</NuxtLink>
           </div>
 
           <div v-else-if="!user" class="card gate">
-            <h2>Бронирование</h2>
-            <p>Бронь и её статус будут в личном кабинете, а письма о решении придут на вашу почту.</p>
+            <span class="gate__icon"><AppIcon name="calendar" :size="25" /></span>
+            <h2>Забронировать номер</h2>
+            <p>Войдите, чтобы отправить заявку и следить за её статусом в личном кабинете.</p>
             <NuxtLink class="button" :to="{ path: '/login', query: { next: route.fullPath } }">
-              Войдите, чтобы забронировать
+              Войти и забронировать <AppIcon name="arrow-right" :size="18" />
             </NuxtLink>
-            <p class="gate__note">Нет аккаунта? <NuxtLink to="/register">Зарегистрируйтесь</NuxtLink></p>
+            <p class="gate__note">Впервые у нас? <NuxtLink to="/register">Создать аккаунт</NuxtLink></p>
+            <div class="gate__secure"><AppIcon name="shield" :size="16" />Данные защищены, оплата на месте</div>
           </div>
 
           <div v-else-if="!user.email_verified_at" class="card gate">
+            <span class="gate__icon"><AppIcon name="mail" :size="25" /></span>
             <h2>Подтвердите email</h2>
-            <p>
-              Бронировать можно после подтверждения почты. Ссылку мы отправили на {{ user.email }};
-              отправить письмо ещё раз можно в личном кабинете.
-            </p>
-            <NuxtLink class="button button--ghost" to="/account">В личный кабинет</NuxtLink>
+            <p>Мы отправили ссылку на {{ user.email }}. После подтверждения вы сможете бронировать номера.</p>
+            <NuxtLink class="button button--ghost" to="/account">Перейти в личный кабинет</NuxtLink>
           </div>
 
           <BookingForm v-else :room="room" />
@@ -94,78 +119,272 @@ onMounted(() => {
     <div class="cta" :class="{ 'cta--visible': showStickyCta }">
       <p class="cta__price">
         {{ room.price_per_night.toLocaleString('ru-RU') }} ₽
-        <span class="cta__night">за ночь</span>
+        <span class="cta__night">за ночь с завтраком</span>
       </p>
-      <a class="button" href="#booking">Забронировать</a>
+      <a class="button" href="#booking">Забронировать <AppIcon name="arrow-right" :size="18" /></a>
     </div>
   </section>
 </template>
 
 <style scoped>
+.room-page {
+  padding: 28px 0 96px;
+}
+
 .crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 40px;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.crumbs a {
+  color: var(--accent);
+}
+
+.crumbs span:last-child {
+  color: var(--text);
+}
+
+.room-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: 32px;
+}
+
+.room-heading h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.75rem);
+}
+
+.room-heading__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 8px 13px;
+  border: 1px solid #cee0d2;
+  border-radius: 999px;
+  background: #edf5ed;
+  color: var(--accent-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.room-heading__status > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.room-heading__status--off {
+  border-color: #ead5ce;
+  background: #f9eeea;
+  color: var(--danger);
+}
+
+.room-heading__status--off > span {
+  background: var(--danger);
 }
 
 .layout {
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: minmax(0, 1fr);
   align-items: start;
+  gap: 40px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.photo-wrap {
+  overflow: hidden;
+  border-radius: var(--radius);
 }
 
 .photo {
   width: 100%;
-  height: 220px;
+  height: 280px;
   object-fit: cover;
-  border-radius: var(--radius);
-  margin-bottom: var(--space-3);
 }
 
 .meta {
   display: flex;
-  gap: var(--space-1);
   flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 24px 0 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.meta .icon {
+  color: var(--accent);
+}
+
+.description {
+  max-width: 690px;
+}
+
+.description h2,
+.amenities-block h2 {
+  font-size: clamp(1.6rem, 3vw, 2rem);
+}
+
+.description > p:last-child {
+  color: var(--muted);
+}
+
+.amenities-block {
+  margin-top: 48px;
 }
 
 .amenities {
   display: grid;
-  gap: var(--space-1);
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  padding-left: 20px;
-  color: var(--muted);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amenities li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+
+.amenities li > span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .aside {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 110px;
+}
+
+.aside__price {
+  margin-bottom: 20px;
+  padding: 0 4px;
+}
+
+.aside__price > span:first-child {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.aside__price p {
+  margin: 2px 0 5px;
+  color: var(--heading);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.aside__price small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.aside__note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 650;
 }
 
 .gate {
-  padding: var(--space-2);
+  padding: 28px 24px;
+}
+
+.gate__icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 22px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.gate h2 {
+  font-size: 1.5rem;
+}
+
+.gate > p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.gate > .button {
+  width: 100%;
+  margin-top: 8px;
 }
 
 .gate__note {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.92rem;
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.8rem !important;
 }
 
-/* Липкая кнопка: только на телефоне и планшете, поверх подвала не лежит (скрывается при его появлении). */
+.gate__note a {
+  font-weight: 700;
+}
+
+.gate__secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 22px -4px -4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
 .cta {
   position: fixed;
   right: 0;
   bottom: 0;
   left: 0;
-  z-index: 9;
+  z-index: 15;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding: var(--space-1) max(var(--space-2), var(--safe-right)) calc(var(--space-1) + var(--safe-bottom))
-    max(var(--space-2), var(--safe-left));
+  padding: 10px max(20px, var(--safe-right)) calc(10px + var(--safe-bottom)) max(20px, var(--safe-left));
   border-top: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: 0 -4px 16px rgba(60, 40, 25, 0.1);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -8px 30px rgba(24, 61, 43, 0.09);
+  backdrop-filter: blur(16px);
   transform: translateY(100%);
   visibility: hidden;
   transition: transform 0.2s ease, visibility 0.2s;
@@ -178,50 +397,61 @@ onMounted(() => {
 
 .cta__price {
   margin: 0;
-  font-size: 1.15rem;
-  font-weight: 700;
+  color: var(--heading);
+  font-size: 1.1rem;
+  font-weight: 800;
   line-height: 1.3;
 }
 
 .cta__night {
   display: block;
   color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 400;
+  font-size: 0.68rem;
+  font-weight: 500;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cta {
-    transition: none;
-  }
+.cta .button {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 0.8rem;
 }
 
 @media (min-width: 640px) {
   .photo {
-    height: 300px;
+    height: 440px;
   }
 
-  .gate {
-    padding: var(--space-3);
+  .amenities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
+  .room-page {
+    padding-top: 36px;
+  }
+
   .layout {
-    gap: var(--space-4);
-    grid-template-columns: 1.4fr 1fr;
+    grid-template-columns: minmax(0, 1.55fr) minmax(330px, 0.85fr);
+    gap: 64px;
   }
 
   .photo {
-    height: 360px;
+    height: 510px;
   }
 
   .aside {
     position: sticky;
-    top: 90px;
+    top: 112px;
   }
 
   .cta {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .cta__night {
     display: none;
   }
 }

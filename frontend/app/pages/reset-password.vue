@@ -34,7 +34,7 @@ useHead({ title: 'Новый пароль — Kivana', meta: [{ name: 'robots', 
 </script>
 
 <template>
-  <section class="section">
+  <section class="section auth-section">
     <div class="container">
       <div v-if="isDone" class="card form-card">
         <h1>Пароль изменён</h1>

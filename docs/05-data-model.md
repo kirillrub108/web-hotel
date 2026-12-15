@@ -123,7 +123,7 @@ erDiagram
 |---|---|---|---|
 | `id` | int | PK | |
 | `slug` | varchar(60) | уникальный индекс `ix_rooms_slug` | Адрес `/rooms/{slug}` |
-| `name`, `description`, `image` | varchar, text | NOT NULL | `image` — путь вида `/images/rooms/lyuks.svg` |
+| `name`, `description`, `image` | varchar, text | NOT NULL | `image` — путь вида `/images/rooms/lyuks.avif` |
 | `price_per_night` | int | NOT NULL | Рубли; брони хранят снимок цены |
 | `capacity`, `area` | int | NOT NULL | Вместимость проверяет роутер, а не база |
 | `amenities` | JSON | NOT NULL | Массив строк |
@@ -290,7 +290,7 @@ EXCLUDE-ограничение запрещает две строки, для к
 
 **Удобства номера — JSON-массив строк.** Одна колонка вместо двух таблиц и join; по удобствам нельзя искать через индекс, но поиска по ним нет.
 
-**Изображение — путь вида `/images/rooms/lyuks.svg`.** Файлы лежат в [frontend/public/images/rooms/](../frontend/public/images/rooms/). Загрузки файлов в проекте нет.
+**Изображение — путь вида `/images/rooms/lyuks.avif`.** Файлы лежат в [frontend/public/images/rooms/](../frontend/public/images/rooms/). Загрузки файлов в проекте нет.
 
 **Slug в URL номера.** Адрес `/rooms/lyuks` читается человеком и не зависит от числовых идентификаторов.
 

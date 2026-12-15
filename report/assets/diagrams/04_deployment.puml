@@ -17,12 +17,12 @@ node "Сервер (Docker Compose)" as host {
     database "PostgreSQL 16" as pg
   }
 }
-cloud "Resend\n(почтовый API)" as resend
+cloud "Resend\n(почтовый API,\nесли настроен)" as resend
 browser --> nuxt : HTTP :3000
 nuxt --> proxy
 proxy --> api : HTTP :8000
 api --> pg : TCP :5432\n(psycopg 3)
 alembic --> pg
 seed --> pg
-api --> resend : HTTPS
+api ..> resend : HTTPS\n(при настройке)
 @enduml
