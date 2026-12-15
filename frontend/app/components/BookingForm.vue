@@ -211,7 +211,7 @@ async function submit(): Promise<void> {
             type="text"
             maxlength="32"
             autocomplete="off"
-            placeholder="Или введите код"
+            placeholder="Введите код"
             @keydown.enter.prevent="applyPromo"
           >
           <button class="button button--ghost" type="button" @click="applyPromo">Применить</button>
