@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Подробный интерактивный видеокурс по проекту гостиницы Kivana: Nuxt, Vue, TypeScript, FastAPI, SQLAlchemy, PostgreSQL и Docker.">
+  <title>Kivana — видеокурс по проекту</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#start" aria-label="К первому уроку">
+      <span class="brand__mark">K</span>
+      <span><strong>Kivana</strong><small>проект с нуля до кода</small></span>
+    </a>
+    <nav id="lessons-nav" class="lessons-nav" aria-label="Уроки курса"></nav>
+    <button id="theme" class="icon-button" type="button" title="Сменить тему" aria-label="Сменить тему">Тема</button>
+  </header>
+
+  <main class="workspace">
+    <section id="stage" class="stage" aria-label="Наглядный материал урока"></section>
+    <aside class="lesson-panel">
+      <article id="lesson-card" class="lesson-card"></article>
+      <section id="practice" class="practice" aria-live="polite"></section>
+    </aside>
+  </main>
+
+  <footer class="player">
+    <p id="subtitle" class="subtitle">Нажмите «Старт» — включится озвучка урока.</p>
+    <div class="controls">
+      <button id="previous" class="icon-button" type="button" title="Предыдущий слайд (стрелка влево)" aria-label="Предыдущий слайд">←</button>
+      <button id="play" class="play-button" type="button">Старт</button>
+      <button id="next" class="icon-button" type="button" title="Следующий слайд (стрелка вправо)" aria-label="Следующий слайд">→</button>
+      <div id="progress" class="progress" aria-label="Слайды урока"></div>
+      <span id="position" class="position"></span>
+      <label class="select-label">Голос<select id="voice" aria-label="Голос озвучки"></select></label>
+      <label class="select-label">Темп<select id="rate" aria-label="Скорость озвучки">
+        <option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option><option value="1.5">1.5×</option>
+      </select></label>
+      <button id="mute" class="small-button" type="button" aria-pressed="false">Звук: вкл</button>
+      <button id="fullscreen" class="icon-button" type="button" title="Полный экран (F)" aria-label="Полный экран">⛶</button>
+    </div>
+    <div class="footer-line">
+      <span id="voice-note"></span>
+      <span>Пробел — старт/пауза · ← → — слайды · F — полный экран</span>
+      <a href="listings.html" target="_blank">Все листинги с пометками</a>
+    </div>
+  </footer>
+
+  <dialog id="image-dialog" class="image-dialog">
+    <button id="close-image" class="dialog-close" type="button" aria-label="Закрыть изображение">Закрыть</button>
+    <img id="enlarged-image" alt="Увеличенный скриншот">
+  </dialog>
+
+  <script src="lessons/core.js"></script>
+  <script src="lessons/source-lines.js"></script>
+  <script src="lessons/01-start.js"></script>
+  <script src="lessons/02-architecture.js"></script>
+  <script src="lessons/03-backend.js"></script>
+  <script src="lessons/04-database.js"></script>
+  <script src="lessons/05-auth.js"></script>
+  <script src="lessons/06-booking.js"></script>
+  <script src="lessons/07-frontend.js"></script>
+  <script src="lessons/08-booking-ui.js"></script>
+  <script src="lessons/09-guest.js"></script>
+  <script src="lessons/10-admin.js"></script>
+  <script src="lessons/11-services.js"></script>
+  <script src="lessons/12-tests.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
