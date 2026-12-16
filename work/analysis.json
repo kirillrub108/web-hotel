@@ -1,0 +1,557 @@
+{
+  "kind": "unknown",
+  "discipline": "Разработка  web -приложений На тему Разработка web-приложения гостиницы <w:tcPr><",
+  "title_excerpt": "Министерство науки и высшего образования Российской Федерации федеральное государственное автономное образовательное учреждение высшего образования «Северный (Арктический) федеральный университет имени М.В. Ломоносова » <w:tblPr><w:tblW w:w=\"10191\" w:type=\"dxa\"/><w:jc w:val=\"center\"/><w:tblBorders><w:top w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"auto\"/><w:left w:val=\"single\" w:sz=\"4\" w:space=\"0",
+  "task_text": "ЗАДАНИЕ  НА  КУРСОВУЮ  РАБОТУ\nпо\nРазработка web-приложений\nстуденту\nинститута\nСевмашвтуз\nкурса\n3\nгруппы 521428\nРубцу Кириллу Сергеевичу\n09.03.01 «Информатика и вычислительная техника»",
+  "style_map": {
+    "heading_1": "1",
+    "heading_2": "2",
+    "heading_3": "30",
+    "heading_4": "40",
+    "structural": "ab",
+    "figure_body": "ad",
+    "figure_caption": "a4",
+    "listing_body": "ac",
+    "listing_caption": "a2",
+    "table_caption": "a1",
+    "table_header": "af4",
+    "formula": "afb",
+    "bullet_list": "a",
+    "numbered_list": "a0",
+    "references_list": "a3",
+    "body": "a6",
+    "toc_1": "1b",
+    "toc_2": "25",
+    "toc_3": "32"
+  },
+  "id_to_name": {
+    "a6": "Normal",
+    "1": "heading 1",
+    "2": "heading 2",
+    "30": "heading 3",
+    "40": "heading 4",
+    "5": "heading 5",
+    "6": "heading 6",
+    "7": "heading 7",
+    "8": "heading 8",
+    "90": "heading 9",
+    "a7": "Default Paragraph Font",
+    "a8": "Normal Table",
+    "a9": "No List",
+    "aa": "Intense Emphasis",
+    "ab": "Структурный элемент",
+    "31": "Заголовок 3 Знак",
+    "14": "Текущий список1",
+    "41": "Заголовок 4 Знак",
+    "1a": "Заголовок 1 Знак",
+    "23": "Текущий список2",
+    "3": "Текущий список3",
+    "24": "Заголовок 2 Знак",
+    "4": "Текущий список4",
+    "50": "Текущий список5",
+    "51": "Заголовок 5 Знак",
+    "61": "Заголовок 6 Знак",
+    "ac": "Листинг",
+    "a0": "Перечисление",
+    "60": "Текущий список6",
+    "71": "Заголовок 7 Знак",
+    "81": "Заголовок 8 Знак",
+    "91": "Заголовок 9 Знак",
+    "a": "List Bullet",
+    "ad": "Иллюстрация",
+    "a4": "Подпись к иллюстрации",
+    "70": "Текущий список7",
+    "80": "Текущий список8",
+    "1b": "toc 1",
+    "9": "Текущий список9",
+    "10": "Текущий список10",
+    "25": "toc 2",
+    "32": "toc 3",
+    "ae": "Hyperlink",
+    "af": "TOC Heading",
+    "11": "Текущий список11",
+    "12": "Текущий список12",
+    "13": "Текущий список13",
+    "140": "Текущий список14",
+    "15": "Текущий список15",
+    "16": "Текущий список16",
+    "17": "Текущий список17",
+    "18": "Текущий список18",
+    "19": "Текущий список19",
+    "20": "Текущий список20",
+    "42": "toc 4",
+    "52": "toc 5",
+    "62": "toc 6",
+    "72": "toc 7",
+    "82": "toc 8",
+    "92": "toc 9",
+    "a2": "Подпись к листингу",
+    "af0": "Table Grid",
+    "a3": "Список использованных источников",
+    "a5": "Bibliography",
+    "21": "Текущий список21",
+    "22": "Текущий список22",
+    "af1": "footer",
+    "af2": "Нижний колонтитул Знак",
+    "af3": "page number",
+    "a1": "Подпись к таблице",
+    "af4": "Заголовок таблицы",
+    "af5": "footnote reference",
+    "af6": "List Paragraph",
+    "af7": "Placeholder Text",
+    "1c": "Сетка таблицы1",
+    "110": "Сетка таблицы11",
+    "af8": "Normal (Web)",
+    "vcarddeppersonname": "vcard_dep_person_name",
+    "26": "Сетка таблицы2",
+    "120": "Сетка таблицы12",
+    "af9": "Удобный",
+    "afa": "Удобный Знак",
+    "33": "Сетка таблицы3",
+    "afb": "Формула",
+    "afc": "Формула Знак",
+    "afd": "header",
+    "afe": "Верхний колонтитул Знак",
+    "aff": "Balloon Text",
+    "aff0": "Текст выноски Знак",
+    "aff1": "FollowedHyperlink",
+    "aff2": "Title",
+    "aff3": "Заголовок Знак",
+    "1d": "Строгий1",
+    "aff4": "footnote text",
+    "aff5": "Текст сноски Знак",
+    "aff6": "endnote reference",
+    "aff7": "endnote text",
+    "aff8": "Текст концевой сноски Знак",
+    "aff9": "Unresolved Mention"
+  },
+  "existing_outline": [
+    {
+      "level": 0,
+      "text": "Нормативные ссылки",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "Определения, обозначения и сокращения",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "Введение",
+      "style_id": "ab"
+    },
+    {
+      "level": 1,
+      "text": "Аналитическая часть",
+      "style_id": "1"
+    },
+    {
+      "level": 2,
+      "text": "Характеристика объекта автоматизации и комплекса задач",
+      "style_id": "2"
+    },
+    {
+      "level": 2,
+      "text": "Обзор и анализ аналогов web-приложения",
+      "style_id": "2"
+    },
+    {
+      "level": 3,
+      "text": "Web-сайт сети AZIMUT Hotels",
+      "style_id": "30"
+    },
+    {
+      "level": 3,
+      "text": "Web-сайт сети отелей Cosmos",
+      "style_id": "30"
+    },
+    {
+      "level": 2,
+      "text": "Анализ инструментальных средств, используемых для разработки web-приложений",
+      "style_id": "2"
+    },
+    {
+      "level": 1,
+      "text": "Проектная часть",
+      "style_id": "1"
+    },
+    {
+      "level": 2,
+      "text": "Логическая модель данных",
+      "style_id": "2"
+    },
+    {
+      "level": 2,
+      "text": "Физическая модель базы данных",
+      "style_id": "2"
+    },
+    {
+      "level": 2,
+      "text": "Проект web-приложения",
+      "style_id": "2"
+    },
+    {
+      "level": 2,
+      "text": "Описание разработанного интерфейса web-приложения",
+      "style_id": "2"
+    },
+    {
+      "level": 0,
+      "text": "Заключение",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "Список использованных источников",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "ПРИЛОЖЕНИЕ А",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "ПРИЛОЖЕНИЕ Б",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "ПРИЛОЖЕНИЕ В",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "ПРИЛОЖЕНИЕ Г",
+      "style_id": "ab"
+    },
+    {
+      "level": 0,
+      "text": "ПРИЛОЖЕНИЕ Д",
+      "style_id": "ab"
+    }
+  ],
+  "existing_captions": [
+    {
+      "kind": "table",
+      "text": "Категории номеров гостиницы"
+    },
+    {
+      "kind": "figure",
+      "text": "Модель организационной структуры гостиницы Kivana"
+    },
+    {
+      "kind": "figure",
+      "text": "Главная страница web-сайта сети AZIMUT Hotels"
+    },
+    {
+      "kind": "figure",
+      "text": "Главная страница web-сайта сети отелей Cosmos"
+    },
+    {
+      "kind": "table",
+      "text": "Сравнение аналогов с разрабатываемым web-приложением"
+    },
+    {
+      "kind": "figure",
+      "text": "Полная атрибутивная информационно-логическая модель данных"
+    },
+    {
+      "kind": "table",
+      "text": "Описание сущностей логической модели базы данных"
+    },
+    {
+      "kind": "table",
+      "text": "Описание таблиц и полей физической базы данных"
+    },
+    {
+      "kind": "figure",
+      "text": "Схема базы данных"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма размещения компонентов web-приложения"
+    },
+    {
+      "kind": "table",
+      "text": "Описание компонентов web-приложения"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма вариантов использования неавторизованного пользователя"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма вариантов использования гостя"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма вариантов использования администратора"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма деятельности «Бронирование номера»"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма деятельности «Регистрация и вход в систему»"
+    },
+    {
+      "kind": "figure",
+      "text": "Диаграмма деятельности «Обработка заявки администратором»"
+    },
+    {
+      "kind": "figure",
+      "text": "Главная страница неавторизованного пользователя"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница входа"
+    },
+    {
+      "kind": "figure",
+      "text": "Заполненная форма регистрации"
+    },
+    {
+      "kind": "figure",
+      "text": "Сообщение после регистрации"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница подтверждения электронной почты"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница восстановления пароля"
+    },
+    {
+      "kind": "figure",
+      "text": "Сообщение об отправке ссылки для сброса пароля"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница установки нового пароля"
+    },
+    {
+      "kind": "figure",
+      "text": "Главная страница авторизованного пользователя"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Номера»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница номера для неавторизованного пользователя"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница номера с формой бронирования"
+    },
+    {
+      "kind": "figure",
+      "text": "Заполненная форма бронирования"
+    },
+    {
+      "kind": "figure",
+      "text": "Результат отправки заявки на бронирование"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Услуги»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Контакты»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Обработка персональных данных»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница ошибки 404"
+    },
+    {
+      "kind": "figure",
+      "text": "Личный кабинет гостя, страница «Обзор»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Мои брони»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница брони в личном кабинете"
+    },
+    {
+      "kind": "figure",
+      "text": "Форма заказа услуги к брони"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Профиль»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Заявки» администратора"
+    },
+    {
+      "kind": "figure",
+      "text": "Детальная информация о заявке"
+    },
+    {
+      "kind": "figure",
+      "text": "Окно подтверждения брони"
+    },
+    {
+      "kind": "figure",
+      "text": "Заявка после подтверждения"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Клиенты»"
+    },
+    {
+      "kind": "figure",
+      "text": "Карточка клиента"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Номера» администратора"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Услуги» администратора"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Заказы услуг»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Уборка»"
+    },
+    {
+      "kind": "figure",
+      "text": "Страница «Акции»"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг А.1 — Содержимое файла docker-compose.yml"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг А.2 — Содержимое файла .env.example"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг А.3 — Содержимое файла frontend/nuxt.config.ts"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг А.4 — Содержимое файла backend/app/database.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Б.1 — Содержимое файла backend/app/main.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Б.2 — Содержимое файла backend/app/sessions.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Б.3 — Содержимое файла frontend/app/middleware/auth.global.ts"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.1 — Содержимое файла backend/app/routers/hotel.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.2 — Содержимое файла backend/app/routers/rooms.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.3 — Содержимое файла backend/app/routers/services.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.4 — Содержимое файла backend/app/routers/bookings.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.5 — Содержимое файла backend/app/routers/auth.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.6 — Содержимое файла backend/app/routers/account.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.7 — Содержимое файла backend/app/routers/admin.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.8 — Содержимое файла backend/app/routers/admin_crm.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.9 — Содержимое файла backend/app/routers/admin_rooms.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг В.10 — Содержимое файла backend/app/routers/admin_services.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Г.1 — Содержимое файла backend/app/models.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Г.2 — Содержимое файла backend/app/schemas.py"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.1 — Код страницы «Главная» (frontend/app/pages/index.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.2 — Код страницы «Номера» (frontend/app/pages/rooms/index.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.3 — Код страницы номера (frontend/app/pages/rooms/[slug].vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.4 — Код формы бронирования (frontend/app/components/BookingForm.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.5 — Код страницы «Вход» (frontend/app/pages/login.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.6 — Код страницы «Регистрация» (frontend/app/pages/register.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.7 — Код страницы «Мои брони» (frontend/app/pages/account/bookings/index.vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.8 — Код страницы брони (frontend/app/pages/account/bookings/[id].vue)"
+    },
+    {
+      "kind": "listing",
+      "text": "Листинг Д.9 — Код страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)"
+    }
+  ],
+  "body_start_offset": 179158,
+  "document_length": 2095405,
+  "media_files_count": 46,
+  "unpacked_dir": "C:\\Users\\Kirill\\Desktop\\web-hotel\\work\\unpacked"
+}
