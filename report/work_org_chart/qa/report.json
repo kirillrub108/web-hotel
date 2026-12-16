@@ -1,0 +1,667 @@
+{
+  "file": "C:\\Users\\Kirill\\Desktop\\web-hotel\\report\\Курсовая_работа_Рубец_исправлено.docx",
+  "engine": "doc-k https://www.kimi.com/pages/dock/embed (final view)",
+  "browser": "C:\\Users\\Kirill\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1200\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "pages": 153,
+  "rendered": 60,
+  "ms": 18519,
+  "nearBlankPages": [
+    3
+  ],
+  "fidelity": {
+    "verdict": "degraded",
+    "byCategory": {
+      "content-loss": 0,
+      "degraded": 1258,
+      "interactivity-loss": 2,
+      "metadata-loss": 5416,
+      "unknown": 65
+    },
+    "suppressed": [],
+    "findings": [
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/document.xml",
+        "element": "w:pgMar",
+        "count": 3,
+        "note": "gutter 装订线不建模（非零时版心宽/位置偏移）"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:fillStyleLst",
+        "count": 1,
+        "note": "主题填充样式表（a:fillStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:effectStyleLst",
+        "count": 1,
+        "note": "主题效果样式表（a:effectStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:bgFillStyleLst",
+        "count": 1,
+        "note": "主题背景填充样式表（a:bgFillStyleLst）不建模"
+      },
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/footer2.xml",
+        "element": "w:sdtPr",
+        "count": 1,
+        "note": "内容控件属性（占位提示/下拉/复选框/日期选择器/数据绑定）不建模（sdt 拆壳保内容）"
+      },
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/footer1.xml",
+        "element": "w:sdtPr",
+        "count": 1,
+        "note": "内容控件属性（占位提示/下拉/复选框/日期选择器/数据绑定）不建模（sdt 拆壳保内容）"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/numbering.xml",
+        "element": "w:vanish",
+        "count": 1,
+        "note": "隐藏文字格式（w:vanish）不建模——隐藏内容按普通文字渲染"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/numbering.xml",
+        "element": "w:specVanish",
+        "count": 1,
+        "note": "样式分隔隐藏段落标记（w:specVanish）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:lvlJc",
+        "count": 280,
+        "note": "编号标签对齐（w:lvlJc）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:rFonts",
+        "count": 144,
+        "note": "rFonts/@hint（东亚字体提示）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:bottom",
+        "count": 65,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:jc",
+        "count": 64,
+        "note": "表格行对齐（w:trPr/w:jc）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:top",
+        "count": 54,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:ind",
+        "count": 50,
+        "note": "首行缩进（numbering lvl 等未消费上下文）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "wp:inline",
+        "count": 46,
+        "note": "行内图上留白（@distT）不建模（左右留白已建模）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "wp:inline",
+        "count": 46,
+        "note": "行内图下留白（@distB）不建模（同上）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "wp:effectExtent",
+        "count": 46,
+        "note": "浮动对象效果外沿（wp:effectExtent）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:left",
+        "count": 37,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:right",
+        "count": 37,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:left",
+        "count": 33,
+        "note": "单元格边距类型（同上）"
+      }
+    ]
+  },
+  "contactSheet": "contact-sheet.png",
+  "pageFiles": [
+    {
+      "page": 1,
+      "file": "page-01.png",
+      "textChars": 751,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 2,
+      "file": "page-02.png",
+      "textChars": 772,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 3,
+      "file": "page-03.png",
+      "textChars": 11,
+      "media": 0,
+      "nearBlank": true,
+      "clipped": false
+    },
+    {
+      "page": 4,
+      "file": "page-04.png",
+      "textChars": 785,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 5,
+      "file": "page-05.png",
+      "textChars": 1023,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 6,
+      "file": "page-06.png",
+      "textChars": 1710,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 7,
+      "file": "page-07.png",
+      "textChars": 1513,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 8,
+      "file": "page-08.png",
+      "textChars": 1642,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 9,
+      "file": "page-09.png",
+      "textChars": 1731,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 10,
+      "file": "page-10.png",
+      "textChars": 847,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 11,
+      "file": "page-11.png",
+      "textChars": 940,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 12,
+      "file": "page-12.png",
+      "textChars": 1913,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 13,
+      "file": "page-13.png",
+      "textChars": 1447,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 14,
+      "file": "page-14.png",
+      "textChars": 643,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 15,
+      "file": "page-15.png",
+      "textChars": 336,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 16,
+      "file": "page-16.png",
+      "textChars": 1217,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 17,
+      "file": "page-17.png",
+      "textChars": 1017,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 18,
+      "file": "page-18.png",
+      "textChars": 1121,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 19,
+      "file": "page-19.png",
+      "textChars": 1195,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 20,
+      "file": "page-20.png",
+      "textChars": 1083,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 21,
+      "file": "page-21.png",
+      "textChars": 1106,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 22,
+      "file": "page-22.png",
+      "textChars": 1055,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 23,
+      "file": "page-23.png",
+      "textChars": 1135,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 24,
+      "file": "page-24.png",
+      "textChars": 1281,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 25,
+      "file": "page-25.png",
+      "textChars": 796,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 26,
+      "file": "page-26.png",
+      "textChars": 243,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 27,
+      "file": "page-27.png",
+      "textChars": 925,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 28,
+      "file": "page-28.png",
+      "textChars": 1858,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 29,
+      "file": "page-29.png",
+      "textChars": 326,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 30,
+      "file": "page-30.png",
+      "textChars": 101,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 31,
+      "file": "page-31.png",
+      "textChars": 857,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 32,
+      "file": "page-32.png",
+      "textChars": 419,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 33,
+      "file": "page-33.png",
+      "textChars": 471,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 34,
+      "file": "page-34.png",
+      "textChars": 596,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 35,
+      "file": "page-35.png",
+      "textChars": 955,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 36,
+      "file": "page-36.png",
+      "textChars": 471,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 37,
+      "file": "page-37.png",
+      "textChars": 719,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 38,
+      "file": "page-38.png",
+      "textChars": 273,
+      "media": 3,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 39,
+      "file": "page-39.png",
+      "textChars": 484,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 40,
+      "file": "page-40.png",
+      "textChars": 509,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 41,
+      "file": "page-41.png",
+      "textChars": 589,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 42,
+      "file": "page-42.png",
+      "textChars": 299,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 43,
+      "file": "page-43.png",
+      "textChars": 412,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 44,
+      "file": "page-44.png",
+      "textChars": 430,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 45,
+      "file": "page-45.png",
+      "textChars": 104,
+      "media": 3,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 46,
+      "file": "page-46.png",
+      "textChars": 583,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 47,
+      "file": "page-47.png",
+      "textChars": 383,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 48,
+      "file": "page-48.png",
+      "textChars": 276,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 49,
+      "file": "page-49.png",
+      "textChars": 582,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 50,
+      "file": "page-50.png",
+      "textChars": 213,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 51,
+      "file": "page-51.png",
+      "textChars": 419,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 52,
+      "file": "page-52.png",
+      "textChars": 441,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 53,
+      "file": "page-53.png",
+      "textChars": 29,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 54,
+      "file": "page-54.png",
+      "textChars": 345,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 55,
+      "file": "page-55.png",
+      "textChars": 42,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 56,
+      "file": "page-56.png",
+      "textChars": 413,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 57,
+      "file": "page-57.png",
+      "textChars": 33,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 58,
+      "file": "page-58.png",
+      "textChars": 371,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 59,
+      "file": "page-59.png",
+      "textChars": 27,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 60,
+      "file": "page-60.png",
+      "textChars": 1581,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    }
+  ]
+}

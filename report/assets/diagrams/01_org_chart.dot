@@ -11,6 +11,7 @@ digraph org {
   front [label="Служба приёма\nи размещения", shape=ellipse, fillcolor="#FFF2CC"];
   house [label="Хозяйственная\nслужба", shape=ellipse, fillcolor="#FFF2CC"];
   food  [label="Служба\nпитания", shape=ellipse, fillcolor="#FFF2CC"];
+  spa   [label="SPA-служба", shape=ellipse, fillcolor="#FFF2CC"];
   tech  [label="Техническая\nслужба", shape=ellipse, fillcolor="#FFF2CC"];
   acc   [label="Бухгалтерия", shape=ellipse, fillcolor="#FFF2CC"];
 
@@ -28,10 +29,11 @@ digraph org {
   accountant [label="Главный\nбухгалтер", shape=box, fillcolor="#FFFFFF"];
 
   hotel -> director;
-  director -> {front house food tech acc};
+  director -> {front house food spa tech acc};
   front -> front_head -> {front_adm driver};
   house -> house_head -> {maid laundry};
   food -> chef -> {cook waiter};
-  tech -> {engineer masseur};
+  tech -> engineer;
+  spa -> masseur;
   acc -> accountant;
 }
