@@ -1,0 +1,131 @@
+Листинг А.1 — Содержимое файла docker-compose.yml
+  path=docker-compose.yml; listing_lines=76; source_lines=76; match=False
+--- project
+
++++ document
+
+@@ -7,3 +7,3 @@
+
+       POSTGRES_USER: ${POSTGRES_USER:-kivana}
+-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kivana}
++      POSTGRES_PASSWORD: ***
+       POSTGRES_DB: ${POSTGRES_DB:-kivana}
+@@ -24,11 +24,11 @@
+
+     environment:
+-      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kivana}:${POSTGRES_PASSWORD:-kivana}@db:5432/${POSTGRES_DB:-kivana}
++      DATABASE_URL: ***
+       APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+       MAIL_BACKEND: ${MAIL_BACKEND:-}
+-      RESEND_API_KEY: ${RESEND_API_KEY:-}
++      RESEND_API_KEY: ***
+       MAIL_FROM: ${MAIL_FROM:-Kivana <no-reply@kivana.ru>}
+       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@kivana.ru}
+-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-tidy copper lantern orbit}
++      ADMIN_PASSWORD: ***
+       SEED_DEMO: ${SEED_DEMO:-true}
+-      DEMO_PASSWORD: ${DEMO_PASSWORD:-silver harbor morning tea}
++      DEMO_PASSWORD: ***
+       PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-15}
+Листинг А.2 — Содержимое файла .env.example
+  path=.env.example; listing_lines=64; source_lines=64; match=False
+--- project
+
++++ document
+
+@@ -5,3 +5,3 @@
+
+ POSTGRES_USER=kivana
+-POSTGRES_PASSWORD=kivana
++POSTGRES_PASSWORD= ***
+ POSTGRES_DB=kivana
+@@ -17,3 +17,3 @@
+
+ # Отправитель писем; домен должен быть подтверждён в Resend.
+-MAIL_FROM="Kivana <no-reply@send.kivana.ru>"
++MAIL_FROM="Kivana <no-reply@kivana.ru>"
+ 
+@@ -22,3 +22,3 @@
+
+ # Должен проходить политику паролей, иначе backend не запустится. Смените его на своём сервере.
+-ADMIN_PASSWORD="tidy copper lantern orbit"
++ADMIN_PASSWORD= ***
+ 
+@@ -27,3 +27,3 @@
+
+ SEED_DEMO=true
+-DEMO_PASSWORD="silver harbor morning tea"
++DEMO_PASSWORD= ***
+ 
+Листинг А.3 — Содержимое файла frontend/nuxt.config.ts
+  path=frontend/nuxt.config.ts; listing_lines=36; source_lines=36; match=True
+Листинг А.4 — Содержимое файла backend/app/database.py
+  path=backend/app/database.py; listing_lines=25; source_lines=25; match=False
+--- project
+
++++ document
+
+@@ -8,3 +8,3 @@
+
+     "DATABASE_URL",
+-    "postgresql+psycopg://kivana:kivana@localhost:5432/kivana",
++    "***",
+ )
+Листинг Б.1 — Содержимое файла backend/app/main.py
+  path=backend/app/main.py; listing_lines=30; source_lines=30; match=True
+Листинг Б.2 — Содержимое файла backend/app/sessions.py
+  path=backend/app/sessions.py; listing_lines=90; source_lines=90; match=True
+Листинг Б.3 — Содержимое файла frontend/app/middleware/auth.global.ts
+  path=frontend/app/middleware/auth.global.ts; listing_lines=21; source_lines=21; match=True
+Листинг В.1 — Содержимое файла backend/app/routers/hotel.py
+  path=backend/app/routers/hotel.py; listing_lines=17; source_lines=17; match=True
+Листинг В.2 — Содержимое файла backend/app/routers/rooms.py
+  path=backend/app/routers/rooms.py; listing_lines=73; source_lines=73; match=True
+Листинг В.3 — Содержимое файла backend/app/routers/services.py
+  path=backend/app/routers/services.py; listing_lines=15; source_lines=15; match=True
+Листинг В.4 — Содержимое файла backend/app/routers/bookings.py
+  path=backend/app/routers/bookings.py; listing_lines=97; source_lines=97; match=True
+Листинг В.5 — Содержимое файла backend/app/routers/auth.py
+  path=backend/app/routers/auth.py; listing_lines=244; source_lines=244; match=True
+Листинг В.6 — Содержимое файла backend/app/routers/account.py
+  path=backend/app/routers/account.py; listing_lines=192; source_lines=192; match=True
+Листинг В.7 — Содержимое файла backend/app/routers/admin.py
+  path=backend/app/routers/admin.py; listing_lines=97; source_lines=97; match=True
+Листинг В.8 — Содержимое файла backend/app/routers/admin_crm.py
+  path=backend/app/routers/admin_crm.py; listing_lines=140; source_lines=140; match=True
+Листинг В.9 — Содержимое файла backend/app/routers/admin_rooms.py
+  path=backend/app/routers/admin_rooms.py; listing_lines=29; source_lines=29; match=True
+Листинг В.10 — Содержимое файла backend/app/routers/admin_services.py
+  path=backend/app/routers/admin_services.py; listing_lines=144; source_lines=144; match=True
+Листинг Г.1 — Содержимое файла backend/app/models.py
+  path=backend/app/models.py; listing_lines=295; source_lines=295; match=True
+Листинг Г.2 — Содержимое файла backend/app/schemas.py
+  path=backend/app/schemas.py; listing_lines=632; source_lines=632; match=True
+Листинг Д.1 — Код страницы «Главная» (frontend/app/pages/index.vue)
+  path=frontend/app/pages/index.vue; listing_lines=516; source_lines=516; match=True
+Листинг Д.2 — Код страницы «Номера» (frontend/app/pages/rooms/index.vue)
+  path=frontend/app/pages/rooms/index.vue; listing_lines=295; source_lines=295; match=True
+Листинг Д.3 — Код страницы номера (frontend/app/pages/rooms/[slug].vue)
+  path=frontend/app/pages/rooms/[slug].vue; listing_lines=458; source_lines=458; match=True
+Листинг Д.4 — Код формы бронирования (frontend/app/components/BookingForm.vue)
+  path=frontend/app/components/BookingForm.vue; listing_lines=319; source_lines=319; match=False
+--- project
+
++++ document
+
+@@ -213,3 +213,3 @@
+
+             autocomplete="off"
+-            placeholder="Введите код"
++            placeholder="Или введите код"
+             @keydown.enter.prevent="applyPromo"
+Листинг Д.5 — Код страницы «Вход» (frontend/app/pages/login.vue)
+  path=frontend/app/pages/login.vue; listing_lines=63; source_lines=63; match=True
+Листинг Д.6 — Код страницы «Регистрация» (frontend/app/pages/register.vue)
+  path=frontend/app/pages/register.vue; listing_lines=88; source_lines=88; match=True
+Листинг Д.7 — Код страницы «Мои брони» (frontend/app/pages/account/bookings/index.vue)
+  path=frontend/app/pages/account/bookings/index.vue; listing_lines=92; source_lines=92; match=True
+Листинг Д.8 — Код страницы брони (frontend/app/pages/account/bookings/[id].vue)
+  path=frontend/app/pages/account/bookings/[id].vue; listing_lines=307; source_lines=307; match=True
+Листинг Д.9 — Код страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)
+  path=frontend/app/pages/admin/index.vue; listing_lines=283; source_lines=283; match=True

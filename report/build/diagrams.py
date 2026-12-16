@@ -91,7 +91,9 @@ def db_schema_dot() -> str:
         rows = [f'<TR><TD COLSPAN="2" BGCOLOR="#D9E2F3"><B>{t.name}</B></TD></TR>']
         for c in t.columns:
             key = "PK " if c.pk else ("FK " if c.fk else "")
-            typ = c.pg_type + (f"({c.size})" if c.size.isdigit() else "")
+            suffix = "[]" if c.pg_type.endswith("[]") else ""
+            base = c.pg_type.removesuffix("[]")
+            typ = base + (f"({c.size})" if c.size.isdigit() else "") + suffix
             null = "" if c.nullable or c.pk else " NN"
             # Порт PK — у левой ячейки (связь входит слева), порт FK — у правой (связь выходит справа).
             left_port = f' PORT="{c.name}"' if c.pk else ""

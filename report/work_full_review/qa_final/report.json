@@ -1,0 +1,1409 @@
+{
+  "file": "C:\\Users\\Kirill\\Desktop\\web-hotel\\report\\Курсовая_работа_Рубец_проверено.docx",
+  "engine": "doc-k https://www.kimi.com/pages/dock/embed (final view)",
+  "browser": "C:\\Users\\Kirill\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1200\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+  "pages": 153,
+  "rendered": 153,
+  "ms": 28457,
+  "nearBlankPages": [],
+  "fidelity": {
+    "verdict": "degraded",
+    "byCategory": {
+      "content-loss": 0,
+      "degraded": 1831,
+      "interactivity-loss": 25,
+      "metadata-loss": 960,
+      "unknown": 65
+    },
+    "suppressed": [],
+    "findings": [
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/document.xml",
+        "element": "w:hyperlink",
+        "count": 21,
+        "note": "超链接文档内锚点（w:hyperlink/@anchor）不建模——仅外部 URL 保留"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/document.xml",
+        "element": "w:pgMar",
+        "count": 3,
+        "note": "gutter 装订线不建模（非零时版心宽/位置偏移）"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:fillStyleLst",
+        "count": 1,
+        "note": "主题填充样式表（a:fillStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:effectStyleLst",
+        "count": 1,
+        "note": "主题效果样式表（a:effectStyleLst）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/theme/theme1.xml",
+        "element": "a:bgFillStyleLst",
+        "count": 1,
+        "note": "主题背景填充样式表（a:bgFillStyleLst）不建模"
+      },
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/footer2.xml",
+        "element": "w:sdtPr",
+        "count": 1,
+        "note": "内容控件属性（占位提示/下拉/复选框/日期选择器/数据绑定）不建模（sdt 拆壳保内容）"
+      },
+      {
+        "category": "interactivity-loss",
+        "severity": "medium",
+        "part": "word/footer1.xml",
+        "element": "w:sdtPr",
+        "count": 1,
+        "note": "内容控件属性（占位提示/下拉/复选框/日期选择器/数据绑定）不建模（sdt 拆壳保内容）"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/numbering.xml",
+        "element": "w:vanish",
+        "count": 1,
+        "note": "隐藏文字格式（w:vanish）不建模——隐藏内容按普通文字渲染"
+      },
+      {
+        "category": "degraded",
+        "severity": "medium",
+        "part": "word/numbering.xml",
+        "element": "w:specVanish",
+        "count": 1,
+        "note": "样式分隔隐藏段落标记（w:specVanish）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:jc",
+        "count": 317,
+        "note": "表格行对齐（w:trPr/w:jc）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:lvlJc",
+        "count": 280,
+        "note": "编号标签对齐（w:lvlJc）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:webHidden",
+        "count": 147,
+        "note": "Web 隐藏（w:webHidden）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:rFonts",
+        "count": 144,
+        "note": "rFonts/@hint（东亚字体提示）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:bottom",
+        "count": 93,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:top",
+        "count": 82,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:left",
+        "count": 65,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "w:right",
+        "count": 65,
+        "note": "边框间距（@space）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/numbering.xml",
+        "element": "w:ind",
+        "count": 50,
+        "note": "首行缩进（numbering lvl 等未消费上下文）不建模"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "wp:inline",
+        "count": 46,
+        "note": "行内图上留白（@distT）不建模（左右留白已建模）"
+      },
+      {
+        "category": "degraded",
+        "severity": "low",
+        "part": "word/document.xml",
+        "element": "wp:inline",
+        "count": 46,
+        "note": "行内图下留白（@distB）不建模（同上）"
+      }
+    ]
+  },
+  "contactSheet": "contact-sheet.png",
+  "pageFiles": [
+    {
+      "page": 1,
+      "file": "page-01.png",
+      "textChars": 753,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 2,
+      "file": "page-02.png",
+      "textChars": 772,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 3,
+      "file": "page-03.png",
+      "textChars": 580,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 4,
+      "file": "page-04.png",
+      "textChars": 785,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 5,
+      "file": "page-05.png",
+      "textChars": 1023,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 6,
+      "file": "page-06.png",
+      "textChars": 1710,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 7,
+      "file": "page-07.png",
+      "textChars": 1513,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 8,
+      "file": "page-08.png",
+      "textChars": 1642,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 9,
+      "file": "page-09.png",
+      "textChars": 1731,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 10,
+      "file": "page-10.png",
+      "textChars": 847,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 11,
+      "file": "page-11.png",
+      "textChars": 902,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 12,
+      "file": "page-12.png",
+      "textChars": 1866,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 13,
+      "file": "page-13.png",
+      "textChars": 1848,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 14,
+      "file": "page-14.png",
+      "textChars": 378,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 15,
+      "file": "page-15.png",
+      "textChars": 336,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 16,
+      "file": "page-16.png",
+      "textChars": 1217,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 17,
+      "file": "page-17.png",
+      "textChars": 1017,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 18,
+      "file": "page-18.png",
+      "textChars": 1121,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 19,
+      "file": "page-19.png",
+      "textChars": 1195,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 20,
+      "file": "page-20.png",
+      "textChars": 1083,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 21,
+      "file": "page-21.png",
+      "textChars": 1106,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 22,
+      "file": "page-22.png",
+      "textChars": 1055,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 23,
+      "file": "page-23.png",
+      "textChars": 1135,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 24,
+      "file": "page-24.png",
+      "textChars": 1281,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 25,
+      "file": "page-25.png",
+      "textChars": 796,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 26,
+      "file": "page-26.png",
+      "textChars": 243,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 27,
+      "file": "page-27.png",
+      "textChars": 848,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 28,
+      "file": "page-28.png",
+      "textChars": 1721,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 29,
+      "file": "page-29.png",
+      "textChars": 540,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 30,
+      "file": "page-30.png",
+      "textChars": 101,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 31,
+      "file": "page-31.png",
+      "textChars": 855,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 32,
+      "file": "page-32.png",
+      "textChars": 419,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 33,
+      "file": "page-33.png",
+      "textChars": 471,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 34,
+      "file": "page-34.png",
+      "textChars": 596,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 35,
+      "file": "page-35.png",
+      "textChars": 955,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 36,
+      "file": "page-36.png",
+      "textChars": 471,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 37,
+      "file": "page-37.png",
+      "textChars": 719,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 38,
+      "file": "page-38.png",
+      "textChars": 273,
+      "media": 3,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 39,
+      "file": "page-39.png",
+      "textChars": 484,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 40,
+      "file": "page-40.png",
+      "textChars": 509,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 41,
+      "file": "page-41.png",
+      "textChars": 589,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 42,
+      "file": "page-42.png",
+      "textChars": 299,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 43,
+      "file": "page-43.png",
+      "textChars": 412,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 44,
+      "file": "page-44.png",
+      "textChars": 430,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 45,
+      "file": "page-45.png",
+      "textChars": 104,
+      "media": 3,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 46,
+      "file": "page-46.png",
+      "textChars": 583,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 47,
+      "file": "page-47.png",
+      "textChars": 383,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 48,
+      "file": "page-48.png",
+      "textChars": 276,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 49,
+      "file": "page-49.png",
+      "textChars": 582,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 50,
+      "file": "page-50.png",
+      "textChars": 213,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 51,
+      "file": "page-51.png",
+      "textChars": 419,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 52,
+      "file": "page-52.png",
+      "textChars": 441,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 53,
+      "file": "page-53.png",
+      "textChars": 29,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 54,
+      "file": "page-54.png",
+      "textChars": 345,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 55,
+      "file": "page-55.png",
+      "textChars": 42,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 56,
+      "file": "page-56.png",
+      "textChars": 413,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 57,
+      "file": "page-57.png",
+      "textChars": 33,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 58,
+      "file": "page-58.png",
+      "textChars": 371,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 59,
+      "file": "page-59.png",
+      "textChars": 27,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 60,
+      "file": "page-60.png",
+      "textChars": 1581,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 61,
+      "file": "page-61.png",
+      "textChars": 1874,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 62,
+      "file": "page-62.png",
+      "textChars": 1727,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 63,
+      "file": "page-63.png",
+      "textChars": 1650,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 64,
+      "file": "page-64.png",
+      "textChars": 1481,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 65,
+      "file": "page-65.png",
+      "textChars": 1925,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 66,
+      "file": "page-66.png",
+      "textChars": 1442,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 67,
+      "file": "page-67.png",
+      "textChars": 31,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 68,
+      "file": "page-68.png",
+      "textChars": 1497,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 69,
+      "file": "page-69.png",
+      "textChars": 1716,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 70,
+      "file": "page-70.png",
+      "textChars": 1410,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 71,
+      "file": "page-71.png",
+      "textChars": 1519,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 72,
+      "file": "page-72.png",
+      "textChars": 1665,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 73,
+      "file": "page-73.png",
+      "textChars": 1857,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 74,
+      "file": "page-74.png",
+      "textChars": 1384,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 75,
+      "file": "page-75.png",
+      "textChars": 1856,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 76,
+      "file": "page-76.png",
+      "textChars": 1540,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 77,
+      "file": "page-77.png",
+      "textChars": 1768,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 78,
+      "file": "page-78.png",
+      "textChars": 1766,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 79,
+      "file": "page-79.png",
+      "textChars": 1883,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 80,
+      "file": "page-80.png",
+      "textChars": 1068,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 81,
+      "file": "page-81.png",
+      "textChars": 1777,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 82,
+      "file": "page-82.png",
+      "textChars": 1930,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 83,
+      "file": "page-83.png",
+      "textChars": 1941,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 84,
+      "file": "page-84.png",
+      "textChars": 1756,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 85,
+      "file": "page-85.png",
+      "textChars": 1840,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 86,
+      "file": "page-86.png",
+      "textChars": 1939,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 87,
+      "file": "page-87.png",
+      "textChars": 1982,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 88,
+      "file": "page-88.png",
+      "textChars": 1773,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 89,
+      "file": "page-89.png",
+      "textChars": 1524,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 90,
+      "file": "page-90.png",
+      "textChars": 1932,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 91,
+      "file": "page-91.png",
+      "textChars": 1622,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 92,
+      "file": "page-92.png",
+      "textChars": 1443,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 93,
+      "file": "page-93.png",
+      "textChars": 2072,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 94,
+      "file": "page-94.png",
+      "textChars": 1925,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 95,
+      "file": "page-95.png",
+      "textChars": 1732,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 96,
+      "file": "page-96.png",
+      "textChars": 1383,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 97,
+      "file": "page-97.png",
+      "textChars": 1788,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 98,
+      "file": "page-98.png",
+      "textChars": 1045,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 99,
+      "file": "page-99.png",
+      "textChars": 1387,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 100,
+      "file": "page-100.png",
+      "textChars": 1339,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 101,
+      "file": "page-101.png",
+      "textChars": 1064,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 102,
+      "file": "page-102.png",
+      "textChars": 1042,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 103,
+      "file": "page-103.png",
+      "textChars": 1258,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 104,
+      "file": "page-104.png",
+      "textChars": 1133,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 105,
+      "file": "page-105.png",
+      "textChars": 1099,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 106,
+      "file": "page-106.png",
+      "textChars": 1317,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 107,
+      "file": "page-107.png",
+      "textChars": 1433,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 108,
+      "file": "page-108.png",
+      "textChars": 987,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 109,
+      "file": "page-109.png",
+      "textChars": 1702,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 110,
+      "file": "page-110.png",
+      "textChars": 2139,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 111,
+      "file": "page-111.png",
+      "textChars": 1341,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 112,
+      "file": "page-112.png",
+      "textChars": 778,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 113,
+      "file": "page-113.png",
+      "textChars": 741,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 114,
+      "file": "page-114.png",
+      "textChars": 917,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 115,
+      "file": "page-115.png",
+      "textChars": 859,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 116,
+      "file": "page-116.png",
+      "textChars": 752,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 117,
+      "file": "page-117.png",
+      "textChars": 678,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 118,
+      "file": "page-118.png",
+      "textChars": 1344,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 119,
+      "file": "page-119.png",
+      "textChars": 1490,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 120,
+      "file": "page-120.png",
+      "textChars": 743,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 121,
+      "file": "page-121.png",
+      "textChars": 767,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 122,
+      "file": "page-122.png",
+      "textChars": 649,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 123,
+      "file": "page-123.png",
+      "textChars": 1357,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 124,
+      "file": "page-124.png",
+      "textChars": 1568,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 125,
+      "file": "page-125.png",
+      "textChars": 1366,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 126,
+      "file": "page-126.png",
+      "textChars": 837,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 127,
+      "file": "page-127.png",
+      "textChars": 664,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 128,
+      "file": "page-128.png",
+      "textChars": 763,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 129,
+      "file": "page-129.png",
+      "textChars": 897,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 130,
+      "file": "page-130.png",
+      "textChars": 672,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 131,
+      "file": "page-131.png",
+      "textChars": 1311,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 132,
+      "file": "page-132.png",
+      "textChars": 1433,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 133,
+      "file": "page-133.png",
+      "textChars": 1364,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 134,
+      "file": "page-134.png",
+      "textChars": 1653,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 135,
+      "file": "page-135.png",
+      "textChars": 1626,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 136,
+      "file": "page-136.png",
+      "textChars": 691,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 137,
+      "file": "page-137.png",
+      "textChars": 1130,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 138,
+      "file": "page-138.png",
+      "textChars": 1400,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 139,
+      "file": "page-139.png",
+      "textChars": 1509,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 140,
+      "file": "page-140.png",
+      "textChars": 1275,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 141,
+      "file": "page-141.png",
+      "textChars": 805,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 142,
+      "file": "page-142.png",
+      "textChars": 1528,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 143,
+      "file": "page-143.png",
+      "textChars": 1539,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 144,
+      "file": "page-144.png",
+      "textChars": 1666,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 145,
+      "file": "page-145.png",
+      "textChars": 1272,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 146,
+      "file": "page-146.png",
+      "textChars": 662,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 147,
+      "file": "page-147.png",
+      "textChars": 1088,
+      "media": 2,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 148,
+      "file": "page-148.png",
+      "textChars": 1501,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 149,
+      "file": "page-149.png",
+      "textChars": 1186,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 150,
+      "file": "page-150.png",
+      "textChars": 1782,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 151,
+      "file": "page-151.png",
+      "textChars": 1230,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 152,
+      "file": "page-152.png",
+      "textChars": 600,
+      "media": 1,
+      "nearBlank": false,
+      "clipped": false
+    },
+    {
+      "page": 153,
+      "file": "page-153.png",
+      "textChars": 340,
+      "media": 0,
+      "nearBlank": false,
+      "clipped": false
+    }
+  ]
+}

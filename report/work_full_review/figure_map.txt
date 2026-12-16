@@ -1,0 +1,186 @@
+IMAGE block=82 paraId=7B836F2C images=['media/report_1769187828_01_org_chart.png'] extents=[(5940000, 2508000)]
+FIGURE 01 block=83 paraId=3B138C6E caption='Модель организационной структуры гостиницы Kivana' prev=(82, ['media/report_1769187828_01_org_chart.png'], [(5940000, 2508000)])
+IMAGE block=94 paraId=2C1A5E56 images=['media/report_1769187829_analog_1.png'] extents=[(5940000, 3339619)]
+FIGURE 02 block=95 paraId=3BCF9B80 caption='Главная страница web-сайта сети AZIMUT Hotels' prev=(94, ['media/report_1769187829_analog_1.png'], [(5940000, 3339619)])
+IMAGE block=100 paraId=7BC827AA images=['media/report_1769187830_analog_2.png'] extents=[(5940000, 3339619)]
+FIGURE 03 block=101 paraId=077E5E66 caption='Главная страница web-сайта сети отелей Cosmos' prev=(100, ['media/report_1769187830_analog_2.png'], [(5940000, 3339619)])
+IMAGE block=126 paraId=489378C4 images=['media/report_1769187831_02_ie_logical.png'] extents=[(5729552, 7740000)]
+FIGURE 04 block=127 paraId=6C35821A caption='Полная атрибутивная информационно-логическая модель данных' prev=(126, ['media/report_1769187831_02_ie_logical.png'], [(5729552, 7740000)])
+IMAGE block=141 paraId=10B1D086 images=['media/report_1769187832_03_db_schema.png'] extents=[(5940000, 6499538)]
+FIGURE 05 block=142 paraId=7BF5DF42 caption='Схема базы данных' prev=(141, ['media/report_1769187832_03_db_schema.png'], [(5940000, 6499538)])
+IMAGE block=145 paraId=7B4699C0 images=['media/report_1769187833_04_deployment.png'] extents=[(4904964, 5040000)]
+FIGURE 06 block=146 paraId=70CFF334 caption='Диаграмма размещения компонентов web-приложения' prev=(145, ['media/report_1769187833_04_deployment.png'], [(4904964, 5040000)])
+IMAGE block=183 paraId=2E821506 images=['media/report_1769187834_05_uc_visitor.png'] extents=[(5186452, 4680000)]
+FIGURE 07 block=184 paraId=4373AAF4 caption='Диаграмма вариантов использования неавторизованного пользователя' prev=(183, ['media/report_1769187834_05_uc_visitor.png'], [(5186452, 4680000)])
+IMAGE block=185 paraId=60AF0CC4 images=['media/report_1769187835_06_uc_guest.png'] extents=[(5063344, 4680000)]
+FIGURE 08 block=186 paraId=38C3F2E4 caption='Диаграмма вариантов использования гостя' prev=(185, ['media/report_1769187835_06_uc_guest.png'], [(5063344, 4680000)])
+IMAGE block=187 paraId=2F689158 images=['media/report_1769187836_07_uc_admin.png'] extents=[(5940000, 3797037)]
+FIGURE 09 block=188 paraId=2D5CC39C caption='Диаграмма вариантов использования администратора' prev=(187, ['media/report_1769187836_07_uc_admin.png'], [(5940000, 3797037)])
+IMAGE block=191 paraId=7E2FA7D8 images=['media/report_1769187837_08_act_booking.png'] extents=[(4672519, 6840000)]
+FIGURE 10 block=192 paraId=78249106 caption='Диаграмма деятельности «Бронирование номера»' prev=(191, ['media/report_1769187837_08_act_booking.png'], [(4672519, 6840000)])
+IMAGE block=194 paraId=164038B0 images=['media/report_1769187838_09_act_auth.png'] extents=[(4564960, 6480000)]
+FIGURE 11 block=195 paraId=513FBE26 caption='Диаграмма деятельности «Регистрация и вход в систему»' prev=(194, ['media/report_1769187838_09_act_auth.png'], [(4564960, 6480000)])
+IMAGE block=197 paraId=23E84BF6 images=['media/report_1769187839_10_act_admin.png'] extents=[(5640000, 6120000)]
+FIGURE 12 block=198 paraId=7011903A caption='Диаграмма деятельности «Обработка заявки администратором»' prev=(197, ['media/report_1769187839_10_act_admin.png'], [(5640000, 6120000)])
+IMAGE block=202 paraId=0B078254 images=['media/report_1769187840_01_home_guest.png'] extents=[(4680000, 2631215)]
+FIGURE 13 block=203 paraId=5ED4CCAA caption='Главная страница неавторизованного пользователя' prev=(202, ['media/report_1769187840_01_home_guest.png'], [(4680000, 2631215)])
+IMAGE block=205 paraId=7716B03E images=['media/report_1769187841_02_login.png'] extents=[(4140000, 2327613)]
+FIGURE 14 block=206 paraId=4A90939E caption='Страница входа' prev=(205, ['media/report_1769187841_02_login.png'], [(4140000, 2327613)])
+IMAGE block=208 paraId=11C2462C images=['media/report_1769187842_03_register_filled.png'] extents=[(4680000, 2631215)]
+FIGURE 15 block=209 paraId=6D8401AA caption='Заполненная форма регистрации' prev=(208, ['media/report_1769187842_03_register_filled.png'], [(4680000, 2631215)])
+IMAGE block=210 paraId=4B078F3E images=['media/report_1769187843_04_register_done.png'] extents=[(4140000, 2327613)]
+FIGURE 16 block=211 paraId=5F656752 caption='Сообщение после регистрации' prev=(210, ['media/report_1769187843_04_register_done.png'], [(4140000, 2327613)])
+IMAGE block=213 paraId=5E947294 images=['media/report_1769187844_05_verify_email.png'] extents=[(4140000, 2327613)]
+FIGURE 17 block=214 paraId=58D98076 caption='Страница подтверждения электронной почты' prev=(213, ['media/report_1769187844_05_verify_email.png'], [(4140000, 2327613)])
+IMAGE block=216 paraId=628A3074 images=['media/report_1769187845_06_forgot_password.png'] extents=[(4140000, 2327613)]
+FIGURE 18 block=217 paraId=04448428 caption='Страница восстановления пароля' prev=(216, ['media/report_1769187845_06_forgot_password.png'], [(4140000, 2327613)])
+IMAGE block=218 paraId=7E693A4E images=['media/report_1769187846_31_forgot_password_sent.png'] extents=[(4140000, 2327613)]
+FIGURE 19 block=219 paraId=242D2ECA caption='Сообщение об отправке ссылки для сброса пароля' prev=(218, ['media/report_1769187846_31_forgot_password_sent.png'], [(4140000, 2327613)])
+IMAGE block=220 paraId=1B0AB76A images=['media/report_1769187847_32_reset_password.png'] extents=[(4140000, 2327613)]
+FIGURE 20 block=221 paraId=66CDA44C caption='Страница установки нового пароля' prev=(220, ['media/report_1769187847_32_reset_password.png'], [(4140000, 2327613)])
+IMAGE block=223 paraId=117E59A0 images=['media/report_1769187848_07_home_client.png'] extents=[(4680000, 2631215)]
+FIGURE 21 block=224 paraId=29414CFC caption='Главная страница авторизованного пользователя' prev=(223, ['media/report_1769187848_07_home_client.png'], [(4680000, 2631215)])
+IMAGE block=226 paraId=6BB3BCE6 images=['media/report_1769187849_08_rooms_catalog.png'] extents=[(4680000, 4447027)]
+FIGURE 22 block=227 paraId=79029A3E caption='Страница «Номера»' prev=(226, ['media/report_1769187849_08_rooms_catalog.png'], [(4680000, 4447027)])
+IMAGE block=229 paraId=3AF52186 images=['media/report_1769187850_33_room_card_guest.png'] extents=[(4680000, 2631215)]
+FIGURE 23 block=230 paraId=59655FAA caption='Страница номера для неавторизованного пользователя' prev=(229, ['media/report_1769187850_33_room_card_guest.png'], [(4680000, 2631215)])
+IMAGE block=231 paraId=4FCB4024 images=['media/report_1769187851_09_room_card.png'] extents=[(4680000, 2631215)]
+FIGURE 24 block=232 paraId=5F553844 caption='Страница номера с формой бронирования' prev=(231, ['media/report_1769187851_09_room_card.png'], [(4680000, 2631215)])
+IMAGE block=234 paraId=78E9D6DE images=['media/report_1769187852_10_booking_form_filled.png'] extents=[(4680000, 6084685)]
+FIGURE 25 block=235 paraId=69666790 caption='Заполненная форма бронирования' prev=(234, ['media/report_1769187852_10_booking_form_filled.png'], [(4680000, 6084685)])
+IMAGE block=237 paraId=57D2DA44 images=['media/report_1769187853_11_booking_submitted.png'] extents=[(4680000, 2631215)]
+FIGURE 26 block=238 paraId=4A975696 caption='Результат отправки заявки на бронирование' prev=(237, ['media/report_1769187853_11_booking_submitted.png'], [(4680000, 2631215)])
+IMAGE block=240 paraId=7EF7ADD8 images=['media/report_1769187854_17_services.png'] extents=[(4680000, 4680000)]
+FIGURE 27 block=241 paraId=37442934 caption='Страница «Услуги»' prev=(240, ['media/report_1769187854_17_services.png'], [(4680000, 4680000)])
+IMAGE block=243 paraId=6ECAA952 images=['media/report_1769187855_18_contacts.png'] extents=[(4680000, 2631215)]
+FIGURE 28 block=244 paraId=3AB4E606 caption='Страница «Контакты»' prev=(243, ['media/report_1769187855_18_contacts.png'], [(4680000, 2631215)])
+IMAGE block=245 paraId=1F0FF4E8 images=['media/report_1769187856_30_privacy.png'] extents=[(4680000, 2631215)]
+FIGURE 29 block=246 paraId=0C21CCCA caption='Страница «Обработка персональных данных»' prev=(245, ['media/report_1769187856_30_privacy.png'], [(4680000, 2631215)])
+IMAGE block=247 paraId=5EA4E246 images=['media/report_1769187857_34_error_404.png'] extents=[(4140000, 2327613)]
+FIGURE 30 block=248 paraId=61B9EE16 caption='Страница ошибки 404' prev=(247, ['media/report_1769187857_34_error_404.png'], [(4140000, 2327613)])
+IMAGE block=250 paraId=12970912 images=['media/report_1769187858_12_account.png'] extents=[(4680000, 2631215)]
+FIGURE 31 block=251 paraId=25C4A3B2 caption='Личный кабинет гостя, страница «Обзор»' prev=(250, ['media/report_1769187858_12_account.png'], [(4680000, 2631215)])
+IMAGE block=253 paraId=3A90015E images=['media/report_1769187859_13_account_bookings.png'] extents=[(4680000, 4447027)]
+FIGURE 32 block=254 paraId=20E9C00E caption='Страница «Мои брони»' prev=(253, ['media/report_1769187859_13_account_bookings.png'], [(4680000, 4447027)])
+IMAGE block=256 paraId=7269AEE4 images=['media/report_1769187860_14_account_booking_detail.png'] extents=[(4680000, 5615314)]
+FIGURE 33 block=257 paraId=314E0DB6 caption='Страница брони в личном кабинете' prev=(256, ['media/report_1769187860_14_account_booking_detail.png'], [(4680000, 5615314)])
+IMAGE block=259 paraId=2DEEF936 images=['media/report_1769187861_15_service_order_form.png'] extents=[(4680000, 2631215)]
+FIGURE 34 block=260 paraId=364AE254 caption='Форма заказа услуги к брони' prev=(259, ['media/report_1769187861_15_service_order_form.png'], [(4680000, 2631215)])
+IMAGE block=262 paraId=3C56D9A6 images=['media/report_1769187862_16_account_profile.png'] extents=[(4680000, 2631215)]
+FIGURE 35 block=263 paraId=177EE3CC caption='Страница «Профиль»' prev=(262, ['media/report_1769187862_16_account_profile.png'], [(4680000, 2631215)])
+IMAGE block=265 paraId=5BC6FDF2 images=['media/report_1769187863_19_admin_bookings.png'] extents=[(4680000, 4984919)]
+FIGURE 36 block=266 paraId=2C0D8E7E caption='Страница «Заявки» администратора' prev=(265, ['media/report_1769187863_19_admin_bookings.png'], [(4680000, 4984919)])
+IMAGE block=268 paraId=27FB925C images=['media/report_1769187864_20_admin_booking_detail.png'] extents=[(4680000, 3275314)]
+FIGURE 37 block=269 paraId=5B066416 caption='Детальная информация о заявке' prev=(268, ['media/report_1769187864_20_admin_booking_detail.png'], [(4680000, 3275314)])
+IMAGE block=271 paraId=73B16A3A images=['media/report_1769187865_21_admin_status_dialog.png'] extents=[(4680000, 2631215)]
+FIGURE 38 block=272 paraId=53BC02EC caption='Окно подтверждения брони' prev=(271, ['media/report_1769187865_21_admin_status_dialog.png'], [(4680000, 2631215)])
+IMAGE block=273 paraId=5CD40C70 images=['media/report_1769187866_22_admin_status_changed.png'] extents=[(4680000, 2771683)]
+FIGURE 39 block=274 paraId=70DC99E8 caption='Заявка после подтверждения' prev=(273, ['media/report_1769187866_22_admin_status_changed.png'], [(4680000, 2771683)])
+IMAGE block=276 paraId=42F97E78 images=['media/report_1769187867_23_admin_clients.png'] extents=[(4680000, 4210629)]
+FIGURE 40 block=277 paraId=2F6EC4E0 caption='Страница «Клиенты»' prev=(276, ['media/report_1769187867_23_admin_clients.png'], [(4680000, 4210629)])
+IMAGE block=278 paraId=4967C722 images=['media/report_1769187868_24_admin_client_detail.png'] extents=[(4680000, 4912972)]
+FIGURE 41 block=279 paraId=64805800 caption='Карточка клиента' prev=(278, ['media/report_1769187868_24_admin_client_detail.png'], [(4680000, 4912972)])
+IMAGE block=281 paraId=6A7D3F92 images=['media/report_1769187869_25_admin_rooms.png'] extents=[(4680000, 4680000)]
+FIGURE 42 block=282 paraId=453BE1B8 caption='Страница «Номера» администратора' prev=(281, ['media/report_1769187869_25_admin_rooms.png'], [(4680000, 4680000)])
+IMAGE block=283 paraId=59375C12 images=['media/report_1769187870_26_admin_services.png'] extents=[(4680000, 4680000)]
+FIGURE 43 block=284 paraId=6D61C8F8 caption='Страница «Услуги» администратора' prev=(283, ['media/report_1769187870_26_admin_services.png'], [(4680000, 4680000)])
+IMAGE block=286 paraId=7928E060 images=['media/report_1769187871_27_admin_service_orders.png'] extents=[(4680000, 4512122)]
+FIGURE 44 block=287 paraId=4F06D254 caption='Страница «Заказы услуг»' prev=(286, ['media/report_1769187871_27_admin_service_orders.png'], [(4680000, 4512122)])
+IMAGE block=288 paraId=5B0BB04A images=['media/report_1769187872_28_admin_housekeeping.png'] extents=[(4680000, 4680000)]
+FIGURE 45 block=289 paraId=41954112 caption='Страница «Уборка»' prev=(288, ['media/report_1769187872_28_admin_housekeeping.png'], [(4680000, 4680000)])
+IMAGE block=291 paraId=0E2228E0 images=['media/report_1769187873_29_admin_promos.png'] extents=[(4680000, 4680000)]
+FIGURE 46 block=292 paraId=0DE6CBEC caption='Страница «Акции»' prev=(291, ['media/report_1769187873_29_admin_promos.png'], [(4680000, 4680000)])
+
+FIGURE_REFS=[(1, 1), (2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1), (11, 1), (12, 1), (13, 1), (14, 1), (15, 1), (16, 1), (17, 1), (18, 1), (19, 1), (20, 1), (21, 1), (22, 1), (23, 1), (24, 1), (25, 1), (26, 1), (27, 1), (28, 1), (29, 1), (30, 1), (31, 1), (32, 1), (33, 1), (34, 1), (35, 1), (36, 1), (37, 1), (38, 1), (39, 1), (40, 1), (41, 1), (42, 1), (43, 1), (44, 1), (45, 1), (46, 1)]
+TABLE_REFS=[(1, 1), (2, 1), (3, 1), (4, 1), (5, 1)]
+SOURCE_REFS=[(1, 1), (2, 1), (3, 1), (4, 2), (5, 2), (6, 3), (7, 1), (8, 1), (9, 1), (10, 1), (11, 2), (12, 2), (13, 2), (14, 1), (15, 1), (16, 1), (17, 1), (18, 1), (19, 1), (20, 1), (21, 1), (22, 1), (23, 2), (24, 2)]
+
+029 Структурный элемент #0AEAC76A: Нормативные ссылки
+036 Структурный элемент #651CB9AE: Определения, обозначения и сокращения
+054 Структурный элемент #2E63DECE: Введение
+075 Подпись к таблице #5164BC6E: Категории номеров гостиницы
+083 Подпись к иллюстрации #3B138C6E: Модель организационной структуры гостиницы Kivana
+095 Подпись к иллюстрации #3BCF9B80: Главная страница web-сайта сети AZIMUT Hotels
+101 Подпись к иллюстрации #077E5E66: Главная страница web-сайта сети отелей Cosmos
+104 Подпись к таблице #5B67ADE2: Сравнение аналогов с разрабатываемым web-приложением
+127 Подпись к иллюстрации #6C35821A: Полная атрибутивная информационно-логическая модель данных
+129 Подпись к таблице #0A855E52: Описание сущностей логической модели базы данных
+134 Подпись к таблице #52CE36CC: Описание таблиц и полей физической базы данных
+142 Подпись к иллюстрации #7BF5DF42: Схема базы данных
+146 Подпись к иллюстрации #70CFF334: Диаграмма размещения компонентов web-приложения
+148 Подпись к таблице #16028508: Описание компонентов web-приложения
+184 Подпись к иллюстрации #4373AAF4: Диаграмма вариантов использования неавторизованного пользователя
+186 Подпись к иллюстрации #38C3F2E4: Диаграмма вариантов использования гостя
+188 Подпись к иллюстрации #2D5CC39C: Диаграмма вариантов использования администратора
+192 Подпись к иллюстрации #78249106: Диаграмма деятельности «Бронирование номера»
+195 Подпись к иллюстрации #513FBE26: Диаграмма деятельности «Регистрация и вход в систему»
+198 Подпись к иллюстрации #7011903A: Диаграмма деятельности «Обработка заявки администратором»
+203 Подпись к иллюстрации #5ED4CCAA: Главная страница неавторизованного пользователя
+206 Подпись к иллюстрации #4A90939E: Страница входа
+209 Подпись к иллюстрации #6D8401AA: Заполненная форма регистрации
+211 Подпись к иллюстрации #5F656752: Сообщение после регистрации
+214 Подпись к иллюстрации #58D98076: Страница подтверждения электронной почты
+217 Подпись к иллюстрации #04448428: Страница восстановления пароля
+219 Подпись к иллюстрации #242D2ECA: Сообщение об отправке ссылки для сброса пароля
+221 Подпись к иллюстрации #66CDA44C: Страница установки нового пароля
+224 Подпись к иллюстрации #29414CFC: Главная страница авторизованного пользователя
+227 Подпись к иллюстрации #79029A3E: Страница «Номера»
+230 Подпись к иллюстрации #59655FAA: Страница номера для неавторизованного пользователя
+232 Подпись к иллюстрации #5F553844: Страница номера с формой бронирования
+235 Подпись к иллюстрации #69666790: Заполненная форма бронирования
+238 Подпись к иллюстрации #4A975696: Результат отправки заявки на бронирование
+241 Подпись к иллюстрации #37442934: Страница «Услуги»
+244 Подпись к иллюстрации #3AB4E606: Страница «Контакты»
+246 Подпись к иллюстрации #0C21CCCA: Страница «Обработка персональных данных»
+248 Подпись к иллюстрации #61B9EE16: Страница ошибки 404
+251 Подпись к иллюстрации #25C4A3B2: Личный кабинет гостя, страница «Обзор»
+254 Подпись к иллюстрации #20E9C00E: Страница «Мои брони»
+257 Подпись к иллюстрации #314E0DB6: Страница брони в личном кабинете
+260 Подпись к иллюстрации #364AE254: Форма заказа услуги к брони
+263 Подпись к иллюстрации #177EE3CC: Страница «Профиль»
+266 Подпись к иллюстрации #2C0D8E7E: Страница «Заявки» администратора
+269 Подпись к иллюстрации #5B066416: Детальная информация о заявке
+272 Подпись к иллюстрации #53BC02EC: Окно подтверждения брони
+274 Подпись к иллюстрации #70DC99E8: Заявка после подтверждения
+277 Подпись к иллюстрации #2F6EC4E0: Страница «Клиенты»
+279 Подпись к иллюстрации #64805800: Карточка клиента
+282 Подпись к иллюстрации #453BE1B8: Страница «Номера» администратора
+284 Подпись к иллюстрации #6D61C8F8: Страница «Услуги» администратора
+287 Подпись к иллюстрации #4F06D254: Страница «Заказы услуг»
+289 Подпись к иллюстрации #41954112: Страница «Уборка»
+292 Подпись к иллюстрации #0DE6CBEC: Страница «Акции»
+293 Структурный элемент #6DDBBECC: Заключение
+311 Структурный элемент #165B1306: Список использованных источников
+336 Структурный элемент #0EB761C6: ПРИЛОЖЕНИЕ А
+339 Подпись к листингу #75F9B456: Листинг А.1 — Содержимое файла docker-compose.yml
+342 Подпись к листингу #4ECD4F62: Листинг А.2 — Содержимое файла .env.example
+345 Подпись к листингу #5B984E7C: Листинг А.3 — Содержимое файла frontend/nuxt.config.ts
+348 Подпись к листингу #7E78F1DA: Листинг А.4 — Содержимое файла backend/app/database.py
+351 Структурный элемент #3AA1F524: ПРИЛОЖЕНИЕ Б
+354 Подпись к листингу #771F334E: Листинг Б.1 — Содержимое файла backend/app/main.py
+357 Подпись к листингу #2293F318: Листинг Б.2 — Содержимое файла backend/app/sessions.py
+360 Подпись к листингу #380D98E6: Листинг Б.3 — Содержимое файла frontend/app/middleware/auth.global.ts
+363 Структурный элемент #016F326E: ПРИЛОЖЕНИЕ В
+366 Подпись к листингу #7159EFE8: Листинг В.1 — Содержимое файла backend/app/routers/hotel.py
+369 Подпись к листингу #594B3D28: Листинг В.2 — Содержимое файла backend/app/routers/rooms.py
+372 Подпись к листингу #21023400: Листинг В.3 — Содержимое файла backend/app/routers/services.py
+375 Подпись к листингу #6313A924: Листинг В.4 — Содержимое файла backend/app/routers/bookings.py
+378 Подпись к листингу #7C11DF2E: Листинг В.5 — Содержимое файла backend/app/routers/auth.py
+381 Подпись к листингу #67E6088A: Листинг В.6 — Содержимое файла backend/app/routers/account.py
+384 Подпись к листингу #1F6120F0: Листинг В.7 — Содержимое файла backend/app/routers/admin.py
+387 Подпись к листингу #23EA3BF8: Листинг В.8 — Содержимое файла backend/app/routers/admin_crm.py
+390 Подпись к листингу #130597A8: Листинг В.9 — Содержимое файла backend/app/routers/admin_rooms.py
+393 Подпись к листингу #3F63AC00: Листинг В.10 — Содержимое файла backend/app/routers/admin_services.py
+396 Структурный элемент #6F67966C: ПРИЛОЖЕНИЕ Г
+399 Подпись к листингу #1ED80EA2: Листинг Г.1 — Содержимое файла backend/app/models.py
+402 Подпись к листингу #49B3FE9A: Листинг Г.2 — Содержимое файла backend/app/schemas.py
+405 Структурный элемент #5E24DE94: ПРИЛОЖЕНИЕ Д
+408 Подпись к листингу #2DD97602: Листинг Д.1 — Код страницы «Главная» (frontend/app/pages/index.vue)
+411 Подпись к листингу #7C89E07A: Листинг Д.2 — Код страницы «Номера» (frontend/app/pages/rooms/index.vue)
+414 Подпись к листингу #6BC37A4E: Листинг Д.3 — Код страницы номера (frontend/app/pages/rooms/[slug].vue)
+417 Подпись к листингу #63065F40: Листинг Д.4 — Код формы бронирования (frontend/app/components/BookingForm.vue)
+420 Подпись к листингу #16DC2EAA: Листинг Д.5 — Код страницы «Вход» (frontend/app/pages/login.vue)
+423 Подпись к листингу #3B8D4072: Листинг Д.6 — Код страницы «Регистрация» (frontend/app/pages/register.vue)
+426 Подпись к листингу #0993DC62: Листинг Д.7 — Код страницы «Мои брони» (frontend/app/pages/account/bookings/index.vue)
+429 Подпись к листингу #64CB9EB2: Листинг Д.8 — Код страницы брони (frontend/app/pages/account/bookings/[id].vue)
+432 Подпись к листингу #616F7C54: Листинг Д.9 — Код страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)

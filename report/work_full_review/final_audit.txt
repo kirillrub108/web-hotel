@@ -1,0 +1,9 @@
+DOCX: C:\Users\Kirill\Desktop\web-hotel\report\Курсовая_работа_Рубец_проверено.docx
+Figures: 46; images: 46; listings: 28; TOC entries: 21
+Figure 1: ('Модель организационной структуры гостиницы Kivana', (1800, 760))
+Figure 5: ('Схема базы данных', (1603, 1754))
+Figure 41: ('Карточка клиента', (1366, 2011))
+All figure references 1–46: exactly once
+All table references 1–5 and source references 1–24: present
+Known text defects: absent; expected corrections: present
+ZIP integrity: OK
