@@ -44,8 +44,9 @@ def _tables():
 def ie_logical_puml() -> str:
     """Логическая модель в нотации IE (crow's foot): сущности и атрибуты по-русски."""
     lines = ["@startuml", "!include _style.iuml", "hide circle", "skinparam linetype ortho",
-             "skinparam defaultFontSize 12", "skinparam ClassBackgroundColor #FFFFFF",
-             "skinparam ClassBorderColor #333333", "skinparam nodesep 40", "skinparam ranksep 50"]
+             "skinparam dpi 200", "skinparam defaultFontSize 14", "skinparam ClassBackgroundColor #FFFFFF",
+             "skinparam ClassBorderColor #333333", "skinparam EntityBackgroundColor #FFFFFF",
+             "skinparam EntityBorderColor #333333", "skinparam nodesep 55", "skinparam ranksep 65"]
     for t in _tables():
         ent, _, cols = ENTITIES[t.name]
         lines.append(f'entity "{ent}" as {t.name} {{')
@@ -82,15 +83,15 @@ def db_schema_dot() -> str:
     out = ['digraph schema {',
            '  graph [rankdir=LR, dpi=150, nodesep=0.12, ranksep=0.45, fontname="Arial", bgcolor="white",'
            ' splines=spline, newrank=true];',
-           '  node [shape=plaintext, fontname="Arial", fontsize=10];',
-           '  edge [color="#444444", arrowsize=0.7, dir=both, arrowtail=crow, arrowhead=tee];']
+           '  node [shape=plaintext, fontname="Arial", fontsize=12];',
+           '  edge [color="#444444", arrowsize=0.8, dir=both, arrowtail=crow, arrowhead=tee];']
     for col in SCHEMA_COLUMNS:
         out.append("  { rank=same; " + "; ".join(col) + "; }")
         out.extend(f"  {a} -> {b} [style=invis];" for a, b in zip(col, col[1:]))
     for t in _tables():
-        rows = [f'<TR><TD COLSPAN="2" BGCOLOR="#D9E2F3"><B>{t.name}</B></TD></TR>']
+        rows = [f'<TR><TD COLSPAN="2" BGCOLOR="#E6E6E6"><B>{t.name}</B></TD></TR>']
         for c in t.columns:
-            key = "PK " if c.pk else ("FK " if c.fk else "")
+            key = "PK " if c.pk else ("FK " if c.fk else ("UQ " if c.unique else ""))
             suffix = "[]" if c.pg_type.endswith("[]") else ""
             base = c.pg_type.removesuffix("[]")
             typ = base + (f"({c.size})" if c.size.isdigit() else "") + suffix
@@ -106,7 +107,8 @@ def db_schema_dot() -> str:
         for c in t.columns:
             if c.fk:
                 parent, pcol = c.fk.split(".")
-                out.append(f"  {t.name}:{c.name}:e -> {parent}:{pcol}:w;")
+                parent_mark = "odottee" if c.nullable else "tee"
+                out.append(f"  {t.name}:{c.name}:e -> {parent}:{pcol}:w [arrowhead={parent_mark}];")
     out.append("}")
     return "\n".join(out) + "\n"
 

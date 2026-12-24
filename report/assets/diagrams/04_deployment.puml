@@ -1,28 +1,42 @@
 @startuml
 !include _style.iuml
-node "Устройство пользователя" as client {
-  artifact "Web-браузер" as browser
-}
-node "Сервер (Docker Compose)" as host {
-  node "Контейнер frontend\n(Node.js 24)" as fe {
-    component "Nuxt 4: SSR-страницы\nна Vue 3" as nuxt
-    component "Nitro: прокси /api/**" as proxy
-  }
-  node "Контейнер backend\n(Python 3.12)" as be {
-    component "Uvicorn + FastAPI:\nREST API /api" as api
-    component "Alembic: миграции" as alembic
-    component "seed.py: справочники\nи администратор" as seed
-  }
-  node "Контейнер db" as dbn {
-    database "PostgreSQL 16" as pg
+left to right direction
+skinparam defaultFontSize 20
+skinparam stereotypeFontSize 12
+skinparam nodesep 16
+skinparam ranksep 24
+skinparam linetype polyline
+
+node "<<client workstation>>\nУстройство пользователя" as client {
+  node "<<execution environment>>\nОС пользователя" as client_env {
+    artifact "Web-браузер\nHTML / CSS / JavaScript" as browser
   }
 }
-cloud "Resend\n(почтовый API,\nесли настроен)" as resend
-browser --> nuxt : HTTP :3000
-nuxt --> proxy
-proxy --> api : HTTP :8000
-api --> pg : TCP :5432\n(psycopg 3)
-alembic --> pg
-seed --> pg
-api ..> resend : HTTPS\n(при настройке)
+
+node "<<application server>>\nСервер развёртывания" as host {
+  node "<<execution environment>>\nDocker Compose" as compose {
+    node "<<execution environment>>\nfrontend: Node.js 24" as frontend {
+      component "Nuxt 4.5.2 + Nitro\nSSR, Vue 3, proxy /api/**" as web
+    }
+    node "<<execution environment>>\nbackend: Python 3.12" as backend {
+      component "Uvicorn + FastAPI\nREST API /api" as api
+      artifact "Alembic\nмиграции" as alembic
+      artifact "seed.py\nначальные данные" as seed
+    }
+    node "<<execution environment>>\ndb: PostgreSQL 16" as db_node {
+      database "Kivana\nbtree_gist" as pg
+      artifact "db-data\nтом данных" as volume
+    }
+  }
+}
+
+cloud "<<external service>>\nResend" as resend
+
+client -right-> frontend : 1. Браузер: HTTP :3000\nстраница / API
+web -down-> api : 2. HTTP :8000\nNitro → API_BASE
+api -right-> pg : 3. TCP :5432\npsycopg 3
+api -down-> resend : HTTPS\nесли настроен
+alembic ..> pg : запуск
+seed ..> pg : запуск
+pg --> volume : хранение
 @enduml

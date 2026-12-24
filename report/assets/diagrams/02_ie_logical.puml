@@ -2,11 +2,14 @@
 !include _style.iuml
 hide circle
 skinparam linetype ortho
-skinparam defaultFontSize 12
+skinparam dpi 200
+skinparam defaultFontSize 14
 skinparam ClassBackgroundColor #FFFFFF
 skinparam ClassBorderColor #333333
-skinparam nodesep 40
-skinparam ranksep 50
+skinparam EntityBackgroundColor #FFFFFF
+skinparam EntityBorderColor #333333
+skinparam nodesep 55
+skinparam ranksep 65
 entity "Гостиница" as hotels {
   * Код гостиницы <<PK>>
   --

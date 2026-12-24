@@ -1,0 +1,42 @@
+[
+  {
+    "figure": 1,
+    "file": "work\\diagrams_fix\\check\\ref\\fig01.png",
+    "caption": "Рисунок 1 — Диаграмма вариантов использования АС «Кандидаты»"
+  },
+  {
+    "figure": 2,
+    "file": "work\\diagrams_fix\\check\\ref\\fig02.png",
+    "caption": "Рисунок 2 — Диаграмма вариантов использования сценария «Управление карточками кандидатов»"
+  },
+  {
+    "figure": 3,
+    "file": "work\\diagrams_fix\\check\\ref\\fig03.png",
+    "caption": "Рисунок 3 — Диаграмма автомата системы АС «Кандидаты»"
+  },
+  {
+    "figure": 4,
+    "file": "work\\diagrams_fix\\check\\ref\\fig04.png",
+    "caption": "Рисунок 4 — Диаграмма автомата варианта использования «Авторизация пользователя»"
+  },
+  {
+    "figure": 8,
+    "file": "work\\diagrams_fix\\check\\ref\\fig08.png",
+    "caption": "Рисунок 8 — Диаграмма классов базы данных АС «Кандидаты»"
+  },
+  {
+    "figure": 9,
+    "file": "work\\diagrams_fix\\check\\ref\\fig09.png",
+    "caption": "Рисунок 9 — Диаграмма деятельности ВИ «Управление карточками кандидатов»"
+  },
+  {
+    "figure": 10,
+    "file": "work\\diagrams_fix\\check\\ref\\fig10.png",
+    "caption": "Рисунок 10 — Диаграмма деятельности ВИ «Редактирование карточки кандидата»"
+  },
+  {
+    "figure": 11,
+    "file": "work\\diagrams_fix\\check\\ref\\fig11.png",
+    "caption": "Рисунок 11 — Диаграмма развёртывания АС «Кандидаты»"
+  }
+]

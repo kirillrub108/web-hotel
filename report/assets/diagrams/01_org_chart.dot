@@ -1,39 +1,41 @@
-// Модель организационной структуры гостиницы в нотации ARIS Org chart:
-// организационные единицы — овалы, должности — прямоугольники.
 digraph org {
-  graph [rankdir=TB, splines=ortho, nodesep=0.25, ranksep=0.45, dpi=150, fontname="Arial", bgcolor="white"];
-  node  [fontname="Arial", fontsize=12, penwidth=1.2, color="#333333", style=filled];
-  edge  [arrowhead=none, color="#333333", penwidth=1.1];
+  graph [rankdir=TB, dpi=150, bgcolor="white", nodesep=0.14, ranksep=0.32, splines=ortho, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=18, color="#333333", penwidth=1.0, margin="0.07,0.045"];
+  edge [color="#444444", penwidth=1.0, arrowsize=0.65, dir=none];
 
-  hotel    [label="Гостиница Kivana", shape=ellipse, fillcolor="#FFF2CC", width=2.6, height=0.7, peripheries=2];
-  director [label="Директор", shape=box, fillcolor="#FFFFFF", width=1.8];
+  hotel [label="«Organizational unit»\nГостиница Kivana", fillcolor="#E6E6E6"];
+  director [label="«Role»\nДиректор", fillcolor="#FFFFFF"];
 
-  front [label="Служба приёма\nи размещения", shape=ellipse, fillcolor="#FFF2CC"];
-  house [label="Хозяйственная\nслужба", shape=ellipse, fillcolor="#FFF2CC"];
-  food  [label="Служба\nпитания", shape=ellipse, fillcolor="#FFF2CC"];
-  spa   [label="SPA-служба", shape=ellipse, fillcolor="#FFF2CC"];
-  tech  [label="Техническая\nслужба", shape=ellipse, fillcolor="#FFF2CC"];
-  acc   [label="Бухгалтерия", shape=ellipse, fillcolor="#FFF2CC"];
+  reception [label="«Organizational unit»\nСлужба приёма\nи размещения", fillcolor="#E6E6E6"];
+  housekeeping [label="«Organizational unit»\nХозяйственная\nслужба", fillcolor="#E6E6E6"];
+  food [label="«Organizational unit»\nСлужба\nпитания", fillcolor="#E6E6E6"];
+  spa [label="«Organizational unit»\nSPA-служба", fillcolor="#E6E6E6"];
+  technical [label="«Organizational unit»\nТехническая\nслужба", fillcolor="#E6E6E6"];
+  accounting [label="«Organizational unit»\nБухгалтерия", fillcolor="#E6E6E6"];
 
-  front_head [label="Старший\nадминистратор", shape=box, fillcolor="#FFFFFF"];
-  front_adm  [label="Администратор\nстойки приёма", shape=box, fillcolor="#FFFFFF"];
-  driver     [label="Водитель", shape=box, fillcolor="#FFFFFF"];
-  house_head [label="Кастелянша", shape=box, fillcolor="#FFFFFF"];
-  maid       [label="Горничная", shape=box, fillcolor="#FFFFFF"];
-  laundry    [label="Оператор\nпрачечной", shape=box, fillcolor="#FFFFFF"];
-  chef       [label="Шеф-повар", shape=box, fillcolor="#FFFFFF"];
-  cook       [label="Повар", shape=box, fillcolor="#FFFFFF"];
-  waiter     [label="Официант", shape=box, fillcolor="#FFFFFF"];
-  engineer   [label="Инженер", shape=box, fillcolor="#FFFFFF"];
-  masseur    [label="Массажист", shape=box, fillcolor="#FFFFFF"];
-  accountant [label="Главный\nбухгалтер", shape=box, fillcolor="#FFFFFF"];
+  senior [label="«Role»\nСтарший\nадминистратор", fillcolor="#FFFFFF"];
+  housekeeper [label="«Role»\nКастелянша", fillcolor="#FFFFFF"];
+  chef [label="«Role»\nШеф-повар", fillcolor="#FFFFFF"];
+  masseur [label="«Role»\nМассажист", fillcolor="#FFFFFF"];
+  engineer [label="«Role»\nИнженер", fillcolor="#FFFFFF"];
+  accountant [label="«Role»\nГлавный\nбухгалтер", fillcolor="#FFFFFF"];
+
+  receptionist [label="«Role»\nАдминистратор\nстойки приёма", fillcolor="#FFFFFF"];
+  driver [label="«Role»\nВодитель", fillcolor="#FFFFFF"];
+  maid [label="«Role»\nГорничная", fillcolor="#FFFFFF"];
+  laundry [label="«Role»\nОператор\nпрачечной", fillcolor="#FFFFFF"];
+  cook [label="«Role»\nПовар", fillcolor="#FFFFFF"];
+  waiter [label="«Role»\nОфициант", fillcolor="#FFFFFF"];
 
   hotel -> director;
-  director -> {front house food spa tech acc};
-  front -> front_head -> {front_adm driver};
-  house -> house_head -> {maid laundry};
-  food -> chef -> {cook waiter};
-  tech -> engineer;
+  director -> { reception housekeeping food spa technical accounting };
+  reception -> senior;
+  housekeeping -> housekeeper;
+  food -> chef;
   spa -> masseur;
-  acc -> accountant;
+  technical -> engineer;
+  accounting -> accountant;
+  senior -> { receptionist driver };
+  housekeeper -> { maid laundry };
+  chef -> { cook waiter };
 }
