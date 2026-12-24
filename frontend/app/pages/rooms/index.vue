@@ -72,7 +72,7 @@ useHead({ title: 'Номера — Kivana' })
         </form>
 
         <div class="catalog__summary">
-          <p v-if="rooms && status !== 'pending'">Найдено <strong>{{ rooms.length }}</strong> {{ rooms.length === 1 ? 'вариант' : 'вариантов' }}</p>
+          <p v-if="rooms && status !== 'pending'">Найдено <strong>{{ rooms.length }}</strong> {{ rooms.length === 1 ? 'вариант' : rooms.length >= 2 && rooms.length <= 4 ? 'варианта' : 'вариантов' }}</p>
           <span><AppIcon name="check" :size="16" />Завтрак и Wi-Fi уже включены</span>
         </div>
 
