@@ -1,0 +1,91 @@
+digraph role_use_case {
+  graph [layout=neato, dpi=150, bgcolor="white", splines=line, fontname="Arial", pad=0.16, outputorder=nodesfirst];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=19, penwidth=1.1, width=3.9, height=0.72];
+  edge [color="#4A4A4A", penwidth=1.05, dir=none];
+  user [shape=plaintext, label="○\n/|\\\n/ \\", fontsize=21, width=0.35, height=0.85, pos="0.0,7.840000000000001!"];
+  user_label [shape=plaintext, label="Администратор", fontsize=20, width=1.0, height=0.5, pos="0.0,6.990000000000001!"];
+  resend [shape=plaintext, label="○\n/|\\\n/ \\", fontsize=18, width=0.35, height=0.85, pos="8.2,11.200000000000001!"];
+  resend_label [shape=plaintext, label="Resend\nпочтовый сервис", fontsize=17, width=1.0, height=0.5, pos="8.2,10.350000000000001!"];
+  subgraph cluster_system {
+    label="Web-приложение Kivana — роль «Администратор»";
+    labelloc="t";
+    fontsize=22;
+    fontname="Arial Bold";
+    color="#333333";
+    style="filled";
+    fillcolor="white";
+    margin=18;
+    top_space [shape=point, style=invis, pos="4.0,14.090000000000002!"];
+    left_space [shape=point, style=invis, pos="1.35,0.0!"];
+    right_space [shape=point, style=invis, pos="6.65,0.0!"];
+    bottom_space [shape=point, style=invis, pos="4.0,-0.75!"];
+    requests [label="Просмотр заявок, брони
+и журнала событий", pos="4.0,13.44!"];
+    confirm [label="Подтверждение заявки", pos="4.0,12.32!"];
+    reject [label="Отклонение заявки", pos="4.0,11.20!"];
+    cancel [label="Отмена брони", pos="4.0,10.08!"];
+    clients [label="Ведение клиентской базы:
+CRM-статус и заметки", pos="4.0,8.96!"];
+    promos [label="Управление акциями
+и промокодами", pos="4.0,7.84!"];
+    rooms [label="Управление номерами:
+цена, описание, доступность", pos="4.0,6.72!"];
+    services [label="Управление каталогом
+услуг", pos="4.0,5.60!"];
+    orders [label="Обработка заказов
+дополнительных услуг", pos="4.0,4.48!"];
+    cleaning [label="Ведение графика
+уборки номеров", pos="4.0,3.36!"];
+    public [label="Просмотр сведений
+и каталогов", pos="4.0,2.24!"];
+    profile [label="Профиль, смена пароля
+и выход", pos="4.0,1.12!"];
+    technical [shape=note, label="Техническая среда (не актёры):\nБраузер → Nuxt/Nitro → FastAPI → PostgreSQL (СУБД) → БД Kivana", fontsize=14, fontcolor="#444444", color="#888888", style="filled,dashed", fillcolor="#F5F5F5", width=4.65, height=0.62, pos="4.0,0.0!"];
+  }
+
+  user_bus_0 [shape=point, width=0.001, label="", pos="1.0,13.44!"];
+  user_bus_0 -> requests;
+  user_bus_0 -> user_bus_1;
+  user_bus_1 [shape=point, width=0.001, label="", pos="1.0,12.32!"];
+  user_bus_1 -> confirm;
+  user_bus_1 -> user_bus_2;
+  user_bus_2 [shape=point, width=0.001, label="", pos="1.0,11.20!"];
+  user_bus_2 -> reject;
+  user_bus_2 -> user_bus_3;
+  user_bus_3 [shape=point, width=0.001, label="", pos="1.0,10.08!"];
+  user_bus_3 -> cancel;
+  user_bus_3 -> user_bus_4;
+  user_bus_4 [shape=point, width=0.001, label="", pos="1.0,8.96!"];
+  user_bus_4 -> clients;
+  user_bus_4 -> user_bus_5;
+  user_bus_5 [shape=point, width=0.001, label="", pos="1.0,7.84!"];
+  user_bus_5 -> promos;
+  user_bus_5 -> user_bus_6;
+  user_bus_6 [shape=point, width=0.001, label="", pos="1.0,6.72!"];
+  user_bus_6 -> rooms;
+  user_bus_6 -> user_bus_7;
+  user_bus_7 [shape=point, width=0.001, label="", pos="1.0,5.60!"];
+  user_bus_7 -> services;
+  user_bus_7 -> user_bus_8;
+  user_bus_8 [shape=point, width=0.001, label="", pos="1.0,4.48!"];
+  user_bus_8 -> orders;
+  user_bus_8 -> user_bus_9;
+  user_bus_9 [shape=point, width=0.001, label="", pos="1.0,3.36!"];
+  user_bus_9 -> cleaning;
+  user_bus_9 -> user_bus_10;
+  user_bus_10 [shape=point, width=0.001, label="", pos="1.0,2.24!"];
+  user_bus_10 -> public;
+  user_bus_10 -> user_bus_11;
+  user_bus_11 [shape=point, width=0.001, label="", pos="1.0,1.12!"];
+  user_bus_11 -> profile;
+  user -> promos;
+  mail_bus_1 [shape=point, width=0.001, label="", pos="7.1,12.32!"];
+  confirm -> mail_bus_1 [style=dashed, color="#666666"];
+  mail_bus_1 -> mail_bus_2 [style=dashed, color="#666666"];
+  mail_bus_2 [shape=point, width=0.001, label="", pos="7.1,11.20!"];
+  reject -> mail_bus_2 [style=dashed, color="#666666"];
+  mail_bus_2 -> mail_bus_3 [style=dashed, color="#666666"];
+  mail_bus_3 [shape=point, width=0.001, label="", pos="7.1,10.08!"];
+  cancel -> mail_bus_3 [style=dashed, color="#666666"];
+  resend -> reject [style=dashed, color="#666666"];
+}
