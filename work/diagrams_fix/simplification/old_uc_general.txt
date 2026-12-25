@@ -1,0 +1,72 @@
+digraph uc_general {
+  graph [rankdir=LR, dpi=150, bgcolor="white", splines=line, nodesep=0.12, ranksep=0.35, newrank=true, fontname="Arial", pad=0.12];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=18, penwidth=1.0, margin="0.045,0.025"];
+  edge [color="#444444", penwidth=0.9, arrowsize=0.7, constraint=false];
+
+  V [shape=plaintext, label="○\n/|\\\n/ \\\nПосетитель"];
+  U [shape=plaintext, label="○\n/|\\\n/ \\\nНеавторизованный\nпользователь"];
+  R [shape=plaintext, label="○\n/|\\\n/ \\\nЗарегистрированный\nпользователь"];
+  G [shape=plaintext, label="○\n/|\\\n/ \\\nГость"];
+  A [shape=plaintext, label="○\n/|\\\n/ \\\nАдминистратор"];
+
+  subgraph cluster_system {
+    label="Web-приложение гостиницы Kivana";
+    labelloc="t";
+    fontsize=20;
+    fontname="Arial Bold";
+    color="#333333";
+    style="filled";
+    fillcolor="white";
+    margin=18;
+
+    U7 [label="Бронирование\nномера"];
+    U8 [label="Просмотр броней,\nистории и акций"];
+    U9 [label="Отмена брони"];
+    U10 [label="Услуги к брони:\nзаказ и отмена"];
+    U11 [label="Выбор времени\nуборки"];
+
+    U13 [label="Выход из системы"];
+    U12 [label="Профиль\nи смена пароля"];
+    U6 [label="Восстановление\nпароля"];
+    U5 [label="Вход в систему"];
+    U4 [label="Подтверждение\nэлектронной почты"];
+    U3 [label="Регистрация"];
+    U2 [label="Расчёт стоимости\nпроживания"];
+    U1 [label="Просмотр сведений\nи каталогов"];
+
+    U14 [label="Обработка заявок\nи журнала\nброни"];
+    U15 [label="Ведение\nклиентской базы"];
+    U16 [label="Управление акциями\nи промокодами"];
+    U17 [label="Редактирование\nномеров"];
+    U18 [label="Управление\nкаталогом услуг"];
+    U19 [label="Обработка заказов\nуслуг"];
+    U20 [label="Ведение графика\nуборки"];
+
+    { rank=same; U7; U8; U9; U10; U11; }
+    { rank=same; U1; U2; U3; U4; U5; U6; U12; U13; }
+    { rank=same; U14; U15; U16; U17; U18; U19; U20; }
+    U7 -> U8 -> U9 -> U10 -> U11 [style=invis];
+    U13 -> U12 -> U6 -> U5 -> U4 -> U3 -> U2 -> U1 [style=invis];
+    U14 -> U15 -> U16 -> U17 -> U18 -> U19 -> U20 [style=invis];
+  }
+
+  U7 -> U1 -> U14 [style=invis, constraint=true];
+  G -> U7 [style=invis, constraint=true];
+  V -> U1 [style=invis, constraint=true];
+  U -> U3 [style=invis, constraint=true];
+  R -> U12 [style=invis, constraint=true];
+  U14 -> A [style=invis, constraint=true];
+
+  U -> V [arrowhead=empty, penwidth=1.1];
+  R -> V [arrowhead=empty, penwidth=1.1];
+  G -> R [arrowhead=empty, penwidth=1.1];
+  A -> R [arrowhead=empty, penwidth=1.1];
+  V -> U1 [dir=none]; V -> U2 [dir=none];
+  U -> U3 [dir=none]; U -> U4 [dir=none]; U -> U5 [dir=none]; U -> U6 [dir=none];
+  R -> U12 [dir=none]; R -> U13 [dir=none];
+  G -> U7 [dir=none]; G -> U8 [dir=none]; G -> U9 [dir=none];
+  G -> U10 [dir=none]; G -> U11 [dir=none];
+  A -> U14 [dir=none]; A -> U15 [dir=none]; A -> U16 [dir=none];
+  A -> U17 [dir=none]; A -> U18 [dir=none]; A -> U19 [dir=none]; A -> U20 [dir=none];
+  U7 -> U2 [label="«include»", style=dashed, arrowhead=open, fontsize=14];
+}
