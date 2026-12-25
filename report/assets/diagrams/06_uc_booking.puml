@@ -1,27 +1,42 @@
 @startuml
 !include _style.iuml
 left to right direction
-skinparam defaultFontSize 26
-skinparam nodesep 40
-skinparam ranksep 50
+skinparam defaultFontSize 20
+skinparam nodesep 35
+skinparam ranksep 45
 skinparam linetype polyline
 skinparam packageStyle rectangle
 
 actor "Гость" as guest
+actor "Администратор" as admin
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
 
 rectangle "Декомпозиция ВИ «Бронирование номера»" {
   usecase "Бронирование\nномера" as booking
-  usecase "Выбор номера\nи параметров\nпроживания" as selection
+  usecase "Выбор номера\nи параметров проживания" as selection
+  usecase "Проверка доступности\nномера и дат" as availability
   usecase "Расчёт стоимости\nпроживания" as quote
   usecase "Применение\nпромокода" as promo
-  usecase "Автоматическое\nрешение\nпо заявке" as automatic
-  usecase "Ручное\nрассмотрение\nзаявки" as review
+  usecase "Автоматическое решение\nпо заявке" as automatic
+  usecase "Ручное рассмотрение\nзаявки" as review
 }
 
 guest -- booking
+admin -- review
 booking ..> selection : <<include>>
+booking ..> availability : <<include>>
 booking ..> quote : <<include>>
 promo ..> quote : <<extend>>\n[промокод указан]
-automatic -|> booking
-review -|> booking
+automatic ..> booking : <<extend>>\n[решение без ручной проверки]
+review ..> booking : <<extend>>\n[заявка имеет статус pending]
+browser --> nuxt : HTTP
+nuxt --> api : HTTP /api/**
+api --> dbms : TCP :5432
+dbms --> db : SQL
+api --> resend : HTTPS
 @enduml

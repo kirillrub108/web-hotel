@@ -1,0 +1,47 @@
+digraph uc_general {
+  graph [layout=neato, dpi=150, bgcolor="white", splines=line, fontname="Arial", pad=0.15, outputorder=edgesfirst];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=20, penwidth=1.1, width=1.95, height=0.72];
+  edge [color="#444444", penwidth=1.0, dir=none];
+
+  G [shape=plaintext, label="○\n/|\\\n/ \\\nГость", fontsize=21, pos="0,-0.55!"];
+  V [shape=plaintext, label="○\n/|\\\n/ \\\nПосетитель", fontsize=21, pos="5.4,-0.55!"];
+  R [shape=plaintext, label="○\n/|\\\n/ \\\nЗарегистрированный\nпользователь", fontsize=21, pos="6.8,-2.2!"];
+  A [shape=plaintext, label="○\n/|\\\n/ \\\nАдминистратор", fontsize=21, pos="12.2,-0.55!"];
+
+  subgraph cluster_system {
+    label="Web-приложение гостиницы Kivana";
+    labelloc="t";
+    fontsize=23;
+    fontname="Arial Bold";
+    color="#333333";
+    style="filled";
+    fillcolor="white";
+    margin=24;
+    top_space [shape=point, style=invis, pos="6,8.1!"];
+    left_space [shape=point, style=invis, pos="-0.2,6.8!"];
+    right_space [shape=point, style=invis, pos="12.2,6.8!"];
+    bottom_space [shape=point, style=invis, pos="6,0.05!"];
+
+    booking [label="Бронирование\nномера", pos="2.2,6.8!"];
+    own [label="Собственные брони\nи их история,\nотмена и акции", pos="2.2,4.85!"];
+    services [label="Заказ и отмена\nуслуг к брони", pos="2.2,2.9!"];
+    cleaning [label="Выбор времени\nуборки", pos="2.2,0.95!"];
+
+    catalogs [label="Просмотр сведений\nи каталогов", pos="6.8,6.8!"];
+    registration [label="Регистрация\nи подтверждение\nemail", pos="6.35,4.85!"];
+    access [label="Вход\nи восстановление\nдоступа", pos="6.35,2.9!"];
+    profile [label="Профиль,\nсмена пароля\nи выход", pos="7.15,0.95!"];
+
+    requests [label="Обработка заявок\nи журнала брони\nс причинами решений", pos="11.4,6.8!"];
+    clients [label="Ведение\nклиентской базы", pos="11.4,4.85!"];
+    content [label="Управление акциями,\nномерами\nи услугами", pos="11.4,2.9!"];
+    operations [label="Заказы услуг\nи график уборки", pos="11.4,0.95!"];
+  }
+
+  G -> booking; G -> own; G -> services; G -> cleaning;
+  V -> catalogs; V -> registration; V -> access;
+  R -> catalogs; R -> profile;
+  A -> requests; A -> clients; A -> content; A -> operations;
+  G -> R [dir=forward, arrowhead=empty, penwidth=1.2];
+  A -> R [dir=forward, arrowhead=empty, penwidth=1.2];
+}
