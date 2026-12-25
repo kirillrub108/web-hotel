@@ -1,0 +1,1758 @@
+@doc view=2.2 blocks=413 paras=388 tables=24 parts=30 legend=read.py --legend paraid=blocks(+2641 inside cells/notes: --raw)
+@fmt &10pt=color=theme:text1;cs="Courier New";eastAsia=~majorEastAsia;hAnsi="Courier New";lang=en/ru;latin="Courier New";size=10pt
+@fmt &a=align=center;ctxSpacing=on;first=0pt;line=1x
+@fmt &a2=bd=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt;mar=4pt/-/4pt/-;w=453.5pt
+@fmt &a3=after=0pt;align=center;before=0pt;first=35.45pt;+keepLines;+keepNext
+@fmt &a4=align=left;ctxSpacing=on;first=0pt;line=1x
+@fmt &a5=color=theme:hyperlink;cstyle=ac;u=single
+@fmt &12pt=color=theme:text1;font="Times New Roman";lang=ru;size=12pt
+@fmt &a6=align=left
+@fmt &a7=align=center
+@fmt &12pt2=color=theme:text1;cs="Calibri (Основной текст)";eastAsia="Times New Roman";hAnsi="Times New Roman";lang=ru;latin="Times New Roman";size=12pt
+@fmt &10pt2=color=theme:text1;font="Times New Roman";lang=ru;size=10pt
+@fmt &a8=after=0pt;before=0pt;first=35.45pt;+keepLines;+keepNext
+@fmt &a9=align=center;first=0pt;indL=-1.2pt;line=12pt+
+@fmt &a10=indL=0pt;list=38.L0
+@fmt &a11=indL=0pt;list=37.L0
+@fmt &a12=lang=en
+@fmt &a13=align=center;ctxSpacing=on;first=35.45pt;line=1x
+@fmt &a14=indL=0pt;list=36.L0
+@fmt &a15=before=12pt
+@fmt &a16=first=0pt
+@fmt &a17=bd=top:0.5pt+bottom:0.5pt
+@fmt &a18=align=center;+cant-split
+@fmt &a19=ctxSpacing=on;first=0pt;line=1x
+@fmt &a20=indL=0pt;list=40.L0
+@fmt &a21=lang=ru
+@fmt aliases above are assigned per document and are not comparable across files (same name ≠ same meaning)
+@theme minor: latin=Calibri Hans=等线 Hant=新細明體 | major: latin=Calibri Light Hans=等线 Light Hant=新細明體
+@style a5* count=1787 "Normal" p:align=both;ctxSpacing=on;first=35.45pt;line=1.5x r:&12pt
+@style aa count=688 "Текст программного кода" p: r:color=theme:text1;cs="Times New Roman (Заголовки (сло";eastAsia=~majorEastAsia;hAnsi="Courier New";&a12/ru;latin="Courier New";size=11pt
+@style ab count=48 "Иллюстрация" p:&a7;&a15;+keepNext r:&12pt
+@style a3 count=48 "Рисунок" p:after=12pt;&a7;before=4pt;ctxSpacing=on;+keepLines;line=1.5x;list=11.L0 r:&10pt2
+@style affa count=24 "Список использованных источников" p:align=both;ctxSpacing=on;first=35.45pt;line=1.5x r:&12pt
+@style af3 count=22 "Заголовок таблицы" p:after=0pt;&a7;before=0pt;ctxSpacing=on;first=35.45pt;+keepLines;+keepNext;line=1x r:color=#000000;font="Times New Roman";&a12;size=10pt
+@style ae count=16 "Листинг" p:align=both;ctxSpacing=on;&a16;+keepLines;+keepNext;line=1.5x r:color=#000000;font="Times New Roman";&a21;size=12pt
+@style 1d count=13 "toc 1" p:align=both;ctxSpacing=on;&a16;line=1.5x;tabs=right@453.05pt:dot r:&12pt2
+@style 25 count=7 "toc 2" p:align=both;ctxSpacing=on;&a16;indL=14.15pt;line=1.5x;tabs=right@453.05pt:dot r:&12pt2
+@style 23 count=7 "heading 2" p:after=12pt;&a6;&a15;ctxSpacing=on;first=35.45pt;+keepLines;+keepNext;line=1.5x;outline=1 r:+b;color=#000000;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi="Times New Roman";&a21;latin="Times New Roman";size=12pt
+@style af0 count=6 "footer" p:align=both;ctxSpacing=on;first=35.45pt;line=1x;tabs=center@233.85pt,right@467.75pt r:&12pt
+@style 1c count=5 "Заголовок 1_СЭ" p:after=12pt;&a7;ctxSpacing=on;+keepNext;line=1.5x;+pageBreak r:+b;&12pt
+@style a count=5 "List Bullet" p:align=both;ctxSpacing=on;line=1.5x;list=9.L0 r:&12pt
+@style a1 count=5 "Таблица" p:after=6pt;&a6;before=6pt;ctxSpacing=on;first=35.45pt;+keepLines;+keepNext;line=1x;list=29.L0 r:color=#000000;font="Times New Roman";&a12;size=12pt
+@style 1f0 count=5 "Заголовок 1_Приложение" p:after=12pt;&a7;ctxSpacing=on;&a16;+keepNext;line=1x;+pageBreak r:color=#000000;font="Times New Roman";&a21;size=12pt
+@style af5 count=3 "List Paragraph" p:align=both;ctxSpacing=on;first=35.45pt;indL=36pt;line=1.5x r:&12pt
+@style ad count=2 "TOC Heading" p:after=0pt;&a6;before=24pt;ctxSpacing=on;&a16;indR=0pt;+keepLines;+keepNext;line=1.15x;outline=9;-pageBreak r:+b;color=theme:accent1:sBF;cs=~majorBidi;eastAsia=~majorEastAsia;hAnsi=~majorHAnsi;&a21;latin=~majorHAnsi;size=12pt;sizeCs=14pt
+@style 32 count=2 "toc 3" p:align=both;ctxSpacing=on;&a16;indL=35.45pt;line=1.5x;tabs=right@453.05pt:dot r:&12pt2
+@style 1a count=2 "heading 1" p:after=12pt;&a6;ctxSpacing=on;first=35.45pt;indR=2.85pt;+keepLines;+keepNext;line=1.5x;outline=0;+pageBreak r:+b;color=#000000;cs=Arial;eastAsia="Times New Roman";hAnsi="Times New Roman";&a21;latin="Times New Roman";size=12pt
+@style 30 count=2 "heading 3" p:after=12pt;&a6;&a15;ctxSpacing=on;first=35.45pt;+keepLines;+keepNext;line=1.5x;outline=2 r:+b;color=#000000;cs="Times New Roman (Заголовки (сло";eastAsia=~majorEastAsia;hAnsi="Times New Roman";&a21;latin="Times New Roman";size=12pt
+@style aff9 count=1 "Заголовок_СЭ" p:after=12pt;&a7;ctxSpacing=on;&a16;+keepNext;line=1.5x;+pageBreak r:+b;color=#000000;font="Times New Roman";&a21;size=12pt
+@style af2 char count=24 "page number" r:
+@style ac char count=21 "Hyperlink" r:color=theme:hyperlink;u=single
+@num 9.L0 bullet "-"
+@num 11.L0 decimal "Рисунок %1." suff=space
+@num 29.L0 decimal "Таблица %1." suff=space
+@num 33.L0 decimal "%1."
+@num 34.L0 decimal "%1)" restart@L0=1
+@num 35.L0 decimal "%1)" restart@L0=1
+@num 36.L0 decimal "%1)" restart@L0=1
+@num 37.L0 decimal "%1)" restart@L0=1
+@num 38.L0 decimal "%1)" restart@L0=1
+@num 39.L0 decimal "%1)" restart@L0=1
+@num 40.L0 decimal "%1)" restart@L0=1
+[0 #0EC27E64 &a7;&a16;indL=-1.2pt;line=12pt+ +caps;size=10pt] Министерство науки и высшего образования Российской Федерации
+[1 #56777D72 &a7;&a16;indL=-1.2pt;line=12pt+ size=11pt] федеральное государственное автономное образовательное учреждение
+[2 #41146451 &a7;&a16;indL=-1.2pt;line=12pt+ size=11pt] высшего образования
+[3 #46595277 &a7;&a16;line=1x size=11pt] «Северный (Арктический) федеральный университет имени М.В. Ломоносова»
+ └ +b "«Севе…сова"
+[4 #6BBD6D4E &a7;&a16;line=1x]
+ └ mark +b;size=11pt
+[5 table 25×20 cols=52.25pt/11.8pt/111.5pt/3.05pt/14pt/49.2pt/22.15pt/11.8pt/29.15pt/14.05pt/36.25pt/14.95pt/104.7pt/7.1pt/2.2pt/1.15pt/8.45pt/2.2pt/8.95pt/4.65pt align=center w=509.55pt borders=top:0.5pt+left:0.5pt+bottom:0.5pt+right:0.5pt+insideH:0.5pt+insideV:0.5pt layout=fixed cellr:&12pt row:&a7 c1{&a} c2{&a} c3[w=111.5pt]{ctxSpacing=on;&a16;line=1x} c4[w=88.4pt]{&a} c5[w=14pt]{&a} c6{&a4} c8[w=11.8pt]{&a} c9[w=79.45pt]{ctxSpacing=on;&a16;line=1x} c10[w=14.05pt]{&a} c11{&a} c12[w=14.95pt]{&a} c13[w=104.7pt]{ctxSpacing=on;&a16;line=1x} c14[w=30.05pt]{&a} c15[w=11.8pt]{&a} c16[w=11.8pt]{&a} c17[w=24.25pt]{&a}]
+  r1 | 
+   └ r1 +cant-split;h=15pt · r1 gridAfter=7 · c1 colspan=13 w=474.85pt
+  r2 | Институт судостроения и морской арктической техники (Севмашвтуз)
+   └ r2 +cant-split;h=14.2pt · r2 gridAfter=7 · c1 colspan=13 w=474.85pt bookmark department
+  r3 |  | 
+   └ r3 +cant-split;h=13.35pt · r3 gridAfter=3 · c1 colspan=14 w=481.95pt · c15 colspan=3
+  r4 |  |  | 
+   └ r4 +cant-split;h=14.2pt · r4 gridAfter=3 · c1 w=52.25pt · c2 colspan=13 w=429.7pt · c15 colspan=3
+  r5 |  |  | 
+   └ r5 +cant-split;h=13.35pt · r5 gridAfter=3 · c1 w=52.25pt · c2 colspan=13 w=429.7pt · c15 colspan=3
+  r6 | КУРСОВАЯ РАБОТА¶¶По дисциплине: Разработка web-приложений¶На тему: Разработка web-приложения гостиницы¶¶ | 
+   └ r6 +cant-split;h=24.25pt · r6 gridAfter=3 · c1 colspan=14 w=481.95pt first=0.75pt;+keepNext;line=1.3x ¶2:align=both;first=35.45pt;line=1.5x ¶3:align=both;first=1.7pt;line=1.5x &a12 "web" ¶4:align=both;first=0.75pt;+keepNext;line=1.3x u=single "Разра…ницы" ¶5:align=both;first=0.75pt;+keepNext;line=1.3x ¶6:align=both;first=0.75pt;+keepNext;line=1.3x · c15 colspan=3
+  r7 |  |  | Выполнил обучающийся: | 
+   └ r7 h=18pt · r7 gridAfter=3 · c1 w=52.25pt · c2 colspan=4 w=140.35pt · c6 colspan=9 w=289.35pt bookmark thema_2 · c15 colspan=3
+  r8 |  |  | Рубец Кирилл Сергеевич | 
+   └ r8 h=14.2pt · r8 gridAfter=3 · c1 w=52.25pt · c2 colspan=4 w=140.35pt · c6 colspan=9 bd=bottom:0.5pt;w=289.35pt tabs=left@221.85pt bookmark thema_3 · c15 colspan=3
+  r9 |  |  |  | 
+   └ r9 h=9.95pt · r9 gridAfter=3 · c1 w=52.25pt · c2 colspan=4 w=140.35pt · c6 colspan=9 bd=top:0.5pt;w=289.35pt &a7 bookmark thema_4 · c15 colspan=3
+  r10 |  |  | Направление подготовки:¶ | 
+   └ r10 h=13.35pt · r10 gridAfter=3 · c1 w=52.25pt · c2 colspan=4 w=140.35pt · c6 colspan=9 w=289.35pt · c15 colspan=3
+  r11 | (tab)(tab)(tab) | 09.03.01 «Информатика и вычислительная техника» | 
+   └ r11 h=14.2pt · r11 gridAfter=2 · c1 colspan=5 w=192.6pt &a6;tabs=left@128.1pt,left@140.65pt,center@222.35pt · c6 colspan=10 bd=bottom:0.5pt;w=291.55pt tabs=left@48.55pt,center@222.35pt &a12 "09" · &a21 ".03.0…ика»" · c16 colspan=3
+  r12 |  | 
+   └ r12 h=19.7pt · r12 gridAfter=14 · c1 colspan=5 w=192.6pt &a6;tabs=left@128.1pt,left@140.65pt,center@222.35pt · c6 w=49.2pt align=both
+  r13 |  | Курс:3(tab) | 
+   └ r13 h=13.35pt · r13 gridAfter=2 · c1 colspan=5 w=192.6pt · c6 colspan=10 bd=bottom:0.5pt;w=291.55pt tabs=left@67.8pt &a21 "Курс:" · &a12 "3" · c16 colspan=3
+  r14 |  | Группа:521428(tab) | 
+   └ r14 +cant-split;h=13.35pt · r14 gridAfter=3 · c1 colspan=5 w=192.6pt · c6 colspan=9 bd=bottom:0.5pt;w=289.35pt tabs=left@103pt &a21 "Группа:" · &a12 "521428" · c15 colspan=3
+  r15 |  |  | 
+   └ r15 +cant-split;h=13.35pt · r15 gridAfter=2 · c1 colspan=5 w=192.6pt · c6 colspan=10 w=291.55pt &a7 · c16 colspan=3
+  r16 |  | Руководитель: | 
+   └ r16 h=14.2pt · r16 gridAfter=2 · c1 colspan=5 w=192.6pt · c6 colspan=10 w=291.55pt · c16 colspan=3
+  r17 |  | Водовозова Юлия Александровна(tab), ст. преподаватель | 
+   └ r17 h=16.55pt · r17 gridAfter=3 · c1 colspan=5 w=192.6pt · c6 colspan=9 bd=bottom:0.5pt;w=289.35pt tabs=left@118.9pt · c15 colspan=3
+  r18 |  |  | 
+   └ r18 +cant-split;h=13.35pt · c1 colspan=5 w=192.6pt bookmark status · bookmark fio · c6 colspan=11 w=292.7pt &a7 · c17 colspan=4
+  r19 |  | 
+   └ r19 h=10pt · r19 gridAfter=2 · c1 colspan=15 w=484.15pt · c16 colspan=3
+  r20 | Признать, что работа выполнена и защищена с отметкой |  |  |  |  | 
+   └ r20 h=27.6pt · c1 colspan=4 w=178.6pt &a6 · c6 colspan=4 bd=bottom:0.5pt;w=112.3pt &a7 · c11 colspan=6 bd=bottom:0.5pt;w=166.35pt · c17 colspan=4
+  r21 |  |  | (отметка прописью) |  | (дата) | 
+   └ r21 h=13.35pt · c1 colspan=4 w=178.6pt &a6 · c6 colspan=4 w=112.3pt &a7 · c11 colspan=6 w=166.35pt · c17 colspan=4
+  r22 | Руководитель |  |  |  | Ю.А. Водовозова | 
+   └ r22 h=13.35pt · r22 gridAfter=2 · c1 colspan=4 w=178.6pt &a6 · c6 colspan=4 bd=bottom:0.5pt;w=112.3pt &a7 · c11 colspan=5 bd=bottom:0.5pt;w=165.2pt · c16 colspan=3
+  r23 |  |  |       (подпись руководителя) |  |  | 
+   └ r23 h=14.2pt · r23 gridAfter=2 · c1 colspan=4 w=178.6pt &a6 · c6 colspan=4 bd=top:0.5pt;w=112.3pt · c11 colspan=5 bd=top:0.5pt;w=165.2pt · c16 colspan=3 &a6
+  r24 |  |  | (tab) |  |  |  |  | (tab) | 
+   └ r24 h=13.35pt · r24 gridAfter=1 · c1 w=52.25pt · c2 w=11.8pt &a6 · c3 &a6;tabs=left@22.6pt · c4 colspan=4 · c9 colspan=3 &a6 · c13 &a6;tabs=left@10.05pt · c14 colspan=6
+  r25 |  |  |  |  |  |  |  |  | 
+   └ r25 h=14.2pt · r25 gridAfter=1 · c1 w=52.25pt · c2 w=11.8pt &a6 · c3 &a7 · c4 colspan=4 · c9 colspan=3 &a7 · c13 &a7 · c14 colspan=6
+[6 #60900E12 indL=-34pt] Члены комиссии:
+ └ &a21 "Члены…ссии" · &a12 ":"
+[7 table 3×8 cols=141.75pt/33.7pt/176.85pt/2.1pt/14.7pt/2.1pt/117.85pt/2.1pt align=center w=491.15pt borders=top:0.5pt+left:0.5pt+bottom:0.5pt+right:0.5pt+insideH:0.5pt+insideV:0.5pt layout=fixed cellr:&12pt row:&a7;h=12.4pt c1[w=141.75pt]{align=both;ctxSpacing=on;line=1x} c2[w=33.7pt]{&a7;ctxSpacing=on;first=35.45pt;line=1x} c3[bd=top:0.5pt;w=176.85pt]{align=both;ctxSpacing=on;first=35.45pt;line=1x} c4[w=16.8pt]{&a7;ctxSpacing=on;first=35.45pt;line=1x} c5[w=16.8pt]{&a7;ctxSpacing=on;first=35.45pt;line=1x} c6[bd=top:0.5pt;w=119.95pt]{&a7;ctxSpacing=on;first=35.45pt;line=1x} c7[bd=bottom:0.5pt;w=119.95pt]{&a}]
+  r1 | Старший преподаватель |  |  |  | Н.В. Тимофеева
+   └ c1 &a16 · c3 colspan=2 bd=bottom:0.5pt;w=178.95pt &a16 · c5 colspan=2 · c7 colspan=2
+  r2 | ¶Старший преподаватель |  |                  (подпись) |  | ¶Л.М. Трошина
+   └ r2 gridAfter=1 · c1 first=35.45pt ¶2:&a16 · c4 colspan=2 · c6 colspan=2 ¶2:first=1.4pt
+  r3 |  |  |                 (подпись) |  | 
+   └ r3 gridAfter=1 · c1 first=35.45pt · c4 colspan=2 · c6 colspan=2
+[8 #1D555CFF &a16;indR=28.35pt;line=1x]
+[9 #6EDD6BD7 &a7;&a16;indL=35.45pt;indR=28.35pt] Северодвинск 2027
+ └ &a12 "2" (2nd)
+[10 #3F7F0E34 after=12pt;&a7 §]
+@sec [0-10] 595.3ptx841.9pt margin=56.7pt/56.7pt/56.7pt/85.05pt cols=1 +titlePg
+[11 #0850C320 &a7;&a16;indL=-1.2pt;line=12pt+ +caps;size=10pt] Министерство науки и высшего образования Российской Федерации
+[12 #1D5A5B20 &a7;&a16;indL=-1.2pt;line=12pt+ size=11pt] федеральное государственное автономное образовательное учреждение
+[13 #2E668C74 &a7;&a16;indL=-1.2pt;line=12pt+ size=11pt] высшего образования
+[14 #2F270FF7 &a7;&a16;line=1x size=11pt] «Северный (Арктический) федеральный университет имени М.В. Ломоносова»
+ └ +b "«Севе…сова"
+[15 #089C37B2 &a7;&a16;line=1x +b;size=11pt] филиал  в г. Северодвинске Архангельской области
+[16 table 34×27 cols=19.6pt/22.2pt/9.15pt/19.2pt/7.05pt/7.1pt/48.25pt/0.45pt/14.15pt/15.1pt/28.35pt/7.05pt/18.2pt/11.8pt/52.1pt/46.3pt/17.9pt/0.95pt/10.8pt/3.35pt/56.75pt/45.6pt/0.6pt/4.3pt/16.4pt/0.9pt/0.6pt align=center w=484.2pt borders=top:0.5pt+left:0.5pt+bottom:0.5pt+right:0.5pt+insideH:0.5pt+insideV:0.5pt layout=fixed cellr:&12pt row:&a7;+cant-split c1[w=19.6pt]{&a} c2[w=441.8pt]{ctxSpacing=on;&a16;line=1x} c3[w=28.35pt]{align=right;ctxSpacing=on;&a16;line=1x} c4[bd=bottom:0.5pt;w=410.45pt]{&a} c5[w=14.15pt]{&a4} c6[w=55.35pt]{&a} c7{ctxSpacing=on;&a16;line=1x} c8[w=65.1pt]{&a4} c9{ctxSpacing=on;line=1x} c10[w=68.7pt]{&a} c11[w=182.65pt]{&a4} c12[bd=bottom:0.5pt;w=270.8pt]{&a} c13[bd=bottom:0.5pt;w=82.1pt]{&a} c14[w=11.8pt]{&a} c15[w=116.3pt]{&a} c16[w=46.3pt]{&a4} c17[bd=bottom:0.5pt;w=29.65pt]{&a} c18[w=15.1pt]{&a} c19[w=14.15pt]{&a} c20[w=106.3pt]{&a4} c21[w=102.35pt]{&a} c22[w=50.5pt]{&a} c23[w=22.2pt]{&a} c24[w=22.2pt]{&a}]
+  r1 |  | ¶ | 
+   └ r1 gridAfter=1 · c2 colspan=21 &a7 ¶2:&a7 · c23 colspan=4
+  r2 |  | Математика и информационные технологии | 
+   └ r2 gridAfter=1 · c2 colspan=21 bd=bottom:0.5pt &a7 · c23 colspan=4
+  r3 |  |  | 
+   └ r3 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r4 |  |  | 
+   └ r4 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r5 |  | ЗАДАНИЕ  НА  КУРСОВУЮ  РАБОТУ | 
+   └ r5 gridAfter=1 · c2 colspan=21 &a7;+keepNext;line=1.3x · c23 colspan=4
+  r6 |  |  | 
+   └ r6 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r7 |  | по | Разработка web-приложений | 
+   └ r7 gridAfter=1 · c2 colspan=2 w=31.35pt &a6 · c4 colspan=19 &a12 "web-" · c23 colspan=4
+  r8 |  |  |  | 
+   └ r8 gridAfter=1 · c2 colspan=2 w=31.35pt &a6 · c4 colspan=19 · c23 colspan=4
+  r9 |  |  |  | 
+   └ r9 gridAfter=1 · c2 colspan=7 w=113.4pt &a6 · c9 colspan=14 bd=top:0.5pt;w=328.4pt &a6;first=59.3pt · c23 colspan=4
+  r10 |  |  |  | 
+   └ r10 gridAfter=1 · c2 colspan=7 w=113.4pt &a6 · c9 colspan=14 w=328.4pt &a6;first=59.3pt · c23 colspan=4
+  r11 |  | студенту |  | института | Севмашвтуз | курса | 3 | группы 521428 | 
+   └ r11 -cant-split · c2 colspan=4 w=57.6pt &a6 · c6 colspan=2 · c8 colspan=5 · c13 colspan=3 · c17 colspan=3 · c20 colspan=4 u=single "521428" · c24 colspan=4
+  r12 |  | Рубцу Кириллу Сергеевичу | 
+   └ r12 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r13 |  |  | 
+   └ r13 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r14 |  | (tbl)¶ | 
+   └ r14 gridAfter=1 · c2 colspan=21 ¶2:&a7 · c23 colspan=4
+  r15 |  |  | 
+   └ r15 gridAfter=1 · c2 colspan=21 &a7 · c23 colspan=4
+  r16 |  | ТЕМА: | Разработка web-приложения гостиницы | 
+   └ r16 gridAfter=1 · c2 colspan=5 w=64.7pt &a6 · c7 colspan=16 bd=bottom:0.5pt;w=377.1pt &a7 · c23 colspan=4
+  r17 |  |  | 
+   └ r17 gridAfter=1 · c2 colspan=21 bd=bottom:0.5pt &a7 · c23 colspan=4
+  r18 |  |  | 
+   └ r18 gridAfter=1 · c2 colspan=21 &a17 &a7 · c23 colspan=4
+  r19 |  | ИСХОДНЫЕ ДАННЫЕ: |  | 
+   └ r19 gridAfter=1 · c2 colspan=10 w=171pt &a6;before=5pt · c12 colspan=11 · c23 colspan=4
+  r20 |  | Нормативные документы и государственные стандарты, регламентирующие | 
+   └ r20 gridAfter=1 · c2 colspan=21 bd=bottom:0.5pt @af5 &a6;first=35.45pt;indL=36pt;list=33.L0 · c23 colspan=4
+  r21 |  | деятельность организации | 
+   └ r21 gridAfter=1 · c2 colspan=21 &a17 &a6 · c23 colspan=4
+  r22 |  | Список входных и выходных документов. | 
+   └ r22 gridAfter=1 · c2 colspan=21 &a17 @af5 &a6;first=35.45pt;indL=36pt;list=33.L0 · c23 colspan=4
+  r23 |  | Заинтересованные стороны. | 
+   └ r23 gridAfter=1 · c2 colspan=21 &a17 @af5 &a6;first=35.45pt;indL=36pt;list=33.L0 · c23 colspan=4
+  r24 |  |  | 
+   └ r24 gridAfter=1 · c2 colspan=21 &a17 &a7 · c23 colspan=4
+  r25 |  |  | 
+   └ r25 gridAfter=1 · c2 colspan=21 &a17 &a7 · c23 colspan=4
+  r26 |  |  | 
+   └ r26 gridAfter=1 · c2 colspan=21 &a17 &a7 · c23 colspan=4
+  r27 |  |  | 
+   └ r27 gridAfter=1 · c2 colspan=21 bd=top:0.5pt align=both;first=36pt;+keepNext;line=1.3x · c23 colspan=4
+  r28 |  |  | 
+   └ r28 gridAfter=1 · c2 colspan=21 &a6;first=36pt;+keepNext;line=1.3x · c23 colspan=4
+  r29 |  |  |  |  | 
+   └ r29 gridAfter=1 · c2 colspan=16 w=324.35pt &a6 · c18 colspan=3 · c21 colspan=2 · c23 colspan=4
+  r30 |  |  |  |  |  | 
+   └ r30 gridAfter=1 · c2 colspan=8 w=127.55pt &a7 · c10 colspan=8 w=196.8pt · c18 colspan=3 · c21 colspan=2 · c23 colspan=4
+  r31 |  |  |  |  |  |  |  |  | 
+   └ r31 -cant-split · r31 gridAfter=2 · c2 w=22.2pt &a6 · c3 colspan=2 · c5 colspan=2 · c7 colspan=4 w=77.95pt &a6 · c11 colspan=8 · c19 colspan=2 · c21 colspan=2 &a6 · c23 colspan=3 w=21.3pt &a6
+  r32 |  |  |  |  |  |  |  |  | 
+   └ r32 -cant-split · r32 gridAfter=1 · c2 colspan=7 w=113.4pt &a6 · c9 w=14.15pt &a7;&a16 · c10 colspan=4 · c15 colspan=3 · c18 colspan=3 · c21 colspan=2 · c23 colspan=4
+  r33 |  |  |  |  |  |  |  |  | 
+   └ r33 -cant-split · r33 gridAfter=1 · c2 colspan=7 w=113.4pt &a6 · c9 w=14.15pt &a7;&a16 · c10 colspan=4 · c15 colspan=3 · c18 colspan=3 · c21 colspan=2 · c23 colspan=4
+  r34 |  |  | 
+   └ r34 gridAfter=3 · c2 colspan=20 w=396.2pt &a6 bookmark year · c22 colspan=3
+  [16.r14c2 table 2×1 cols=438.05pt align=center w=438.05pt borders=top:0.5pt+left:0.5pt+bottom:0.5pt+right:0.5pt+insideH:0.5pt+insideV:0.5pt layout=fixed cellr:&12pt row:&a7;+cant-split c1[w=438.05pt]{&a}]
+    r1 | 09.03.01 «Информатика и вычислительная техника»
+     └ c1 bd=bottom:0.5pt
+    r2 | 
+     └ c1 bd=top:0.5pt
+[17 #74EBDC56 &a16;indL=35.45pt;indR=28.35pt;line=1x]
+@range [18–20] &a6;&a16;line=1x (range facts apply to every block in the range and are not repeated on block lines; same below)
+[18 #1770C003] Сроки выполнения:       c «1» сентября  2026 г.        по               «24» января 2027 г.
+ └ &a12 "c" · u=single "1" · u=single "сентября" · u=single "26"
+[19 #5B82F4CD]
+[20 #49F641C7] Руководитель: ст. преподаватель           _________________                  Ю.А. Водовозова
+ └ u=single "ст. п…тель" · u=single "Ю.А. …зова"
+[21 #074638F4 @ad &a7;before=0pt;line=1x color=#000000;font="Times New Roman";size=9pt]            (подпись)
+[22 #2C038AF6 &a16;indL=35.45pt;indR=28.35pt;line=1x]
+[23 #1EF6BA30 &a7;&a16;indL=35.45pt;indR=28.35pt] Северодвинск 2026
+ └ &a21 "Север…к 20" · &a12 "26"
+[24 #7A518D77 @ad after=12pt;&a7;&a15;line=1.5x -b §]
+ └ mark color=#000000;font="Times New Roman";sizeCs=10pt;-b
+@sec [11-24] 595.3ptx841.9pt margin=56.7pt/56.7pt/56.7pt/85.05pt cols=1 +titlePg
+[25 #25ACF9C1 @aff9] Оглавление
+@range [26–47] field TOC \\o \"1-3\" \\h \\z \\u cached
+[26 #40A66B76 @1d] Нормативные ссылки\t\(f1)
+ └ link (no text) → #_Toc249130136
+ └ f1 PAGEREF _Toc249130136 \\h → "4" cached
+@range [27–29] @1d &a5
+[27 #4B7564C9] Определения, обозначения и сокращения(tab)(f1)
+ └ link "Опред…\(f1)" → #_Toc249130137
+ └ f1 PAGEREF _Toc249130137 \\h → "5" cached
+[28 #71A84177] Введение(tab)(f1)
+ └ link "Введе…\(f1)" → #_Toc249130138
+ └ f1 PAGEREF _Toc249130138 \\h → "6" cached
+[29 #5EE47940] 1 Аналитическая часть(tab)(f1)
+ └ link "1 Ана…\(f1)" → #_Toc249130139
+ └ f1 PAGEREF _Toc249130139 \\h → "8" cached
+[30 #7E0C7260 @25 &a5] 1.1 Характеристика объекта автоматизации и комплекса задач(tab)(f1)
+ └ link "1.1 Х…\(f1)" → #_Toc249130140
+ └ f1 PAGEREF _Toc249130140 \\h → "8" cached
+[31 #3E8CBCD1 @25 &a5] 1.2 Обзор и анализ аналогов web-приложения(tab)(f1)
+ └ link "1.2 О…\(f1)" → #_Toc249130141
+ └ f1 PAGEREF _Toc249130141 \\h → "10" cached
+[32 #38348627 @32 &a5] 1.2.1 Web-сайт сети AZIMUT Hotels(tab)(f1)
+ └ link "1.2.1…\(f1)" → #_Toc249130142
+ └ f1 PAGEREF _Toc249130142 \\h → "10" cached
+[33 #520B530B @32 &a5] 1.2.2 Web-сайт сети отелей Cosmos(tab)(f1)
+ └ link "1.2.2…\(f1)" → #_Toc249130143
+ └ f1 PAGEREF _Toc249130143 \\h → "11" cached
+[34 #177DB4C6 @25 &a5] 1.3 Анализ инструментальных средств, используемых для разработки web-приложений(tab)(f1)
+ └ link "1.3 А…\(f1)" → #_Toc249130144
+ └ f1 PAGEREF _Toc249130144 \\h → "13" cached
+[35 #4C8CD95C @1d &a5] 2 Проектная часть(tab)(f1)
+ └ link "2 Про…\(f1)" → #_Toc249130145
+ └ f1 PAGEREF _Toc249130145 \\h → "15" cached
+@range [36–39] @25 &a5
+[36 #527B788F] 2.1 Логическая модель данных(tab)(f1)
+ └ link "2.1 Л…\(f1)" → #_Toc249130146
+ └ f1 PAGEREF _Toc249130146 \\h → "15" cached
+[37 #65CCF37E] 2.2 Физическая модель базы данных(tab)(f1)
+ └ link "2.2 Ф…\(f1)" → #_Toc249130147
+ └ f1 PAGEREF _Toc249130147 \\h → "19" cached
+[38 #02A6180C] 2.3 Проект web-приложения(tab)(f1)
+ └ link "2.3 П…\(f1)" → #_Toc249130148
+ └ f1 PAGEREF _Toc249130148 \\h → "25" cached
+[39 #38F52DB8] 2.4 Описание разработанного интерфейса web-приложения(tab)(f1)
+ └ link "2.4 О…\(f1)" → #_Toc249130149
+ └ f1 PAGEREF _Toc249130149 \\h → "36" cached
+@range [40–46] @1d &a5
+[40 #30E7CFE0] Заключение(tab)(f1)
+ └ link "Заклю…\(f1)" → #_Toc249130150
+ └ f1 PAGEREF _Toc249130150 \\h → "62" cached
+[41 #481EA1A9] Список использованных источников(tab)(f1)
+ └ link "Списо…\(f1)" → #_Toc249130151
+ └ f1 PAGEREF _Toc249130151 \\h → "63" cached
+[42 #5A2CAFB4] Приложение А (обязательное) Файлы конфигурации web-приложения(tab)(f1)
+ └ link "Прило…\(f1)" → #_Toc249130152
+ └ f1 PAGEREF _Toc249130152 \\h → "65" cached
+[43 #7F5D6806] Приложение Б (обязательное) Маршрутизация web-приложения(tab)(f1)
+ └ link "Прило…\(f1)" → #_Toc249130153
+ └ f1 PAGEREF _Toc249130153 \\h → "67" cached
+[44 #3D6CB401] Приложение В (обязательное) Бизнес-логика и обработчики запросов серверной части(tab)(f1)
+ └ link "Прило…\(f1)" → #_Toc249130154
+ └ f1 PAGEREF _Toc249130154 \\h → "69" cached
+[45 #0E424DBA] Приложение Г (обязательное) Модели данных(tab)(f1)
+ └ link "Прило…\(f1)" → #_Toc249130155
+ └ f1 PAGEREF _Toc249130155 \\h → "76" cached
+[46 #20AC975D] Приложение Д (обязательное) Код основных страниц web-приложения(tab)(f1)
+ └ link "Прило…\(f1)" → #_Toc249130156
+ └ f1 PAGEREF _Toc249130156 \\h → "79" cached
+[47 #25589071 empty]
+[48 #51A9F419 @1c outline=0] Нормативные ссылки
+[49 #00065401] В настоящем текстовом документе использованы ссылки на следующие нормативные документы:
+@range [50–54] @a
+[50 #0DD15394] ГОСТ 7.32-2017 Система стандартов по информации, библиотечному и издательскому делу. Отчет о научно-исследовательской работе. Структура и правила оформления [1];
+[51 #3280047F] ГОСТ Р 7.0.100-2018 Система стандартов по информации, библиотечному и издательскому делу. Библиографическая запись. Библиографическое описание. Общие требования и правила составления [2];
+[52 #74395850] ГОСТ 2.105-2019 Единая система конструкторской документации. Общие требования к текстовым документам [3];
+[53 #56FDFD6E] ГОСТ 19.701-90 (ИСО 5807-85) Единая система программной документации. Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения [4];
+[54 #68F05547] ГОСТ 34.602-2020 Информационные технологии. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы [5].
+[55 #67046958 @1c outline=0] Определения, обозначения и сокращения
+[56 #2F4A4C08] В настоящем текстовом документе применяются следующие определения, обозначения и сокращения:
+@range [57–72] &a16
+[57 #50539A6F] API – Application Programming Interface, программный интерфейс приложения
+ └ &a12 "API –…ce, " · &a21 "программный" · &a12 " " (6th) · &a21 "интерфейс" · &a12 " " (7th) · &a21 "приложения"
+[58 #325871C3] ARIS – Architecture of Integrated Information Systems, методология моделирования бизнес-процессов
+ └ &a12 ×4 scattered · &a21 ×4 scattered
+[59 #06110CBA] CRM – Customer Relationship Management, управление отношениями с клиентами
+ └ &a12 ×4 scattered · &a21 ×4 scattered
+[60 #5721E89A] HTTP – HyperText Transfer Protocol, протокол передачи гипертекста
+ └ &a12 "HTTP …ol, " · &a21 "протокол" · &a12 " " (6th) · &a21 "передачи" · &a12 " " (7th) · &a21 "гипертекста"
+[61 #4AE53C27] HTTPS – HyperText Transfer Protocol Secure, защищённый протокол передачи гипертекста
+ └ &a12 ×4 scattered · &a21 ×4 scattered
+[62 #574186B3] IE – Information Engineering, нотация информационного моделирования данных
+[63 #07D95566] JSON – JavaScript Object Notation, текстовый формат обмена данными
+[64 #37ADF1C3] ORM – Object-Relational Mapping, объектно-реляционное отображение
+[65 #27209929] REST – Representational State Transfer, архитектурный стиль взаимодействия компонентов
+[66 #28A09323] SQL – Structured Query Language, язык структурированных запросов
+[67 #33396601] SSR – Server-Side Rendering, формирование HTML-страницы на сервере
+[68 #3C0B085C] UML – Unified Modeling Language, унифицированный язык моделирования
+[69 #0E4C7CA7] URL – Uniform Resource Locator, адрес ресурса в сети
+[70 #2756D43B] БД – база данных
+[71 #4918B2CD] ПДн – персональные данные
+[72 #5390345E] СУБД – система управления базами данных
+[73 #5E35E871 @1c outline=0] Введение
+[74 #55231F46] Web-приложение разрабатывается для небольшой городской гостиницы. Гостиница ежедневно принимает и подтверждает заявки на бронирование номеров, планирует уборку, принимает заказы еды в номер и других услуг, ведёт базу постоянных клиентов и проводит акции.
+[75 #3F73B3AB] Актуальность работы заключается в возможности автоматизации процесса бронирования номеров и сопутствующего обслуживания гостей. Без специализированного web-приложения заявки поступают по телефону и электронной почте, занятость номеров отслеживается вручную, а сведения о гостях, скидках и заказах разрознены, что ведёт к двойному бронированию и задержкам с ответом гостю.
+[76 #54C08EE5] Разработанное web-приложение поможет гостю самостоятельно выбрать номер, узнать стоимость проживания, оформить бронь, заказать услуги и следить за заявками в личном кабинете, а администратору — обрабатывать заявки, вести клиентскую базу, акции, услуги и график уборки.
+[77 #7A36D6FB] Целью курсовой работы является разработка web-приложения гостиницы, автоматизирующего бронирование номеров, обработку заявок персоналом и заказ дополнительных услуг.
+[78 #24E25BB0] Для достижения поставленной цели сформулированы следующие задачи:
+@range [79–83] indL=0pt;list=34.L0
+[79 #1AE43632] Исследование и анализ предметной области;
+[80 #3FFFEC0A] Анализ инструментальных средств, используемых при проектировании и разработке web-приложений;
+[81 #580F073C] Обзор и анализ аналогов web-приложения;
+[82 #53956D33] Разработка и проектирование спецификации web-приложения;
+[83 #268B26A7] Реализация интерфейса web-приложения.
+[84 #4356A870] Для решения поставленных задач будут использованы следующие средства:
+@range [85–89] indL=0pt;list=35.L0
+[85 #6E88AD5F] Операционная система на рабочих станциях – Microsoft Windows 11 Pro;
+[86 #0C7009CE] Средства моделирования и построения диаграмм – PlantUML 1.2026.8 и Graphviz 12.2.1;
+[87 #4134D3B7] Система управления базами данных – PostgreSQL 16;
+[88 #22AAEFF2] Фреймворки для разработки web-приложения – FastAPI 0.115.6 (серверная часть, Python 3.12) и Nuxt 4.5.2 (клиентская часть, Vue 3.5.42, TypeScript 5.9.3);
+[89 #12C3CFF0] Редактор исходного кода – Visual Studio Code, среда контейнеризации – Docker Compose.
+[90 #7D0CE66D] Курсовая работа состоит из введения, двух разделов, заключения, списка использованных источников и пяти приложений.
+[91 #72F0E54C @1a] 1 Аналитическая часть
+[92 #1E997EA3 @23] 1.1 Характеристика объекта автоматизации и комплекса задач
+[93 #019BE798] Объектом автоматизации является гостиница Kivana — небольшая городская гостиница, расположенная в исторической части Ярославля по адресу: Волжская набережная, 14. По описанию на сайте гостиница занимает отреставрированный особняк конца XIX века и рассчитана на восемнадцать номеров. Расчётное время заезда — 14:00, выезда — 12:00.
+[94 #5510646B] Номерной фонд разделён на шесть категорий, которые различаются вместимостью, площадью, набором удобств и стоимостью проживания. Характеристики категорий, заданные в справочнике web-приложения, приведены в таблице 1.
+[95 #70E95188 @a1] Категории номеров гостиницы
+[96 table 7×5 cols=90.55pt/63.25pt/80pt/52.75pt/166.95pt align=center w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt+insideH:0.75pt+insideV:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt2 row:&a7;+cant-split c1[w=90.55pt]{&a4} c2[w=63.25pt]{&a} c3[w=80pt]{&a} c4[w=52.75pt]{&a} c5[w=166.95pt]{&a4}]
+  r1 | Категория | Вмести(shy)мость, чел. | Площадь, м² | Цена за ночь, руб. | Удобства
+   └ r1 +header-row · c1 @af3 &a3 · c2 @af3 &a8 · c3 @af3 &a8 · c4 @af3 &a8 · c5 @af3 &a3
+  r2 | Эконом | 1 | 14 | 2 900 | Односпальная кровать, Душ, Письменный стол, Wi-Fi, Фен
+  r3 | Стандарт | 2 | 22 | 4 500 | Двуспальная кровать, Ванная комната, Кондиционер, Телевизор, Wi-Fi, Сейф
+  r4 | Студия | 2 | 28 | 5 600 | Двуспальная кровать, Кухонная зона, Холодильник, Обеденный стол, Кондиционер, Wi-Fi
+  r5 | Семейный | 4 | 34 | 6 800 | Две комнаты, Двуспальная и две односпальные кровати, Ванна, Детская кроватка по запросу, Кондиционер, Wi-Fi
+  r6 | Люкс | 2 | 42 | 9 900 | Гостиная и спальня, Кровать king-size, Вид на реку, Ванна и душевая, Халаты и тапочки, Мини-бар, Wi-Fi
+  r7 | Апартаменты | 5 | 60 | 12 500 | Два уровня, Две спальни, Полноценная кухня, Стиральная машина, Посудомоечная машина, Две ванные комнаты, Wi-Fi
+[97 #01779B82 &a15] Помимо проживания гостиница оказывает дополнительные услуги: завтрак и блюда кухни с доставкой в номер, напитки, дополнительную уборку и смену белья, услуги прачечной, трансфер из аэропорта, SPA-программу, ранний заезд и поздний выезд. Ежедневная уборка номера во время проживания входит в стоимость, гость может выбрать для неё удобное время или отказаться от уборки.
+[98 #649573F6] Основной процесс гостиницы — бронирование номера. Гость выбирает категорию номера и даты проживания, сотрудник службы приёма проверяет свободные даты, рассчитывает стоимость с учётом действующих акций, подтверждает или отклоняет заявку и сообщает гостю результат. После подтверждения брони хозяйственная служба планирует уборку номера, служба питания и служба приёма выполняют заказы дополнительных услуг. Постоянных клиентов отмечают особым статусом, недобросовестных — блокируют.
+[99 #548E84E0] Комплекс задач, подлежащих автоматизации, включает: публикацию сведений о гостинице, номерах и услугах; расчёт стоимости проживания; приём и автоматическую предварительную проверку заявок на бронирование; обработку заявок администратором; ведение клиентской базы и акций с промокодами; приём заказов дополнительных услуг; планирование уборки номеров; уведомление гостей по электронной почте. Требования к web-приложению сгруппированы с учётом структуры технического задания по ГОСТ 34.602-2020 [5]: функции для неавторизованного пользователя, гостя и администратора, требования к данным и к защите учётных записей.
+[100 #7A8C68E0] Модель организационной структуры гостиницы Kivana по нотации ARIS Org chart (Organizational chart) приведена на рисунке 1. Организационные единицы и должности показаны карточками с раздельными зонами стереотипа и названия, светло-серым разделителем, белым или светло-серым фоном и тёмным контуром; использованы стереотипы «Organizational unit» и «Role». Иерархия подчинённости передана линиями сверху вниз, которые проведены по свободным участкам и не пересекают карточки. Модель построена средствами Graphviz [6].
+[101 #77A061F7 @ab] (img1)
+ └ img1 16.50cmx5.78cm media/image1.png
+[102 #5EDB4607 @a3] Модель организационной структуры гостиницы Kivana
+[103 #1D1A59C7] Гостиницу возглавляет директор, который руководит всеми службами, утверждает цены на номера и услуги, условия акций и отвечает за финансовый результат.
+[104 #16F2FBF7] Служба приёма и размещения является основным пользователем web-приложения. Старший администратор организует работу службы, определяет правила автоматического подтверждения заявок и ведёт клиентскую базу. Администратор стойки приёма рассматривает заявки на бронирование, подтверждает, отклоняет и отменяет брони, заселяет и выселяет гостей, принимает заказы трансфера, раннего заезда и позднего выезда. Водитель выполняет трансфер гостей из аэропорта.
+[105 #02B8EFF3] Хозяйственная служба отвечает за чистоту номеров. Кастелянша распределяет уборки между горничными, учитывает бельё и контролирует выполнение графика уборки. Горничная выполняет ежедневную уборку и уборку после выезда, меняет бельё. Оператор прачечной выполняет стирку и глажку вещей гостей.
+[106 #0BDA001E] Служба питания готовит завтраки и блюда для доставки в номер. Шеф-повар формирует меню и отвечает за кухню, повар готовит блюда, официант доставляет заказы в номер.
+[107 #45433347] Техническая служба обеспечивает работоспособность инженерных систем здания: инженер обслуживает оборудование номеров. SPA-службу представляет массажист, который проводит SPA-программы. Бухгалтерия, которую представляет главный бухгалтер, ведёт учёт оплат за проживание и услуги.
+[108 #3E12F3FD @23] 1.2 Обзор и анализ аналогов web-приложения
+[109 #78270D38] Для анализа выбраны два web-сайта гостиничных сетей, работающих в России: сайт сети AZIMUT Hotels и сайт сети отелей Cosmos. Оба сайта позволяют найти и забронировать номер без посредников, что соответствует назначению разрабатываемого приложения.
+[110 #0D331528 @30] 1.2.1 Web-сайт сети AZIMUT Hotels
+[111 #7BBF6416] Сайт azimuthotels.com представляет крупную российскую сеть отелей и санаториев. Главная страница приведена на рисунке 2. В верхней части страницы расположено меню: «Отели и санатории», «Спецпредложения», «Конференц-залы», «AZIMUT Bonus», «AZIMUT Art», «Контакты», а также кнопка входа в личный кабинет, переключатель языка и кнопка общего меню.
+[112 #786FA7E9] Под меню находится строка поиска: выбор отеля или санатория, даты заезда и выезда, количество гостей и кнопка «Проверить цены». Строка поиска размещена на фоновом изображении и доступна сразу при открытии сайта. Ниже перечислены преимущества бронирования на официальном сайте: повышение категории номера, гарантия лучшей цены, бесплатный Wi-Fi, ранний заезд и поздний выезд. Бонусная программа AZIMUT Bonus продвигается отдельным баннером.
+[113 #6E8982AA @ab] (img1)
+ └ img1 16.50cmx9.28cm media/image2.png
+[114 #2C6698B0 @a3] Главная страница web-сайта сети AZIMUT Hotels
+[115 #76FC652F] К достоинствам сайта относятся быстрый доступ к поиску номеров, программа лояльности и разделы для деловых клиентов. Сайт рассчитан на сеть из многих отелей, поэтому гостю сначала нужно выбрать отель, а сведения о конкретной гостинице находятся на её отдельной странице.
+[116 #4BC2C6B1 @30] 1.2.2 Web-сайт сети отелей Cosmos
+[117 #0A4D4FA4] Сайт cosmosgroup.ru принадлежит сети отелей Cosmos. Главная страница приведена на рисунке 3. Верхняя панель содержит кнопку выбора отеля, разделы «Сертификаты» и «Связаться», переключатель темы оформления и кнопку «Войти». Основное меню включает разделы «Отели», «Акции», «Медиа», «Организация мероприятий», «Контакты», «Программа лояльности» и «Сервис».
+[118 #52F50A2A] Справа от слайдера с акциями размещена форма «Забронировать номер»: город, отель, даты заезда и выезда, состав гостей (взрослые и дети), поле промокода и кнопка «Забронировать». Ниже расположен раздел «Акции и предложения» с карточками текущих предложений.
+[119 #1D93C0F5 @ab] (img1)
+ └ img1 16.50cmx9.28cm media/image3.png
+[120 #485E265C @a3] Главная страница web-сайта сети отелей Cosmos
+[121 #5EF26977] Достоинства сайта — компактная форма бронирования с промокодом, развитый раздел акций и подарочные сертификаты. Как и у предыдущего аналога, сайт ориентирован на сеть отелей и требует выбора города и гостиницы.
+[122 #14C4F677] Сравнение аналогов с разрабатываемым web-приложением по основным критериям приведено в таблице 2. Знак «—» означает, что функция не представлена на главной странице сайта.
+[123 #632FECD9 @a1] Сравнение аналогов с разрабатываемым web-приложением
+[124 table 10×4 cols=149.85pt/66.25pt/60pt/177.4pt align=center w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt+insideH:0.75pt+insideV:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt2 row:&a7;+cant-split c1[w=149.85pt]{&a4} c2[w=66.25pt]{&a4} c3[w=60pt]{&a4} c4[w=177.4pt]{&a4}]
+  r1 | Критерий | AZIMUT Hotels | Cosmos | Разрабатываемое приложение
+   └ r1 +header-row · c1 @af3 &a3 · c2 @af3 &a3 · c3 @af3 &a3 · c4 @af3 &a3
+  r2 | Поиск номера по датам и числу гостей | Да | Да | Да, с расчётом стоимости на странице номера
+  r3 | Онлайн-бронирование | Да | Да | Да, с автоматическим решением по заявке
+  r4 | Поле промокода при бронировании | — | Да | Да, общие и персональные промокоды
+   └ c2 &a7
+  r5 | Личный кабинет гостя | Да | Да | Да, брони и история их статусов
+  r6 | Программа лояльности | Да (AZIMUT Bonus) | Да | CRM-статусы клиентов и персональные акции
+  r7 | Заказ услуг и еды в номер к брони | — | — | Да
+   └ c2 &a7 · c3 &a7
+  r8 | Выбор времени уборки номера | — | — | Да
+   └ c2 &a7 · c3 &a7
+  r9 | Выбор языка интерфейса | Да | Да | Нет, только русский язык
+  r10 | Охват | Сеть отелей | Сеть отелей | Одна гостиница
+[125 #5F76BD35 &a15] По результатам анализа в разрабатываемом приложении сохранены сильные стороны аналогов: поиск номера по датам, промокоды и личный кабинет. Поскольку приложение создаётся для одной гостиницы, выбор отеля не нужен, а сведения о гостинице и номерах доступны сразу. Дополнительно реализованы функции, которых нет на главных страницах аналогов: заказ услуг к подтверждённой брони, выбор времени уборки и прозрачная история решений по заявке.
+[126 #694588EC @23] 1.3 Анализ инструментальных средств, используемых для разработки web-приложений
+[127 #2BA2AA71] При проектировании и разработке web-приложения были использованы следующие инструментальные средства.
+[128 #1A716953] Python 3.12 — язык программирования серверной части [7], [8]. Аннотации типов Python используются фреймворком FastAPI и библиотекой Pydantic для проверки входных данных и автоматического формирования описания программного интерфейса.
+[129 #0BE25871] FastAPI 0.115.6 — фреймворк для создания REST API на Python [9]. В проекте на нём реализованы десять групп маршрутов (роутеров): сведения о гостинице, номера, услуги, бронирование, аутентификация, личный кабинет и четыре группы маршрутов администратора. Механизм зависимостей FastAPI используется для получения сессии БД и проверки прав доступа. Сервер приложений — Uvicorn 0.34.0. Маршрутизация, бизнес-логика и обработчики запросов серверной части приведены в приложениях Б и В (листинги Б.1–Б.3, В.1–В.6).
+[130 #05679EE0] Pydantic 2.10.4 — библиотека проверки и сериализации данных [10]. Схемы Pydantic описывают тела запросов и ответов API, ограничения длины полей и правила нормализации значений.
+[131 #7346B736] SQLAlchemy 2.0.36 — ORM и набор инструментов для работы с реляционными БД [11]. Модели данных описаны декларативно с типизированными атрибутами Mapped. Подключение к СУБД выполняется драйвером psycopg 3.2.3.
+[132 #7AEF8986] Alembic 1.20.0 — средство миграций схемы БД для SQLAlchemy [12]. Схема создаётся и изменяется пятью последовательными миграциями, в которых, кроме таблиц, заданы ограничения CHECK и ограничение исключения, запрещающее пересечение подтверждённых броней одного номера.
+[133 #527BE412] PostgreSQL 16 — объектно-реляционная СУБД [13], [14]. Выбор обусловлен поддержкой транзакций, массивов, типа диапазона дат daterange и ограничений EXCLUDE, на которых построена защита от двойного бронирования. Теоретической основой проектирования БД послужили работы по реляционной модели данных [15].
+[134 #75E97342] Для защиты учётных записей применяются библиотеки argon2-cffi 25.1.0 (хэширование паролей алгоритмом Argon2id) и zxcvbn 4.5.0 (оценка стойкости пароля). Минимальная длина пароля — 15 символов — выбрана по рекомендациям NIST SP 800-63B-4 [16], способ хранения паролей соответствует рекомендациям OWASP [17].
+[135 #17F79A53] Nuxt 4.5.2 — фреймворк для создания web-приложений на Vue с формированием страниц на сервере (SSR) [18]. Маршрутизация страниц строится по структуре каталога pages, а серверный движок Nitro проксирует запросы /api/** на серверную часть, поэтому браузер обращается к одному адресу. Сборка клиентской части выполняется Vite.
+[136 #10E812A2] Vue 3.5.42 — библиотека для построения пользовательских интерфейсов [19]. Страницы и компоненты написаны в формате однофайловых компонентов с Composition API. Клиентская логика написана на TypeScript 5.9.3 [20], [21].
+[137 #321F9856] Docker Compose — средство описания и запуска многоконтейнерных приложений [22]. Файл docker-compose.yml описывает три сервиса: СУБД, серверную и клиентскую части. При запуске серверного контейнера автоматически применяются миграции и заполняются справочники. Файлы конфигурации web-приложения приведены в приложении А (листинги А.1–А.3).
+[138 #0123D9A9] PlantUML 1.2026.8 и Graphviz 12.2.1 — средства построения диаграмм по текстовому описанию [23], [6]. На PlantUML выполнены диаграммы размещения, деятельности и декомпозиция варианта использования [24], а также логическая модель данных в нотации IE; на Graphviz — модель организационной структуры, общая и ролевые диаграммы вариантов использования и физическая схема БД. Исходные тексты диаграмм хранятся вместе с отчётом, а логическая модель и схема БД формируются автоматически по описанию моделей SQLAlchemy.
+[139 #5761E7A2] Visual Studio Code — редактор исходного кода с поддержкой Python, TypeScript и Vue. Для автоматического тестирования серверной части использованы pytest 8.3.4 и httpx 0.28.1.
+[140 #62001761 @1a] 2 Проектная часть
+[141 #388DCE43 @23] 2.1 Логическая модель данных
+[142 #332EBB01] В результате анализа деятельности гостиницы Kivana спроектирована логическая модель базы данных по нотации IE. Модель содержит одиннадцать сущностей; полная атрибутивная модель представлена на рисунке 4, описание сущностей и атрибутов приведено в таблице 3.
+[143 #22C8E6F6] Для построения логической модели использован PlantUML [23]: описание модели формируется скриптом по классам моделей SQLAlchemy, поэтому диаграмма соответствует реализованной схеме данных. Первичные ключи отмечены меткой PK, внешние — FK, альтернативные (уникальные) ключи — AK. Обязательные атрибуты отмечены точкой. Связи изображены в нотации «вороньей лапки»: черта обозначает «ровно один», кружок — «ноль», трезубец — «много». Необязательность ссылки показана кружком на родительском конце связи. Модели и схемы данных приведены в приложении Г (листинги Г.1–Г.2).
+[144 #10513DCB @ab] (img1)
+ └ img1 15.40cmx20.00cm media/image4.png
+[145 #17BC40BB @a3] Полная атрибутивная информационно-логическая модель данных
+[146 #2C0C1150] Центральная сущность модели — «Бронирование». Каждая бронь относится ровно к одному номеру и одному пользователю и может ссылаться на применённую акцию. К брони относятся записи журнала «Событие брони», заказы услуг и задачи уборки; при удалении брони они удаляются вместе с ней. Сущность «Акция» может быть общей или персональной: связи с сущностями «Пользователь» и «Номер» необязательны. Сущности «Сессия» и «Токен почты» обслуживают вход в систему, подтверждение электронной почты и восстановление пароля. Сущность «Гостиница» хранит единственную запись со сведениями, которые показываются на сайте, и связей не имеет.
+[147 #6600F98F @a1] Описание сущностей логической модели базы данных
+[148 table 115×5 cols=81.6pt/104.8pt/95.1pt/81.45pt/90.55pt align=center w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt+insideH:0.75pt+insideV:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt2 row:&a7;+cant-split c1[w=81.6pt]{&a} c2[w=104.8pt]{&a} c3[w=95.1pt]{&a4} c4[w=81.45pt]{&a4} c5[w=90.55pt]{&a4}]
+  r1 | Наимено(shy)вание сущности | Описание сущности | Наимено(shy)вание атрибута | Уникаль(shy)ность атрибута | Обязатель(shy)ность атрибута
+   └ r1 +header-row · c1 @af3 &a8 · c2 @af3 &a8 · c3 @af3 &a3 · c4 @af3 &a3 · c5 @af3 &a3
+  r2 | Гостиница | Сведения о гостинице, которые показываются на сайте: название, контакты, время заезда и выезда | Код гостиницы | Да | Да
+   └ c1 rowspan=9 &a6 · c2 rowspan=9 &a6
+  r3 | ^ | ^ | Название | Нет | Да
+  r4 | ^ | ^ | Слоган | Нет | Да
+  r5 | ^ | ^ | Описание | Нет | Да
+  r6 | ^ | ^ | Адрес | Нет | Да
+  r7 | ^ | ^ | Телефон | Нет | Да
+  r8 | ^ | ^ | Электронная почта | Нет | Да
+  r9 | ^ | ^ | Время заезда | Нет | Да
+  r10 | ^ | ^ | Время выезда | Нет | Да
+  r11 | Номер | Категория номерного фонда с ценой, вместимостью и перечнем удобств | Код номера | Да | Да
+   └ c1 rowspan=10 &a6 · c2 rowspan=10 &a6
+  r12 | ^ | ^ | Адрес страницы | Да | Да
+  r13 | ^ | ^ | Название | Нет | Да
+  r14 | ^ | ^ | Описание | Нет | Да
+  r15 | ^ | ^ | Цена за ночь | Нет | Да
+  r16 | ^ | ^ | Вместимость | Нет | Да
+  r17 | ^ | ^ | Площадь | Нет | Да
+  r18 | ^ | ^ | Удобства | Нет | Да
+  r19 | ^ | ^ | Изображение | Нет | Да
+  r20 | ^ | ^ | Доступность | Нет | Да
+  r21 | Пользователь | Учётная запись гостя или администратора с отметками CRM | Код пользователя | Да | Да
+   └ c1 rowspan=13 &a6 · c2 rowspan=13 &a6
+  r22 | ^ | ^ | Электронная почта | Да | Да
+  r23 | ^ | ^ | Хэш пароля | Нет | Да
+  r24 | ^ | ^ | ФИО | Нет | Да
+  r25 | ^ | ^ | Телефон | Нет | Нет
+  r26 | ^ | ^ | Роль | Нет | Да
+  r27 | ^ | ^ | Статус клиента | Нет | Да
+  r28 | ^ | ^ | Заметка администратора | Нет | Нет
+  r29 | ^ | ^ | Активность | Нет | Да
+  r30 | ^ | ^ | Подтверждение почты | Нет | Нет
+  r31 | ^ | ^ | Согласие на обработку ПДн | Нет | Да
+  r32 | ^ | ^ | Дата регистрации | Нет | Да
+  r33 | ^ | ^ | Последний вход | Нет | Нет
+  r34 | Бронирование | Заявка гостя на проживание: даты, цена на момент брони, статус и причины решения | Код брони | Да | Да
+   └ c1 rowspan=21 &a6 · c2 rowspan=21 &a6
+  r35 | ^ | ^ | Код номера | Нет | Да
+  r36 | ^ | ^ | Код пользователя | Нет | Да
+  r37 | ^ | ^ | Имя гостя | Нет | Да
+  r38 | ^ | ^ | Телефон | Нет | Да
+  r39 | ^ | ^ | Дата заезда | Нет | Да
+  r40 | ^ | ^ | Дата выезда | Нет | Да
+  r41 | ^ | ^ | Количество гостей | Нет | Да
+  r42 | ^ | ^ | Комментарий | Нет | Нет
+  r43 | ^ | ^ | Статус | Нет | Да
+  r44 | ^ | ^ | Автор решения | Нет | Нет
+  r45 | ^ | ^ | Коды причин | Нет | Да
+  r46 | ^ | ^ | Пояснение | Нет | Нет
+  r47 | ^ | ^ | Количество ночей | Нет | Да
+  r48 | ^ | ^ | Цена за ночь | Нет | Да
+  r49 | ^ | ^ | Скидка | Нет | Да
+  r50 | ^ | ^ | Итоговая стоимость | Нет | Да
+  r51 | ^ | ^ | Код акции | Нет | Нет
+  r52 | ^ | ^ | Кто отменил | Нет | Нет
+  r53 | ^ | ^ | Дата отмены | Нет | Нет
+  r54 | ^ | ^ | Дата создания | Нет | Да
+  r55 | Событие брони | Запись журнала переходов статуса брони; после записи не изменяется | Код события | Да | Да
+   └ c1 rowspan=9 &a6 · c2 rowspan=9 &a6
+  r56 | ^ | ^ | Код брони | Нет | Да
+  r57 | ^ | ^ | Исходный статус | Нет | Нет
+  r58 | ^ | ^ | Новый статус | Нет | Да
+  r59 | ^ | ^ | Инициатор | Нет | Да
+  r60 | ^ | ^ | Код пользователя | Нет | Нет
+  r61 | ^ | ^ | Коды причин | Нет | Да
+  r62 | ^ | ^ | Пояснение | Нет | Нет
+  r63 | ^ | ^ | Время события | Нет | Да
+  r64 | Акция | Акция с промокодом: общая или персональная для одного клиента | Код акции | Да | Да
+   └ c1 rowspan=13 &a6 · c2 rowspan=13 &a6
+  r65 | ^ | ^ | Промокод | Да | Да
+  r66 | ^ | ^ | Название | Нет | Да
+  r67 | ^ | ^ | Описание | Нет | Да
+  r68 | ^ | ^ | Вид скидки | Нет | Да
+  r69 | ^ | ^ | Размер скидки | Нет | Да
+  r70 | ^ | ^ | Начало действия | Нет | Да
+  r71 | ^ | ^ | Окончание действия | Нет | Да
+  r72 | ^ | ^ | Минимум ночей | Нет | Да
+  r73 | ^ | ^ | Код номера | Нет | Нет
+  r74 | ^ | ^ | Код пользователя | Нет | Нет
+  r75 | ^ | ^ | Активность | Нет | Да
+  r76 | ^ | ^ | Дата создания | Нет | Да
+  r77 | Услуга | Позиция каталога дополнительных услуг гостиницы | Код услуги | Да | Да
+   └ c1 rowspan=9 &a6 · c2 rowspan=9 &a6
+  r78 | ^ | ^ | Символьный код | Да | Да
+  r79 | ^ | ^ | Название | Нет | Да
+  r80 | ^ | ^ | Описание | Нет | Да
+  r81 | ^ | ^ | Категория | Нет | Да
+  r82 | ^ | ^ | Цена | Нет | Да
+  r83 | ^ | ^ | Единица цены | Нет | Да
+  r84 | ^ | ^ | Активность | Нет | Да
+  r85 | ^ | ^ | Порядок | Нет | Да
+  r86 | Заказ услуги | Заказ услуги или еды в номер к подтверждённой брони | Код заказа | Да | Да
+   └ c1 rowspan=10 &a6 · c2 rowspan=10 &a6
+  r87 | ^ | ^ | Код брони | Нет | Да
+  r88 | ^ | ^ | Код услуги | Нет | Да
+  r89 | ^ | ^ | Количество | Нет | Да
+  r90 | ^ | ^ | Цена за единицу | Нет | Да
+  r91 | ^ | ^ | Сумма | Нет | Да
+  r92 | ^ | ^ | Время исполнения | Нет | Да
+  r93 | ^ | ^ | Комментарий | Нет | Нет
+  r94 | ^ | ^ | Статус | Нет | Да
+  r95 | ^ | ^ | Дата создания | Нет | Да
+  r96 | Уборка | Плановая уборка номера на дату проживания | Код уборки | Да | Да
+   └ c1 rowspan=8 &a6 · c2 rowspan=8 &a6
+  r97 | ^ | ^ | Код брони | Нет | Да
+  r98 | ^ | ^ | Код номера | Нет | Да
+  r99 | ^ | ^ | Дата | Нет | Да
+  r100 | ^ | ^ | Вид уборки | Нет | Да
+  r101 | ^ | ^ | Время уборки | Нет | Да
+  r102 | ^ | ^ | Статус | Нет | Да
+  r103 | ^ | ^ | Время выполнения | Нет | Нет
+  r104 | Сессия | Сеанс работы пользователя, привязанный к cookie браузера | Код сессии | Да | Да
+   └ c1 rowspan=5 &a6 · c2 rowspan=5 &a6
+  r105 | ^ | ^ | Код пользователя | Нет | Да
+  r106 | ^ | ^ | Хэш токена | Да | Да
+  r107 | ^ | ^ | Время создания | Нет | Да
+  r108 | ^ | ^ | Срок действия | Нет | Да
+  r109 | Токен почты | Одноразовый токен подтверждения почты или сброса пароля | Код токена | Да | Да
+   └ c1 rowspan=7 &a6 · c2 rowspan=7 &a6
+  r110 | ^ | ^ | Код пользователя | Нет | Да
+  r111 | ^ | ^ | Назначение | Нет | Да
+  r112 | ^ | ^ | Хэш токена | Да | Да
+  r113 | ^ | ^ | Время выдачи | Нет | Да
+  r114 | ^ | ^ | Срок действия | Нет | Да
+  r115 | ^ | ^ | Время использования | Нет | Нет
+[149 #0CF41E4F @23] 2.2 Физическая модель базы данных
+[150 #0C3B72CD] Физическая база данных реализована в СУБД PostgreSQL 16 [13]. Таблицы создаются миграциями Alembic [12] по моделям SQLAlchemy [11]. Описание структуры таблиц базы данных приведено в таблице 4. Типы данных указаны в терминах PostgreSQL: serial — целочисленный автоинкрементный ключ, varchar(n) — строка ограниченной длины, text — строка без ограничения длины, timestamptz — дата и время с часовым поясом, json — документ JSON, varchar[] — массив строк.
+[151 #5FAFDB7E @a1] Описание таблиц и полей физической базы данных
+[152 table 115×6 cols=75.5pt/65.4pt/64.75pt/63.3pt/112.25pt/72.3pt align=center w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt+insideH:0.75pt+insideV:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt2 row:&a7;+cant-split c1[w=75.5pt]{&a} c2[w=65.4pt]{&a4} c3[w=64.75pt]{&a4} c4[w=63.3pt]{&a4} c5[w=112.25pt]{&a4} c6[w=72.3pt]{&a4}]
+  r1 | Наимено(shy)вание таблицы | Имя поля | Тип данных | Размер | Описание | Уникаль(shy)ность
+   └ r1 +header-row · c1 @af3 &a8 · c2 @af3 &a3 · c3 @af3 &a3 · c4 @af3 &a3 · c5 @af3 &a3 · c6 @af3 &a3
+  r2 | hotels | id | serial | 4 байта | Идентификатор записи (первичный ключ) | Да
+   └ c1 rowspan=9 &a6
+  r3 | ^ | name | varchar | 120 | Название гостиницы | Нет
+  r4 | ^ | tagline | varchar | 200 | Короткая подпись на главной странице | Нет
+  r5 | ^ | description | text | — | Текст о гостинице для главной страницы | Нет
+   └ c4 &a7
+  r6 | ^ | address | varchar | 200 | Почтовый адрес гостиницы | Нет
+  r7 | ^ | phone | varchar | 40 | Контактный телефон | Нет
+  r8 | ^ | email | varchar | 120 | Контактный адрес электронной почты | Нет
+  r9 | ^ | check_​in_​time | varchar | 10 | Расчётное время заезда, «ЧЧ:ММ» | Нет
+  r10 | ^ | check_​out_​time | varchar | 10 | Расчётное время выезда, «ЧЧ:ММ» | Нет
+  r11 | rooms | id | serial | 4 байта | Идентификатор номера (первичный ключ) | Да
+   └ c1 rowspan=10 &a6
+  r12 | ^ | slug | varchar | 60 | Часть URL страницы номера | Да
+  r13 | ^ | name | varchar | 120 | Название категории номера | Нет
+  r14 | ^ | description | text | — | Описание номера для каталога | Нет
+   └ c4 &a7
+  r15 | ^ | price_​per_​night | integer | 4 байта | Стоимость одной ночи, руб. | Нет
+  r16 | ^ | capacity | integer | 4 байта | Наибольшее число гостей | Нет
+  r17 | ^ | area | integer | 4 байта | Площадь номера, м² | Нет
+  r18 | ^ | amenities | json | — | Список удобств номера (JSON-массив) | Нет
+   └ c4 &a7
+  r19 | ^ | image | varchar | 200 | Путь к изображению номера | Нет
+  r20 | ^ | is_​available | boolean | 1 байт | Признак доступности номера для бронирования | Нет
+  r21 | users | id | serial | 4 байта | Идентификатор пользователя (первичный ключ) | Да
+   └ c1 rowspan=13 &a6
+  r22 | ^ | email | varchar | 254 | Логин пользователя, хранится в нижнем регистре | Да
+  r23 | ^ | password_​hash | varchar | 200 | Хэш пароля по алгоритму Argon2id | Нет
+  r24 | ^ | full_​name | varchar | 120 | Имя и фамилия пользователя | Нет
+  r25 | ^ | phone | varchar | 40 | Контактный телефон | Нет
+  r26 | ^ | role | varchar | 20 | Роль: guest — гость, admin — администратор | Нет
+  r27 | ^ | crm_​status | varchar | 20 | Отметка CRM: regular, vip, blocked | Нет
+   └ c5 &a21 "Отметка" · &a12 " CRM:…cked"
+  r28 | ^ | crm_​note | text | — | Внутренняя заметка о клиенте, гостю не видна | Нет
+   └ c4 &a7
+  r29 | ^ | is_​active | boolean | 1 байт | Признак действующей учётной записи | Нет
+  r30 | ^ | email_​verified_​at | timestamptz | 8 байт | Дата и время подтверждения адреса | Нет
+  r31 | ^ | consent_​at | timestamptz | 8 байт | Дата и время согласия при регистрации | Нет
+  r32 | ^ | created_​at | timestamptz | 8 байт | Дата и время создания учётной записи | Нет
+  r33 | ^ | last_​login_​at | timestamptz | 8 байт | Дата и время последнего входа | Нет
+  r34 | bookings | id | serial | 4 байта | Идентификатор брони (первичный ключ) | Да
+   └ c1 rowspan=21 &a6
+  r35 | ^ | room_​id | integer | 4 байта | Бронируемый номер (внешний ключ на rooms) | Нет
+  r36 | ^ | user_​id | integer | 4 байта | Гость, оформивший бронь (внешний ключ на users) | Нет
+  r37 | ^ | guest_​name | varchar | 120 | Имя гостя на момент брони | Нет
+  r38 | ^ | phone | varchar | 40 | Телефон гостя на момент брони | Нет
+  r39 | ^ | check_​in | date | 4 байта | Дата заезда | Нет
+  r40 | ^ | check_​out | date | 4 байта | Дата выезда, позже даты заезда | Нет
+  r41 | ^ | guests | integer | 4 байта | Число проживающих, не меньше 1 | Нет
+  r42 | ^ | comment | text | — | Пожелания гостя | Нет
+   └ c4 &a7
+  r43 | ^ | status | varchar | 20 | pending, confirmed, declined, cancelled | Нет
+  r44 | ^ | decided_​by | varchar | 20 | system — правила, admin — администратор | Нет
+  r45 | ^ | reason_​codes | varchar[] | 32 | Причины последнего решения по брони | Нет
+  r46 | ^ | reason_​text | text | — | Комментарий администратора к решению | Нет
+   └ c4 &a7
+  r47 | ^ | nights | integer | 4 байта | Длительность проживания | Нет
+  r48 | ^ | price_​per_​night | integer | 4 байта | Цена номера на момент брони, руб. | Нет
+  r49 | ^ | discount | integer | 4 байта | Скидка по промокоду, руб. | Нет
+  r50 | ^ | total_​price | integer | 4 байта | Сумма к оплате, руб. | Нет
+  r51 | ^ | promo_​id | integer | 4 байта | Применённая акция (внешний ключ на promos) | Нет
+  r52 | ^ | cancelled_​by | varchar | 20 | guest — гость, admin — администратор | Нет
+  r53 | ^ | cancelled_​at | timestamptz | 8 байт | Дата и время отмены | Нет
+  r54 | ^ | created_​at | timestamptz | 8 байт | Дата и время подачи заявки | Нет
+  r55 | booking_​events | id | serial | 4 байта | Идентификатор события (первичный ключ) | Да
+   └ c1 rowspan=9 &a6
+  r56 | ^ | booking_​id | integer | 4 байта | Бронь, к которой относится событие (внешний ключ на bookings) | Нет
+  r57 | ^ | from_​status | varchar | 20 | Статус до перехода, пусто при создании | Нет
+  r58 | ^ | to_​status | varchar | 20 | Статус после перехода | Нет
+  r59 | ^ | actor | varchar | 20 | system, admin или guest | Нет
+  r60 | ^ | actor_​user_​id | integer | 4 байта | Пользователь, выполнивший переход (внешний ключ на users) | Нет
+  r61 | ^ | reason_​codes | varchar[] | 32 | Причины перехода | Нет
+  r62 | ^ | reason_​text | text | — | Текстовое пояснение | Нет
+   └ c4 &a7
+  r63 | ^ | created_​at | timestamptz | 8 байт | Дата и время перехода | Нет
+  r64 | promos | id | serial | 4 байта | Идентификатор акции (первичный ключ) | Да
+   └ c1 rowspan=13 &a6
+  r65 | ^ | code | varchar | 32 | Код, который гость вводит при бронировании | Да
+  r66 | ^ | title | varchar | 120 | Название акции | Нет
+  r67 | ^ | description | text | — | Условия акции для гостя | Нет
+   └ c4 &a7
+  r68 | ^ | kind | varchar | 10 | percent — процент, fixed — сумма в рублях | Нет
+  r69 | ^ | value | integer | 4 байта | Проценты или рубли в зависимости от вида | Нет
+  r70 | ^ | valid_​from | date | 4 байта | Первый день действия акции | Нет
+  r71 | ^ | valid_​to | date | 4 байта | Последний день действия акции | Нет
+  r72 | ^ | min_​nights | integer | 4 байта | Наименьшая длительность брони для скидки | Нет
+  r73 | ^ | room_​id | integer | 4 байта | Номер, на который распространяется акция (внешний ключ на rooms) | Нет
+  r74 | ^ | user_​id | integer | 4 байта | Владелец персональной акции (внешний ключ на users) | Нет
+  r75 | ^ | is_​active | boolean | 1 байт | Признак действующей акции | Нет
+  r76 | ^ | created_​at | timestamptz | 8 байт | Дата и время создания акции | Нет
+  r77 | services | id | serial | 4 байта | Идентификатор услуги (первичный ключ) | Да
+   └ c1 rowspan=9 &a6
+  r78 | ^ | slug | varchar | 60 | Уникальный код услуги | Да
+  r79 | ^ | title | varchar | 120 | Название услуги | Нет
+  r80 | ^ | description | text | — | Описание услуги | Нет
+   └ c4 &a7
+  r81 | ^ | category | varchar | 20 | food, housekeeping, transfer, wellness, other | Нет
+  r82 | ^ | price | integer | 4 байта | Цена услуги, руб. | Нет
+  r83 | ^ | unit | varchar | 10 | per_item — за штуку, per_stay — за проживание | Нет
+  r84 | ^ | is_​active | boolean | 1 байт | Признак показа в каталоге | Нет
+  r85 | ^ | sort_​order | integer | 4 байта | Позиция в каталоге | Нет
+  r86 | service_​orders | id | serial | 4 байта | Идентификатор заказа (первичный ключ) | Да
+   └ c1 rowspan=10 &a6
+  r87 | ^ | booking_​id | integer | 4 байта | Бронь, к которой оформлен заказ (внешний ключ на bookings) | Нет
+  r88 | ^ | service_​id | integer | 4 байта | Заказанная услуга (внешний ключ на services) | Нет
+  r89 | ^ | quantity | integer | 4 байта | От 1 до 20 | Нет
+  r90 | ^ | unit_​price | integer | 4 байта | Цена на момент заказа, руб. | Нет
+  r91 | ^ | total | integer | 4 байта | Стоимость заказа, руб. | Нет
+  r92 | ^ | scheduled_​at | timestamptz | 8 байт | Желаемые дата и время исполнения | Нет
+  r93 | ^ | comment | text | — | Пожелания гостя к заказу | Нет
+   └ c4 &a7
+  r94 | ^ | status | varchar | 10 | new, accepted, done, cancelled | Нет
+  r95 | ^ | created_​at | timestamptz | 8 байт | Дата и время оформления заказа | Нет
+  r96 | housekeeping_​tasks | id | serial | 4 байта | Идентификатор задачи (первичный ключ) | Да
+   └ c1 rowspan=8 &a6
+  r97 | ^ | booking_​id | integer | 4 байта | Проживание, к которому относится уборка (внешний ключ на bookings) | Нет
+  r98 | ^ | room_​id | integer | 4 байта | Убираемый номер (внешний ключ на rooms) | Нет
+  r99 | ^ | date | date | 4 байта | Дата уборки | Нет
+  r100 | ^ | kind | varchar | 10 | daily — ежедневная, checkout — после выезда | Нет
+  r101 | ^ | slot | varchar | 10 | morning, day, evening или dnd («не беспокоить») | Нет
+   └ c5 &a21 "или" · &a21 "не" · &a21 "беспокоить"
+  r102 | ^ | status | varchar | 10 | planned, done, skipped | Нет
+  r103 | ^ | done_​at | timestamptz | 8 байт | Дата и время отметки о выполнении | Нет
+  r104 | sessions | id | serial | 4 байта | Идентификатор сессии (первичный ключ) | Да
+   └ c1 rowspan=5 &a6
+  r105 | ^ | user_​id | integer | 4 байта | Владелец сессии (внешний ключ на users) | Нет
+  r106 | ^ | token_​hash | varchar | 64 | SHA(nbhy)256 от токена из cookie | Да
+  r107 | ^ | created_​at | timestamptz | 8 байт | Дата и время входа | Нет
+  r108 | ^ | expires_​at | timestamptz | 8 байт | Момент окончания сессии | Нет
+  r109 | email_​tokens | id | serial | 4 байта | Идентификатор токена (первичный ключ) | Да
+   └ c1 rowspan=7 &a6
+  r110 | ^ | user_​id | integer | 4 байта | Пользователь, которому выдан токен (внешний ключ на users) | Нет
+  r111 | ^ | purpose | varchar | 20 | verify_email или reset_password | Нет
+   └ c5 &a21 "или"
+  r112 | ^ | token_​hash | varchar | 64 | SHA(nbhy)256 от токена из письма | Да
+  r113 | ^ | created_​at | timestamptz | 8 байт | Дата и время выдачи | Нет
+  r114 | ^ | expires_​at | timestamptz | 8 байт | Момент окончания действия | Нет
+  r115 | ^ | used_​at | timestamptz | 8 байт | Момент погашения токена | Нет
+[153 #3C89C3F5 &a15] Целостность данных обеспечивается ограничениями на уровне СУБД. Ограничения CHECK задают допустимые значения статусов, ролей и видов (например, status IN ('pending', 'confirmed', 'declined', 'cancelled') у таблицы bookings), а также правила для чисел и дат: дата выезда позже даты заезда, число гостей не меньше единицы, количество в заказе услуги от 1 до 20, цены и скидки неотрицательны, адрес электронной почты хранится в нижнем регистре.
+[154 #0C2F5530 &a12] Двойное бронирование исключается ограничением bookings_no_overlap: оно построено через EXCLUDE USING gist по идентификатору номера и пересечению диапазонов дат и действует только для подтверждённых броней. Для него подключается расширение btree_gist. Диапазон дат полуоткрытый, поэтому выезд одного гостя и заезд другого в тот же день не конфликтуют. Уникальность задачи уборки обеспечивается составным ограничением UNIQUE (booking_id, date, kind).
+[155 #0EE3DB59] Внешние ключи заданы с правилами удаления: записи журнала, заказы услуг и задачи уборки удаляются вместе с бронью (ON DELETE CASCADE), сессии и токены — вместе с пользователем, ссылка на инициатора события обнуляется (ON DELETE SET NULL), а удаление акции или услуги, на которую ссылаются брони и заказы, запрещено (ON DELETE RESTRICT).
+[156 #56628EB1] Схема базы данных, построенная в Graphviz [6] по моделям SQLAlchemy, представлена на рисунке 5. Для каждого поля указан тип, отметка NN означает ограничение NOT NULL, UQ — уникальное ограничение. В отличие от логической IE-модели на рисунке 4, здесь показаны физические имена таблиц и полей PostgreSQL, типы данных и связи только по реально объявленным внешним ключам.
+[157 #1E090055 @ab] (img1)
+ └ img1 16.50cmx16.99cm media/image5.png
+[158 #5A5E8329 @a3] Схема базы данных
+[159 #76DAA444 @23] 2.3 Проект web-приложения
+[160 #3CDCC5E1] Компонентная архитектура web-приложения в виде диаграммы размещения, созданная в соответствии с языком моделирования UML [24] и выполненная в PlantUML, представлена на рисунке 6. Описание узлов, сред выполнения и артефактов приведено в таблице 5.
+[161 #7CA02845 @ab] (img1)
+ └ img1 16.00cmx7.51cm media/image6.png
+[162 #2735CF9C @a3] Диаграмма размещения компонентов web-приложения
+[163 #566A66EB] Для контейнеров указаны пользовательские окружения базовых образов: frontend и db используют Alpine Linux, backend — Debian GNU/Linux (slim). Все контейнеры используют общее ядро Linux среды WSL 2 на текущем Docker-хосте с Windows; отдельных ядер ОС у контейнеров нет.
+[164 #4AFB17A4] Основной путь запроса на рисунке 6 пронумерован в направлении от инициатора к вызываемым узлам. При первоначальном открытии страницы браузер обращается по HTTP :3000 к Nuxt, который выполняет SSR. При клиентской навигации и действиях браузер вызывает /api/** на том же адресе. Nitro по routeRules проксирует эти запросы в FastAPI по HTTP :8000; при SSR обращение к тем же относительным маршрутам /api/** также проходит через Nitro по API_BASE=http://backend:8000. FastAPI обращается к PostgreSQL по TCP :5432 через psycopg 3. Прямого обращения браузера к БД нет.
+[165 #1DC6D95A] Alembic и seed.py показаны отдельными артефактами инициализации: команда backend выполняет alembic upgrade head && python seed.py && uvicorn. Внешний сервис Resend вызывается backend по HTTPS только при настроенной почтовой отправке; при его отсутствии письма выводятся в журнал серверного контейнера.
+[166 #708D2550 @a1] Описание компонентов web-приложения
+[167 table 7×2 cols=105.4pt/348.1pt align=center w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt+insideH:0.75pt+insideV:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt2 row:&a7;+cant-split c1[w=105.4pt]{&a4} c2[w=348.1pt]{&a4}]
+  r1 | Название узла | Компоненты
+   └ r1 +header-row · c1 @af3 &a3 · c2 @af3 &a3
+  r2 | Устройство пользователя | «client workstation»; ОС пользователя как среда выполнения; артефакт Web-браузер (HTML/CSS/JavaScript), httpOnly-cookie сессии
+  r3 | Сервер развёртывания | «application server»; Windows + Docker Desktop (WSL 2) и Docker Compose с контейнерами frontend, backend и db
+  r4 | frontend (Alpine Linux, Node.js 24) | Пользовательское окружение Alpine Linux; Node.js 24; Nuxt 4.5.2 (SSR и Vue 3.5) и Nitro (proxy /api/**)
+  r5 | backend (Debian GNU/Linux slim, Python 3.12) | Пользовательское окружение Debian GNU/Linux (slim); Python 3.12; Uvicorn 0.34.0 и FastAPI 0.115.6; Alembic и seed.py
+  r6 | db (Alpine Linux, PostgreSQL 16) | Пользовательское окружение Alpine Linux; PostgreSQL 16; БД Kivana с btree_gist и том db-data
+  r7 | Внешний сервис Resend | «external service»; условный вызов HTTPS API отправки писем при настройке
+[168 #310A6438 &a15] Общая диаграмма вариантов использования и декомпозиция ключевого варианта использования представлены на рисунках 7–8, а полные диаграммы по ролям — на рисунках 9–11. Общая диаграмма определяет границу системы, роли пользователей и доступные им функции; декомпозиция раскрывает обязательные и альтернативные ветви бронирования; ролевые диаграммы детализируют функции каждой роли и взаимодействие с системными актёрами и внешним почтовым сервисом. Общая и ролевые модели выполнены в Graphviz [6], декомпозиционная — в PlantUML [23] по нотации UML [24].
+[169 #76B38584] Права действующих лиц проверяются на двух уровнях. На сервере маршруты защищены зависимостями FastAPI: require_user (нужен вход), require_verified_user (нужна подтверждённая почта, без неё бронирование недоступно) и require_admin (нужна роль admin). На клиенте глобальный middleware auth.global.ts перенаправляет неавторизованного пользователя из разделов /account и /admin на страницу входа, а гостя из раздела /admin — в личный кабинет. Роль хранится в поле role таблицы users и принимает значения guest и admin. Движок правил автоматического решения находится внутри границы системы и не изображён внешним актёром.
+[170 #60161C9A] На общей диаграмме (рисунок 7) двенадцать укрупнённых вариантов использования сгруппированы в три колонки: действия гостя, общие действия и администрирование. Посетитель инициирует просмотр публичных сведений, регистрацию с подтверждением электронной почты, вход и восстановление доступа. Зарегистрированный пользователь связан с просмотром публичных сведений и работой с профилем, включая смену пароля и выход. Гость и администратор — его специализации, поэтому наследуют только эти общие функции и не наследуют функции друг друга. Гостю непосредственно доступны четыре варианта: бронирование номера, работа с собственными бронями, заказ и отмена услуг, выбор времени уборки. Администратору — обработка заявок и журнала брони, ведение клиентской базы, управление акциями, номерами и услугами, обработка заказов услуг и графика уборки. Укрупнённые варианты использования детализированы перечнями ниже и ролевыми диаграммами на рисунках 9–11. Внешний сервис Resend показан вторичным актёром и вызывается только сервером FastAPI. По образцу контрольной работы браузер, Nuxt/Nitro, FastAPI, PostgreSQL и БД Kivana показаны системными актёрами со стереотипом «system» на общей, декомпозиционной и всех ролевых диаграммах. Граница на схемах ограничивает функциональную модель приложения, поэтому технические участники взаимодействия вынесены за неё. Для устранения повторяющихся линий техническое взаимодействие показано один раз на каждой схеме как общий путь обращения для всех вариантов использования: Браузер → Nuxt/Nitro → FastAPI → PostgreSQL 16 → БД Kivana; FastAPI → Resend при отправке письма. Пользовательские роли не обращаются напрямую к API, СУБД или базе данных. Протоколы и параметры этой цепочки раскрыты на диаграмме размещения (рисунок 6).
+[171 #4B541F54] Посетитель, то есть неавторизованный пользователь (рисунок 9):
+@range [172–181] &a14
+[172 #7542BC1E] Просмотр главной страницы со сведениями о гостинице;
+[173 #1C37CC9A] Просмотр каталога номеров;
+[174 #23B0F39C] Просмотр карточки номера;
+[175 #567E5BF9] Расчёт стоимости проживания на выбранные даты;
+[176 #489B310E] Просмотр каталога дополнительных услуг;
+[177 #04B5B883] Просмотр контактов и политики обработки персональных данных;
+[178 #4A742593] Регистрация;
+[179 #64D243C7] Подтверждение электронной почты;
+[180 #717F1F27] Вход в систему;
+[181 #34DB10A8] Восстановление пароля.
+[182 #531ACFAD] Гость, то есть зарегистрированный пользователь с ролью guest (рисунок 10):
+@range [183–194] &a11
+[183 #469E0719] Просмотр сведений о гостинице и каталогов;
+[184 #37832F76] Бронирование номера с обязательным расчётом стоимости и условным применением промокода;
+[185 #3EC0927E] Просмотр списка своих броней;
+[186 #7CC0B054] Просмотр брони и истории изменения её статуса;
+[187 #07398E70] Отмена брони;
+[188 #461A2558] Заказ дополнительной услуги к подтверждённой брони;
+[189 #741785D2] Отмена заказа дополнительной услуги;
+[190 #4575B5DC] Выбор времени ежедневной уборки;
+[191 #4FCE9A67] Просмотр персональных и общих акций;
+[192 #44064752] Редактирование профиля;
+[193 #3FEAEFD4] Смена пароля;
+[194 #32FF6618] Выход из системы.
+[195 #0AFC648A] Администратор (рисунок 11):
+@range [196–209] &a10
+[196 #0FA9AFFE] Просмотр заявок и броней с отбором по статусу, деталей брони и журнала её событий;
+[197 #7BD15D0A] Подтверждение заявки;
+[198 #29EB4A8F] Отклонение заявки с указанием причины;
+[199 #42982897] Отмена брони с указанием причины;
+[200 #6259FE1F] Ведение клиентской базы: CRM-статус (обычный, VIP, заблокирован) и заметка о клиенте;
+[201 #3176E03A] Управление акциями и промокодами;
+[202 #3884D94D] Редактирование номеров: цены, описания и доступности для бронирования;
+[203 #5B913CB5] Управление каталогом услуг;
+[204 #6DD2CE82] Обработка заказов услуг и изменение их статусов;
+[205 #4B493A80] Ведение графика уборки номеров и статусов задач;
+[206 #53562248] Просмотр сведений о гостинице и каталогов;
+[207 #2A6DFF92] Редактирование профиля;
+[208 #58F24E97] Смена пароля;
+[209 #62BDECCA] Выход из системы.
+[210 #2B31FDD7 @ab] (img1)
+ └ img1 16.00cmx16.42cm media/image7.png
+[211 #37E3EFA2 @a3] Общая диаграмма вариантов использования web-приложения
+[212 #3E6CDB1D] Для декомпозиции выбран центральный процесс системы — «Бронирование номера» (рисунок 8). В базовый сценарий по отношению «include» включены выбор номера и параметров проживания, проверка доступности номера и дат, а также расчёт стоимости проживания: эти части обязательны при каждом оформлении заявки. Применение промокода расширяет расчёт стоимости по «extend» только при указании промокода. Автоматическое решение и ручное рассмотрение также связаны с основным вариантом по «extend», но имеют разные условия: автоматическое решение выполняется, когда заявка не требует ручной проверки, а ручное рассмотрение — когда заявка получает статус pending. Это альтернативные расширения сценария, а не специализации варианта использования; администратор связан только с ручным рассмотрением. Снимок цены, запись событий, создание задач уборки и уведомления остаются техническими шагами реализации; их последовательность раскрыта на диаграмме деятельности (рисунок 12), а обработка администратором — на рисунке 14.
+[213 #711EC964 @ab] (img1)
+ └ img1 16.00cmx12.24cm media/image8.png
+[214 #4520E3B6 @a3] Декомпозиционная диаграмма варианта использования «Бронирование номера»
+[215 #19CC83A1] Детальные ролевые диаграммы на рисунках 9–11 соответствуют приведённым выше перечням функций. На каждой схеме граница системы отделяет варианты использования от актёров. Каждая ассоциация пользовательской роли проведена отдельной сплошной линией без разветвляющихся шин; отношения «include» и «extend» показаны пунктирными стрелками с направлением на включаемый или расширяемый вариант. Системные актёры вынесены за границу функциональной модели. Их общая цепочка приведена один раз справа и относится ко всем вариантам использования схемы: браузер обращается к Nuxt/Nitro, затем к FastAPI, далее к PostgreSQL и БД Kivana; только FastAPI обращается к Resend. Повторяющиеся линии от каждого овала к каждому техническому участнику не строятся.
+[216 #55E2680A @ab] (img1)
+ └ img1 15.60cmx13.86cm media/image9.png
+[217 #69BE3C72 @a3] Диаграмма вариантов использования роли «Посетитель»
+[218 #4221C212 @ab] (img1)
+ └ img1 15.00cmx15.74cm media/image10.png
+[219 #241F1285 @a3] Диаграмма вариантов использования роли «Гость»
+[220 #571633F5 @ab] (img1)
+ └ img1 16.00cmx18.53cm media/image11.png
+[221 #09D42E53 @a3] Диаграмма вариантов использования роли «Администратор»
+[222 #2C01E458] Диаграммы деятельности трёх ключевых вариантов использования, выполненные в PlantUML с разделением на дорожки действующих лиц, представлены на рисунках 12–14. Условные обозначения развилок и действий согласуются с ГОСТ 19.701-90 [4].
+[223 #5FA1D4AA] Бронирование номера (рисунок 12) начинается с выбора дат на карточке номера: стоимость рассчитывается сервером до отправки заявки. Перед созданием заявки сервер проверяет, что пользователь вошёл и подтвердил почту, номер доступен, число гостей не превышает вместимость, даты свободны, а у клиента менее трёх заявок на рассмотрении. Затем движок правил принимает решение: заявку заблокированного клиента отклоняет, заявку с поводом для ручной проверки (пересечение с другой заявкой, длительное проживание, крупная сумма при отсутствии прошлых проживаний, заезд в тот же день или слишком далеко, комментарий гостя) оставляет на рассмотрении, остальные подтверждает. Для VIP-клиента ограничения по длительности, сумме и сроку заезда не применяются. При подтверждении создаются задачи уборки, пересекающиеся заявки отклоняются с кодом dates_taken, переходы фиксируются в booking_events.
+[224 #5E686FA6 @ab] (img1)
+ └ img1 16.50cmx18.79cm media/image12.png
+[225 #679010BD @a3] Диаграмма деятельности «Бронирование номера»
+[226 #1CDF0FE8] Регистрация и вход (рисунок 13) показаны как два самостоятельных сценария с отдельными начальными и конечными узлами. При регистрации сервер проверяет стойкость пароля, сохраняет его хэш Argon2id и отправляет письмо со ссылкой подтверждения. Ответ не раскрывает, занят ли адрес электронной почты: владельцу существующей учётной записи приходит отдельное письмо. Подтверждение выполняется кнопкой после перехода по ссылке и проверки одноразового токена. При входе после успешной проверки email и пароля создаётся сессия и устанавливается httpOnly-cookie.
+[227 #34720AAD @ab] (img1)
+ └ img1 16.50cmx18.86cm media/image13.png
+[228 #16106F0F @a3] Диаграмма деятельности «Регистрация и вход в систему»
+[229 #0F814E9F] Обработка заявки администратором (рисунок 14) может завершиться подтверждением, отклонением или отменой. При подтверждении сервер повторно проверяет занятость дат, создаёт задачи уборки на период проживания и автоматически отклоняет пересекающиеся заявки. При отмене подтверждённой брони удаляются только плановые уборки, а заказы new и accepted переводятся в cancelled. В день выезда и после него отмена администратором недоступна. Каждый переход записывается в журнал событий, гость получает письмо об итоге.
+[230 #6EB1D7C4 @ab] (img1)
+ └ img1 16.50cmx14.62cm media/image14.png
+[231 #37AF6846 @a3] Диаграмма деятельности «Обработка заявки администратором»
+[232 #5F4018D3 @23] 2.4 Описание разработанного интерфейса web-приложения
+[233 #390536DC] Интерфейс web-приложения выполнен в едином стиле с использованием локального шрифта Manrope, фотографий гостиницы и номеров, адаптивных карточек и зелёной цветовой схемы. В закреплённой шапке каждой страницы расположены логотип Kivana и меню: «Главная», «Номера», «Услуги», «Контакты». Неавторизованному пользователю доступны кнопки «Войти» и «Забронировать», после входа вместо «Войти» появляется «Личный кабинет», а администратору — дополнительный пункт «Админка». На узком экране меню раскрывается кнопкой-бургером. Подвал содержит навигацию, адрес, телефон, электронную почту, время заезда и выезда и ссылку на политику конфиденциальности. Код основных страниц web-приложения приведён в приложении Д (листинги Д.1–Д.2).
+[234 #18167875] Главная страница неавторизованного пользователя представлена на рисунке 15. Первый экран содержит заголовок «Тихая гавань в сердце города», фотографию интерьера, кнопки «Выбрать номер» и «Как нас найти», отметки «Завтрак до полудня» и «Без онлайн-предоплаты». Ниже размещены сведения о гостинице, время заезда и выезда, три карточки номеров, основные услуги и блок обращения к гостю. Сведения загружаются через маршруты GET /api/hotel, GET /api/rooms и GET /api/services.
+[235 #3117CE83 @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image15.png
+[236 #795A3F4B @a3] Главная страница неавторизованного пользователя
+[237 #163B19EF] Для бронирования номера и работы с личным кабинетом пользователю необходимо войти в свой аккаунт или пройти процедуру регистрации. Страница входа (рисунок 16) содержит поля «Электронная почта» и «Пароль» с кнопкой «Показать», кнопку «Войти» и ссылки «Забыли пароль?» и «Зарегистрироваться». При неверной паре email и пароль выводится сообщение «Неверный email или пароль», число попыток входа с одного адреса ограничено.
+[238 #745E98B3 @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image16.png
+[239 #6C14F1AD @a3] Страница входа
+[240 #7A88745A] Форма регистрации (рисунок 17) содержит поля «Имя и фамилия», «Электронная почта», «Пароль» и обязательную отметку согласия на обработку персональных данных со ссылкой на политику конфиденциальности. Под полем пароля выводится подсказка о его длине и стойкости: пароль должен содержать не менее 15 символов. После отправки формы выводится сообщение «Проверьте почту» (рисунок 18): на указанный адрес отправлено письмо со ссылкой подтверждения, войти в аккаунт можно сразу.
+[241 #5FE4A04C @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image17.png
+[242 #60E66A56 @a3] Заполненная форма регистрации
+[243 #028A4036 @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image18.png
+[244 #0CCDF85D @a3] Сообщение после регистрации
+[245 #54BDC9B9] Ссылка из письма открывает страницу подтверждения email. Подтверждение выполняется нажатием кнопки, а не самим переходом по ссылке, поэтому почтовые сканеры, заранее открывающие ссылки, не подтверждают адрес без участия пользователя. Результат подтверждения показан на рисунке 19. Пока почта не подтверждена, пользователь может войти, но не может бронировать номера.
+[246 #0FF0A90C @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image19.png
+[247 #1E91FCAA @a3] Страница подтверждения электронной почты
+[248 #6196CE49] Если пароль забыт, на странице «Восстановление пароля» (рисунок 20) указывается адрес электронной почты и нажимается кнопка «Отправить ссылку». Ответ одинаков для существующих и несуществующих адресов (рисунок 21), ссылка для сброса действует один час. По ссылке открывается страница «Новый пароль» (рисунок 22) с полем нового пароля и кнопкой «Сохранить пароль».
+[249 #7174C020 @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image20.png
+[250 #26FB8443 @a3] Страница восстановления пароля
+[251 #1A0DC2E7 @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image21.png
+[252 #1CFAD31D @a3] Сообщение об отправке ссылки для сброса пароля
+[253 #5D81C60B @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image22.png
+[254 #56976AE9 @a3] Страница установки нового пароля
+[255 #09ED6176] После того, как вход в аккаунт выполнен, осуществляется переход на запрошенную страницу или в личный кабинет. Главная страница авторизованного пользователя (рисунок 23) содержит те же основные блоки, а в шапке вместо кнопки «Войти» отображается «Личный кабинет».
+[256 #72C0A629 @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image23.png
+[257 #63B358DF @a3] Главная страница авторизованного пользователя
+[258 #72654517] Страница «Номера» (рисунок 24) содержит заголовок «Найдите свой идеальный номер» и каталог из шести категорий. В панели «Подобрать номер» расположены фильтры «Количество гостей» и «Бюджет за ночь»; результаты и счётчик найденных вариантов обновляются автоматически. Карточка номера включает фотографию, название, вместимость, площадь, краткое описание, цену за ночь с завтраком и кнопку «Выбрать».
+[259 #32187AA4 @ab] (img1)
+ └ img1 13.00cmx12.35cm media/image24.png
+[260 #7025C602 @a3] Страница «Номера»
+[261 #742A3229] Страница номера содержит фотографию, характеристики, описание, перечень удобств «Что вас ждёт» и боковую карточку со стоимостью проживания. Неавторизованному пользователю вместо формы показывается блок «Забронировать номер» с кнопкой «Войти и забронировать» и ссылкой «Создать аккаунт» (рисунок 25). Авторизованному гостю доступна форма бронирования (рисунок 26) с полями «Имя и фамилия» и «Телефон», заполненными из профиля, датами заезда и выезда и количеством гостей. Если почта не подтверждена, вместо формы выводится соответствующее требование.
+[262 #11D33D6B @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image25.png
+[263 #6FE7E259 @a3] Страница номера для неавторизованного пользователя
+[264 #2DE35E2E @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image26.png
+[265 #06A0C948 @a3] Страница номера с формой бронирования
+[266 #615675F8] Заполненная форма бронирования представлена на рисунке 27. После выбора дат сервер рассчитывает стоимость и форма показывает расчёт «число ночей, умноженное на цену за ночь» и итоговую сумму. В поле «Комментарий» гость оставляет пожелания; форма предупреждает, что заявку с комментарием проверит администратор. Поле «Промокод» с кнопкой «Применить» пересчитывает стоимость с учётом скидки: в примере применён промокод общей акции «Скидка 10% от трёх ночей», поэтому стоимость трёх ночей по 6 800 ₽ составляет 20 400 ₽, скидка составляет 2 040 ₽, итог — 18 360 ₽. Кнопка «Забронировать» отправляет заявку.
+[267 #4CF88861 @ab] (img1)
+ └ img1 13.00cmx16.90cm media/image27.png
+[268 #7594D08B @a3] Заполненная форма бронирования
+[269 #6911667F] Результат отправки заявки показан на рисунке 28. Если правила автоматического подтверждения выполнены, бронь сразу получает статус «Подтверждена». В примере к заявке есть комментарий, поэтому она получила статус «На рассмотрении», а гостю показана причина ручной проверки и кнопка «Открыть бронь».
+[270 #5B95F5AB @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image28.png
+[271 #22FE91AA @a3] Результат отправки заявки на бронирование
+[272 #1B26F9DB] Страница «Услуги» (рисунок 29) содержит каталог дополнительных услуг, сгруппированный по категориям: «Еда и напитки в номер», «Уборка и бельё», «Трансфер», «SPA и отдых», «Другое». Для каждой услуги указаны описание и цена за штуку или за проживание. Блок «Как заказать услугу» описывает три шага: выбрать номер, открыть подтверждённую бронь в личном кабинете и указать время исполнения; оплата производится на ресепшене.
+[273 #414C0AE5 @ab] (img1)
+ └ img1 13.00cmx13.00cm media/image29.png
+[274 #1D4ABFD8 @a3] Страница «Услуги»
+[275 #57AE9457] Страница «Контакты» (рисунок 30) содержит схему расположения гостиницы, телефон, электронную почту, отметку о круглосуточной работе ресепшена, время заезда и выезда, описание проезда и кнопку «Выбрать номер». Страница «Обработка персональных данных» (рисунок 31) описывает, какие данные хранятся, зачем, как долго и какие права есть у пользователя. При переходе по несуществующему адресу выводится страница ошибки 404 с кнопкой «Посмотреть номера» (рисунок 32).
+[276 #5F7DA366 @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image30.png
+[277 #71F25911 @a3] Страница «Контакты»
+[278 #794FD948 @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image31.png
+[279 #074FA5F5 @a3] Страница «Обработка персональных данных»
+[280 #159E52CA @ab] (img1)
+ └ img1 11.50cmx6.47cm media/image32.png
+[281 #75DADE5B @a3] Страница ошибки 404
+[282 #68913421] После аутентификации гостю доступен личный кабинет с подменю «Обзор», «Мои брони» и «Профиль». Страница «Обзор» (рисунок 33) показывает приветствие, ближайшую бронь со статусом и ссылкой «Подробнее о брони», персональные предложения (действующие промокоды гостя) и контактные данные.
+[283 #2589C58F @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image33.png
+[284 #316CC42F @a3] Личный кабинет гостя, страница «Обзор»
+[285 #34AF129F] Список броней гостя отображается на странице «Мои брони» (рисунок 34). Для каждой брони показаны номер, даты, количество ночей, сумма и статус: «На рассмотрении», «Подтверждена», «Проживание», «Завершена», «Отклонена» или «Отменена». Статусы «Проживание» и «Завершена» не хранятся в БД, а вычисляются по датам подтверждённой брони.
+[286 #3B6A258B @ab] (img1)
+ └ img1 13.00cmx12.35cm media/image34.png
+[287 #722F1FC8 @a3] Страница «Мои брони»
+[288 #14E33724] Страница брони (рисунок 35) содержит даты, число гостей, контактные данные и расчёт стоимости, блок «История» с журналом переходов статуса (кто и когда изменил статус, причина решения), блок «Услуги и еда в номер» с заказами и их статусами и блок «Уборка» с графиком уборок, в котором гость выбирает время ежедневной уборки или режим «Не беспокоить». Пока отмена бесплатна, на странице доступна кнопка отмены брони.
+[289 #6BC720BD @ab] (img1)
+ └ img1 13.00cmx15.60cm media/image35.png
+[290 #513FE97F @a3] Страница брони в личном кабинете
+[291 #1BED8A46] Форма «Новый заказ» (рисунок 36) позволяет заказать услугу к подтверждённой брони: выбрать услугу, количество, дату и время исполнения, оставить комментарий. Форма показывает сумму заказа и часы приёма заказов еды. Новый заказ можно отменить, принятый — только по телефону.
+[292 #02DE70CE @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image36.png
+[293 #2A9A4C5B @a3] Форма заказа услуги к брони
+[294 #7C6FF767] На странице «Профиль» (рисунок 37) гость изменяет имя и телефон, меняет пароль, указав текущий и новый, и выходит из аккаунта кнопкой «Выйти из аккаунта».
+[295 #6E733209 @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image37.png
+[296 #54537AC7 @a3] Страница «Профиль»
+[297 #219A19B5] Администратору доступен раздел «Админка» с подменю «Заявки», «Клиенты», «Номера», «Акции», «Услуги», «Заказы услуг» и «Уборка». Информация о заявках на бронирование доступна на странице «Заявки» (рисунок 38). Вкладки «На разборе», «Подтверждённые», «Отклонённые», «Отменённые» и «Все» отбирают заявки по статусу. В таблице указаны дата создания заявки, номер, гость с CRM-отметками, даты, сумма, статус и причины решения, а также кнопки действий.
+[298 #2FD9006F @ab] (img1)
+ └ img1 13.00cmx13.85cm media/image38.png
+[299 #32F26756 @a3] Страница «Заявки» администратора
+[300 #18730CE3] По кнопке «История» в строке таблицы раскрывается только журнал событий брони (рисунок 39), а контакты гостя, число ночей и гостей, причины ручной проверки и комментарий гостя уже показаны в столбцах основной строки.
+[301 #10C20E40 @ab] (img1)
+ └ img1 13.00cmx9.10cm media/image39.png
+[302 #7FA9600C @a3] Детальная информация о заявке
+[303 #1FD6B269] Для смены статуса администратор нажимает «Подтвердить», «Отклонить» или «Отменить». Открывается окно подтверждения действия (рисунок 40): при подтверждении в нём отображается необязательное поле «Комментарий», а при отклонении и отмене — обязательное поле «Причина», которую увидит гость. После подтверждения заявка переходит на вкладку «Подтверждённые» (рисунок 41), гость получает письмо, а система создаёт задачи уборки.
+[304 #0A8717FA @ab] (img1)
+ └ img1 13.00cmx7.31cm media/image40.png
+[305 #7BAF7D47 @a3] Окно подтверждения брони
+[306 #1665F41F @ab] (img1)
+ └ img1 13.00cmx7.70cm media/image41.png
+[307 #60530F51 @a3] Заявка после подтверждения
+[308 #6D7F9042] Страница «Клиенты» (рисунок 42) содержит поиск по имени, email или телефону и таблицу клиентов с сегментом, числом проживаний и ночей, выручкой, датой последнего проживания и активности. Карточка клиента (рисунок 43) содержит профиль и показатели, блок «Статус и заметка», где администратор назначает статус «Обычный клиент», «VIP» или «Заблокирован» и пишет заметку, видимую только администраторам, а также брони и акции клиента с кнопкой «Выдать персональную акцию».
+[309 #51CE1B27 @ab] (img1)
+ └ img1 13.00cmx11.70cm media/image42.png
+[310 #6AF485A6 @a3] Страница «Клиенты»
+[311 #41B83361 @ab] (img1)
+ └ img1 13.00cmx14.55cm media/image43.png
+[312 #5297F6AA @a3] Карточка клиента
+[313 #2ADEBD36] На странице «Номера» администратора (рисунок 44) для каждой категории меняются цена за ночь, описание и доступность для новых броней; уже оформленные брони сохраняют цену на момент бронирования. Страница «Услуги» (рисунок 45) позволяет создать услугу кнопкой «Новая услуга», изменить, деактивировать или удалить её; услугу, по которой уже есть заказы, удалить нельзя.
+[314 #3E0D9835 @ab] (img1)
+ └ img1 13.00cmx13.00cm media/image44.png
+[315 #2A95100F @a3] Страница «Номера» администратора
+[316 #3395CB05 @ab] (img1)
+ └ img1 13.00cmx13.00cm media/image45.png
+[317 #149A41CE @a3] Страница «Услуги» администратора
+[318 #7CDB3E25] На странице «Заказы услуг» (рисунок 46) заказы отбираются по статусу и дате. Новый заказ администратор принимает или отменяет, принятый отмечает выполненным или отменяет. Страница «Уборка» (рисунок 47) показывает на выбранную дату уборки после выезда, ежедневные уборки, сгруппированные по времени (утро, день, вечер), номера в режиме «Не беспокоить» и заказы услуг уборки; каждую уборку можно отметить кнопками «Выполнено» или «Пропущено».
+[319 #01EC0822 @ab] (img1)
+ └ img1 13.00cmx12.53cm media/image46.png
+[320 #5700A909 @a3] Страница «Заказы услуг»
+[321 #4F61B050 @ab] (img1)
+ └ img1 13.00cmx13.00cm media/image47.png
+[322 #71B5C912 @a3] Страница «Уборка»
+[323 #65EFB9D6] Страница «Акции» (рисунок 48) содержит список акций с отбором «Все», «Общие» и «Персональные». Для каждой акции указаны промокод, название и размер скидки, для кого она действует, условия (срок действия, минимальное число ночей) и состояние. Кнопка «Новая акция» открывает форму создания акции; промокод одноразовый и считается занятым, пока бронь с ним находится на рассмотрении или подтверждена.
+[324 #38B94226 @ab] (img1)
+ └ img1 13.00cmx13.00cm media/image48.png
+[325 #362B8BDD @a3] Страница «Акции»
+[326 #3FA171E1 @1c outline=0] Заключение
+[327 #2F9AA15A] В результате выполнения курсовой работы по теме «Разработка web-приложения гостиницы» был произведен анализ предметной области, включающий в себя анализ деятельности гостиницы Kivana и ее сотрудников. Приведен обзор и анализ аналогов web-приложения, обзор инструментальных средств, используемых при проектировании и разработке web-приложений.
+[328 #5A2CC0A7] На основе проведенного анализа:
+@range [329–333] indL=0pt;list=39.L0
+[329 #01E7A109] Разработана модель организационной структуры гостиницы Kivana в нотации ARIS Org chart;
+[330 #2E198BFF] Спроектирована логическая модель данных в соответствии с нотацией IE: одиннадцать сущностей;
+[331 #251C722F] Разработана физическая база данных в СУБД PostgreSQL 16 с ограничениями целостности, исключающими двойное бронирование;
+[332 #4F553690] Разработан проект web-приложения: диаграммы размещения, вариантов использования и деятельности;
+[333 #131B02B7] Разработан интерфейс web-приложения для неавторизованного пользователя, гостя и администратора.
+[334 #0E43D623] В результате разработано web-приложение, позволяющее:
+@range [335–342] &a20
+[335 #5B7AC445] просматривать сведения о гостинице, каталог номеров и услуг, рассчитывать стоимость проживания на выбранные даты;
+[336 #0FC876D1] регистрироваться с подтверждением электронной почты, входить в систему и восстанавливать пароль;
+[337 #1882EB0C] бронировать номера с применением промокодов и автоматическим решением по заявке на основе правил;
+[338 #717FEAE5] просматривать брони и историю их статусов, отменять брони, заказывать дополнительные услуги и выбирать время уборки в личном кабинете;
+[339 #53635497] обрабатывать заявки на бронирование администратору: подтверждать, отклонять и отменять брони с указанием причины;
+[340 #24B1195F] вести клиентскую базу с CRM-статусами, акции и промокоды, редактировать цены, описания и доступность номеров, управлять каталогом услуг;
+[341 #3927164C] обрабатывать заказы услуг и вести график уборки номеров;
+[342 #2B8F31B6] уведомлять гостей по электронной почте об изменении статуса брони.
+[343 #2F72CD43] Поставленные задачи выполнены, цель курсовой работы достигнута.
+[344 #62395B61 @1c outline=0] Список использованных источников
+@range [345–359] @affa
+[345 #4D73827C] 1 ГОСТ 7.32–2017. Система стандартов по информации, библиотечному и издательскому делу. Отчет о научно-исследовательской работе. Структура и правила оформления : межгосударственный стандарт : дата введения 2018-07-01. – Москва : Стандартинформ, 2017. – Текст : непосредственный.
+[346 #6361BE9D] 2 ГОСТ Р 7.0.100–2018. Система стандартов по информации, библиотечному и издательскому делу. Библиографическая запись. Библиографическое описание. Общие требования и правила составления : национальный стандарт Российской Федерации : дата введения 2019-07-01. – Москва : Стандартинформ, 2018. – Текст : непосредственный.
+[347 #37DA78A2] 3 ГОСТ 2.105–2019. Единая система конструкторской документации. Общие требования к текстовым документам : межгосударственный стандарт : дата введения 2020-02-01. – Москва : Стандартинформ, 2019. – Текст : непосредственный.
+[348 #5352B265] 4 ГОСТ 19.701–90 (ИСО 5807–85). Единая система программной документации. Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения : межгосударственный стандарт : дата введения 1992-01-01. – Текст : непосредственный.
+[349 #2692BAD6] 5 ГОСТ 34.602–2020. Информационные технологии. Комплекс стандартов на автоматизированные системы. Техническое задание на создание автоматизированной системы : межгосударственный стандарт : дата введения 2022-01-01. – Текст : непосредственный.
+[350 #66167E07] 6 Graphviz Documentation : [сайт]. – URL: https://graphviz.org/documentation/ (дата обращения: 13.12.2026). – Текст : электронный.
+[351 #07EDCE07] 7 Python 3.12 Documentation : [сайт]. – URL: https://docs.python.org/3.12/ (дата обращения: 13.12.2026). – Текст : электронный.
+[352 #4905A335] 8 Лубанович, Б. Простой Python. Современный стиль программирования / Б. Лубанович. – 2(nbhy)е изд. – Санкт-Петербург : Питер, 2021. – 592 с. – Текст : непосредственный.
+[353 #7852F8B9] 9 FastAPI : документация : [сайт]. – URL: https://fastapi.tiangolo.com/ (дата обращения: 13.12.2026). – Текст : электронный.
+[354 #221CD48F] 10 Pydantic Documentation : [сайт]. – URL: https://docs.pydantic.dev/ (дата обращения: 13.12.2026). – Текст : электронный.
+[355 #47133576] 11 SQLAlchemy 2.0 Documentation : [сайт]. – URL: https://docs.sqlalchemy.org/en/20/ (дата обращения: 13.12.2026). – Текст : электронный.
+[356 #46F6BC98] 12 Alembic Documentation : [сайт]. – URL: https://alembic.sqlalchemy.org/ (дата обращения: 13.12.2026). – Текст : электронный.
+[357 #02ADED10] 13 PostgreSQL 16 Documentation : [сайт]. – URL: https://www.postgresql.org/docs/16/ (дата обращения: 13.12.2026). – Текст : электронный.
+[358 #656C2A1E] 14 Моргунов, Е. П. PostgreSQL. Основы языка SQL : учебное пособие / Е. П. Моргунов ; под редакцией Е. В. Рогова, П. В. Лузанова. – Санкт-Петербург : БХВ-Петербург, 2018. – 336 с. – Текст : непосредственный.
+[359 #0198C0A8] 15 Дейт, К. Дж. Введение в системы баз данных / К. Дж. Дейт. – 8(nbhy)е изд. – Москва : Вильямс, 2005. – 1328 с. – Текст : непосредственный.
+[360 #5C23ABE5 @affa &a12] 16 NIST Special Publication 800-63B-4. Digital Identity Guidelines: Authentication and Authenticator Management : [сайт]. – URL: https://pages.nist.gov/800-63-4/sp800-63b.html (дата обращения: 13.12.2026). – Текст : электронный.
+ └ &a21 ×5 scattered
+[361 #5F86593E @affa &a12] 17 OWASP Cheat Sheet Series. Password Storage Cheat Sheet : [сайт]. – URL: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html (дата обращения: 13.12.2026). – Текст : электронный.
+ └ &a21 ×5 scattered
+@range [362–368] @affa
+[362 #401A77CA] 18 Nuxt Documentation : [сайт]. – URL: https://nuxt.com/docs (дата обращения: 13.12.2026). – Текст : электронный.
+[363 #5272592C] 19 Vue.js Guide : [сайт]. – URL: https://vuejs.org/guide/introduction.html (дата обращения: 13.12.2026). – Текст : электронный.
+[364 #07D3D031] 20 TypeScript Documentation : [сайт]. – URL: https://www.typescriptlang.org/docs/ (дата обращения: 13.12.2026). – Текст : электронный.
+[365 #63E6AE28] 21 Флэнаган, Д. JavaScript. Полное руководство / Д. Флэнаган. – 7(nbhy)е изд. – Санкт-Петербург : Диалектика, 2021. – 720 с. – Текст : непосредственный.
+[366 #23B423E0] 22 Docker Compose Documentation : [сайт]. – URL: https://docs.docker.com/compose/ (дата обращения: 13.12.2026). – Текст : электронный.
+[367 #50D11F11] 23 PlantUML Language Reference : [сайт]. – URL: https://plantuml.com/ (дата обращения: 13.12.2026). – Текст : электронный.
+[368 #01A1AF17] 24 Фаулер, М. UML. Основы. Краткое руководство по стандартному языку объектного моделирования / М. Фаулер. – 3(nbhy)е изд. – Санкт-Петербург : Символ-Плюс, 2004. – 192 с. – Текст : непосредственный.
+[369 #32C6A5A7 @1f0 outline=0] Приложение А(br)(обязательное)(br)Файлы конфигурации web-приложения
+[370 #09CDB62A @ae] Листинг А.1. Фрагмент файла docker-compose.yml
+[371 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 name: kivana
+    c1 services:
+    c1   db:
+    c1     image: postgres:16-alpine
+    c1     environment:
+    c1       POSTGRES_USER: ${POSTGRES_USER:-kivana}
+    c1       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kivana}
+    c1       POSTGRES_DB: ${POSTGRES_DB:-kivana}
+    c1     ports:
+    c1       - "127.0.0.1:5432:5432"
+    c1     volumes:
+    c1       - db-data:/var/lib/postgresql/data
+    c1   backend:
+    c1     build: ./backend
+    c1     environment:
+    c1       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kivana}:${POSTGRES_PASSWORD:-kivana}@db:5432/${POSTGRES_DB:-kivana}
+    c1       APP_BASE_URL: ${APP_BASE_URL:-http://localhost:3000}
+    c1     command: sh -c "alembic upgrade head && python seed.py && uvicorn app.main:app --reload --host 0.0.0.0"
+    c1     ports:
+    c1       - "127.0.0.1:8000:8000"
+    c1     volumes:
+    c1       - ./backend:/app
+    c1     depends_on:
+    c1       db:
+    c1         condition: service_healthy
+    c1   frontend:
+    c1     build: ./frontend
+    c1     environment:
+    c1       API_BASE: http://backend:8000
+    c1     ports:
+    c1       - "3000:3000"
+    c1     volumes:
+    c1       - ./frontend:/app
+    c1       - /app/node_modules
+    c1     depends_on:
+    c1       - backend
+    c1 volumes:
+    c1   db-data:
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[372 #0ED22C9B @ae &a15] Листинг А.2. Фрагмент файла frontend/nuxt.config.ts
+[373 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:color=theme:text1;cs="Times New Roman (Заголовки (сло";eastAsia=~majorEastAsia;hAnsi="Courier New";&a21;latin="Courier New";size=10pt c1[&a2]]
+  r1:
+    c1 const apiBase = process.env.API_BASE || 'http://localhost:8000'
+    c1 const usePolling = process.env.WATCH_POLLING === 'true'
+    c1 export default defineNuxtConfig({
+    c1   compatibilityDate: '2025-09-01',
+    c1   devtools: { enabled: false },
+    c1   css: ['~/assets/css/main.css'],
+    c1   runtimeConfig: {
+    c1     public: { passwordMinLength: 15 },
+    c1   },
+    c1   routeRules: {
+    c1     '/api/**': { proxy: `${apiBase}/api/**` },
+    c1   },
+    c1   vite: { server: { watch: { usePolling } } },
+    c1   watchers: { chokidar: { usePolling } },
+    c1 })
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[374 #012B91A3 @ae &a15] Листинг А.3. Подключение к базе данных (backend/app/database.py)
+[375 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 import os
+    c1 from collections.abc import Generator
+    c1 from sqlalchemy import create_engine
+    c1 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+    c1 DATABASE_URL = os.getenv(
+    c1     "DATABASE_URL",
+    c1     "postgresql+psycopg://kivana:kivana@localhost:5432/kivana",
+    c1 )
+    c1 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+    c1 SessionLocal = sessionmaker(bind=engine, autoflush=False)
+    c1 class Base(DeclarativeBase):
+    c1     pass
+    c1 def get_db() -> Generator[Session, None, None]:
+    c1     db = SessionLocal()
+    c1     try:
+    c1         yield db
+    c1     finally:
+    c1         db.close()
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[376 #19DADCA5 @1f0 outline=0] Приложение Б(br)(обязательное)(br)Маршрутизация web-приложения
+[377 #7C4F6195 @ae] Листинг Б.1. Подключение маршрутов (backend/app/main.py)
+[378 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 import logging
+    c1 from fastapi import FastAPI
+    c1 from app.routers import account, admin, admin_crm, admin_rooms, admin_services, auth, bookings, hotel, rooms, services
+    c1 logging.basicConfig(level=logging.INFO, format="%(levelname)s:     %(name)s: %(message)s")
+    c1 app = FastAPI(
+    c1     title="API гостиницы Kivana",
+    c1     description="JSON API сайта гостиницы: данные отеля, каталог номеров, заявки на бронирование и их обработка.",
+    c1     version="1.0.0",
+    c1 )
+    c1 app.include_router(hotel.router)
+    c1 app.include_router(rooms.router)
+    c1 app.include_router(bookings.router)
+    c1 app.include_router(auth.router)
+    c1 app.include_router(account.router)
+    c1 app.include_router(admin.router)
+    c1 app.include_router(admin_crm.router)
+    c1 app.include_router(admin_rooms.router)
+    c1 app.include_router(services.router)
+    c1 app.include_router(admin_services.router)
+    c1 @app.get("/api/health", tags=["health"])
+    c1 def health() -> dict[str, str]:
+    c1     return {"status": "ok"}
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[379 #515D047F @ae &a15] Листинг Б.2. Проверка сессии и прав доступа (backend/app/sessions.py)
+[380 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:color=theme:text1;cs="Times New Roman (Заголовки (сло";eastAsia=~majorEastAsia;hAnsi="Courier New";&a21;latin="Courier New";size=10pt c1[&a2]]
+  r1:
+    c1 import os
+    c1 from datetime import UTC, datetime, timedelta
+    c1 from fastapi import Depends, HTTPException, Request, Response, status
+    c1 from sqlalchemy import delete, select
+    c1 from sqlalchemy.orm import Session
+    c1 from app.database import get_db
+    c1 from app.models import User, UserRole, UserSession
+    c1 from app.security import hash_token, new_token
+    c1 SESSION_COOKIE = "kivana_session"
+    c1 def get_current_user(request: Request, db: Session = Depends(get_db)) -> User | None:
+    c1     token = request.cookies.get(SESSION_COOKIE)
+    c1     if not token:
+    c1         return None
+    c1     return db.scalar(
+    c1         select(User)
+    c1         .join(UserSession, UserSession.user_id == User.id)
+    c1         .where(
+    c1             UserSession.token_hash == hash_token(token),
+    c1             UserSession.expires_at > datetime.now(UTC),
+    c1             User.is_active,
+    c1         )
+    c1     )
+    c1 def require_user(user: User | None = Depends(get_current_user)) -> User:
+    c1     if user is None:
+    c1         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Требуется вход")
+    c1     return user
+    c1 def require_verified_user(user: User = Depends(require_user)) -> User:
+    c1     if user.email_verified_at is None:
+    c1         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Подтвердите email, чтобы бронировать номера")
+    c1     return user
+    c1 def require_admin(user: User = Depends(require_user)) -> User:
+    c1     if user.role != UserRole.ADMIN:
+    c1         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Доступ только для администратора")
+    c1     return user
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[381 #367D41AE @ae &a15] Листинг Б.3. Проверка доступа к страницам (frontend/app/middleware/auth.global.ts)
+[382 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 function inSection(path: string, section: string): boolean {
+    c1   return path === section || path.startsWith(`${section}/`)
+    c1 }
+    c1 export default defineNuxtRouteMiddleware(async (to) => {
+    c1   const isAdminArea = inSection(to.path, '/admin')
+    c1   if (!isAdminArea && !inSection(to.path, '/account')) {
+    c1     return
+    c1   }
+    c1   const { user, load } = useCurrentUser()
+    c1   await load()
+    c1   if (!user.value) {
+    c1     return navigateTo({ path: '/login', query: { next: to.fullPath } })
+    c1   }
+    c1   if (isAdminArea && user.value.role !== 'admin') {
+    c1     return navigateTo('/account')
+    c1   }
+    c1 })
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[383 #1DA44FFA @1f0 outline=0] Приложение В(br)(обязательное)(br)Бизнес-логика и обработчики запросов серверной части
+[384 #439CE623 @ae &a15 &a12] Листинг В.1. Создание заявки на бронирование (backend/app/routers/bookings.py)
+[385 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+    c1 from sqlalchemy import func, select
+    c1 from sqlalchemy.orm import Session
+    c1 from app.booking_lifecycle import dates_taken, expire_stale_pending, submit_booking
+    c1 from app.database import get_db
+    c1 from app.mail import send_mail
+    c1 from app.mail_templates import admin_review_mail, booking_review_mail
+    c1 from app.models import Booking, BookingStatus, Room, User
+    c1 from app.promos import find_promo
+    c1 from app.schemas import BookingCreate, GuestBookingOut
+    c1 from app.security import booking_limiters
+    c1 from app.sessions import require_verified_user
+    c1 @router.post(
+    c1     "",
+    c1     response_model=GuestBookingOut,
+    c1     status_code=status.HTTP_201_CREATED,
+    c1     dependencies=[Depends(limiter) for limiter in booking_limiters],
+    c1 )
+    c1 def create_booking(
+    c1     payload: BookingCreate,
+    c1     background: BackgroundTasks,
+    c1     user: User = Depends(require_verified_user),
+    c1     db: Session = Depends(get_db),
+    c1 ) -> Booking:
+    c1     room = db.get(Room, payload.room_id)
+    c1     if room is None:
+    c1         raise HTTPException(status_code=404, detail="Номер не найден")
+    c1     if not room.is_available:
+    c1         raise HTTPException(status_code=400, detail="Этот номер сейчас недоступен для брони")
+    c1     if dates_taken(db, room.id, payload.check_in, payload.check_out):
+    c1         raise HTTPException(
+    c1             status_code=409,
+    c1             detail="Номер уже занят на выбранные даты. Выберите другие даты или другой номер",
+    c1         )
+    c1     promo = None
+    c1     booking = submit_booking(
+    c1         db,
+    c1         background,
+    c1         user,
+    c1         room,
+    c1         guest_name=payload.guest_name,
+    c1         phone=payload.phone,
+    c1         check_in=payload.check_in,
+    c1         check_out=payload.check_out,
+    c1         guests=payload.guests,
+    c1         comment=payload.comment,
+    c1         promo=promo,
+    c1     )
+    c1     db.commit()
+    c1     return booking
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[386 #2D229B60 @ae &a15 &a12] Листинг В.2. Расчёт стоимости и автоматическое решение (backend/app/booking_rules.py)
+[387 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 import os
+    c1 from dataclasses import dataclass
+    c1 from datetime import date
+    c1 from enum import StrEnum
+    c1 from app.models import BookingStatus, CrmStatus, Promo, PromoKind
+    c1 AUTO_CONFIRM_MAX_NIGHTS = int(os.getenv("AUTO_CONFIRM_MAX_NIGHTS", "7"))
+    c1 AUTO_CONFIRM_MAX_TOTAL = int(os.getenv("AUTO_CONFIRM_MAX_TOTAL", "60000"))
+    c1 AUTO_CONFIRM_MAX_LEAD_DAYS = int(os.getenv("AUTO_CONFIRM_MAX_LEAD_DAYS", "180"))
+    c1 PROMO_MAX_PERCENT = int(os.getenv("PROMO_MAX_PERCENT", "50"))
+    c1 class Reason(StrEnum):
+    c1     AUTO_OK = "auto_ok"
+    c1     CLIENT_BLOCKED = "client_blocked"
+    c1     PENDING_CONFLICT = "pending_conflict"
+    c1     LONG_STAY = "long_stay"
+    c1     HIGH_TOTAL = "high_total"
+    c1     SAME_DAY = "same_day"
+    c1     FAR_FUTURE = "far_future"
+    c1     HAS_COMMENT = "has_comment"
+    c1     EXPIRED = "expired"
+    c1     DATES_TAKEN = "dates_taken"
+    c1 @dataclass(frozen=True)
+    c1 class Price:
+    c1     nights: int
+    c1     price_per_night: int
+    c1     subtotal: int
+    c1     discount: int
+    c1     total: int
+    c1 def promo_discount(promo: Promo, subtotal: int) -> int:
+    c1     if promo.kind == PromoKind.PERCENT:
+    c1         return min(subtotal * promo.value // 100, subtotal * PROMO_MAX_PERCENT // 100)
+    c1     return min(promo.value, subtotal)
+    c1 def calculate_price(price_per_night: int, check_in: date, check_out: date, promo: Promo | None = None) -> Price:
+    c1     nights = (check_out - check_in).days
+    c1     subtotal = nights * price_per_night
+    c1     discount = promo_discount(promo, subtotal) if promo else 0
+    c1     return Price(nights, price_per_night, subtotal, discount, subtotal - discount)
+    c1 @dataclass(frozen=True)
+    c1 class Decision:
+    c1     status: BookingStatus
+    c1     reasons: list[Reason]
+    c1 def decide(
+    c1     *,
+    c1     crm_status: str,
+    c1     nights: int,
+    c1     total: int,
+    c1     check_in: date,
+    c1     today: date,
+    c1     has_comment: bool,
+    c1     has_completed_stay: bool,
+    c1     has_pending_conflict: bool,
+    c1 ) -> Decision:
+    c1     if crm_status == CrmStatus.BLOCKED:
+    c1         return Decision(BookingStatus.DECLINED, [Reason.CLIENT_BLOCKED])
+    c1     is_vip = crm_status == CrmStatus.VIP
+    c1     reasons: list[Reason] = []
+    c1     if has_pending_conflict:
+    c1         reasons.append(Reason.PENDING_CONFLICT)
+    c1     if not is_vip and nights > AUTO_CONFIRM_MAX_NIGHTS:
+    c1         reasons.append(Reason.LONG_STAY)
+    c1     if not is_vip and total > AUTO_CONFIRM_MAX_TOTAL and not has_completed_stay:
+    c1         reasons.append(Reason.HIGH_TOTAL)
+    c1     if check_in == today:
+    c1         reasons.append(Reason.SAME_DAY)
+    c1     if not is_vip and (check_in - today).days > AUTO_CONFIRM_MAX_LEAD_DAYS:
+    c1         reasons.append(Reason.FAR_FUTURE)
+    c1     if has_comment:
+    c1         reasons.append(Reason.HAS_COMMENT)
+    c1     if reasons:
+    c1         return Decision(BookingStatus.PENDING, reasons)
+    c1     return Decision(BookingStatus.CONFIRMED, [Reason.AUTO_OK])
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[388 #24205474 @ae &a15 &a12] Листинг В.3. Создание брони и фиксация переходов (backend/app/booking_lifecycle.py)
+[389 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from collections.abc import Callable
+    c1 from datetime import date
+    c1 from fastapi import BackgroundTasks, HTTPException, status
+    c1 from sqlalchemy import select
+    c1 from sqlalchemy.orm import Session
+    c1 from app import hotel_time
+    c1 from app.booking_rules import Reason, calculate_price, decide
+    c1 from app.housekeeping import create_stay_tasks, delete_planned_tasks
+    c1 from app.mail import Mail, send_mail
+    c1 from app.mail_templates import booking_cancelled_mail, booking_confirmed_mail, booking_declined_mail
+    c1 from app.models import Actor, Booking, BookingEvent, BookingStatus, Promo, Room, User
+    c1 from app.room_service import cancel_open_orders
+    c1 TRANSITIONS: dict[tuple[str | None, str], set[Actor]] = {
+    c1     (None, BookingStatus.PENDING): {Actor.GUEST},
+    c1     (BookingStatus.PENDING, BookingStatus.CONFIRMED): {Actor.SYSTEM, Actor.ADMIN},
+    c1     (BookingStatus.PENDING, BookingStatus.DECLINED): {Actor.SYSTEM, Actor.ADMIN},
+    c1     (BookingStatus.PENDING, BookingStatus.CANCELLED): {Actor.GUEST, Actor.ADMIN},
+    c1     (BookingStatus.CONFIRMED, BookingStatus.CANCELLED): {Actor.GUEST, Actor.ADMIN},
+    c1 }
+    c1 STATUS_MAILS: dict[str, Callable[[Booking], Mail]] = {
+    c1     BookingStatus.CONFIRMED: booking_confirmed_mail,
+    c1     BookingStatus.DECLINED: booking_declined_mail,
+    c1     BookingStatus.CANCELLED: booking_cancelled_mail,
+    c1 }
+    c1 def change_status(
+    c1     db: Session,
+    c1     booking: Booking,
+    c1     to_status: BookingStatus,
+    c1     actor: Actor,
+    c1     background: BackgroundTasks,
+    c1     *,
+    c1     actor_user_id: int | None = None,
+    c1     reason_codes: list[Reason] | None = None,
+    c1     reason_text: str | None = None,
+    c1 ) -> None:
+    c1     """Единственная функция перехода: проверка, поля брони, событие в журнале, письмо гостю.
+    c1     Не коммитит: вызывающий код фиксирует переход вместе с остальными изменениями запроса.
+    c1     Письма уходят фоновыми задачами только после успешного ответа, поэтому при ошибке они не отправятся.
+    c1     """
+    c1     from_status = booking.status
+    c1     if actor not in TRANSITIONS.get((from_status, to_status), set()):
+    c1         raise HTTPException(
+    c1             status_code=status.HTTP_409_CONFLICT, detail="Это действие недоступно в текущем статусе брони"
+    c1         )
+    c1     codes = [str(code) for code in reason_codes or []]
+    c1     booking.status = to_status
+    c1     booking.reason_codes = codes
+    c1     booking.reason_text = reason_text
+    c1     if to_status in (BookingStatus.CONFIRMED, BookingStatus.DECLINED):
+    c1         booking.decided_by = actor
+    c1     if to_status == BookingStatus.CANCELLED:
+    c1         booking.cancelled_by = actor
+    c1         booking.cancelled_at = hotel_time.hotel_now()
+    c1     db.add(
+    c1         BookingEvent(
+    c1             booking=booking,
+    c1             from_status=from_status,
+    c1             to_status=to_status,
+    c1             actor=actor,
+    c1             actor_user_id=actor_user_id,
+    c1             reason_codes=codes,
+    c1             reason_text=reason_text,
+    c1         )
+    c1     )
+    c1     db.flush()
+    c1     if to_status == BookingStatus.CONFIRMED:
+    c1         create_stay_tasks(db, booking)
+    c1     if from_status == BookingStatus.CONFIRMED and to_status == BookingStatus.CANCELLED:
+    c1         delete_planned_tasks(db, booking)
+    c1         cancel_open_orders(db, booking)
+    c1     if to_status in STATUS_MAILS:
+    c1         background.add_task(send_mail, STATUS_MAILS[to_status](booking))
+    c1 def submit_booking(
+    c1     db: Session,
+    c1     background: BackgroundTasks,
+    c1     user: User,
+    c1     room: Room,
+    c1     *,
+    c1     guest_name: str,
+    c1     phone: str,
+    c1     check_in: date,
+    c1     check_out: date,
+    c1     guests: int,
+    c1     comment: str | None,
+    c1     promo: Promo | None,
+    c1 ) -> Booking:
+    c1     today = hotel_time.hotel_today()
+    c1     price = calculate_price(room.price_per_night, check_in, check_out, promo)
+    c1     decision = decide(
+    c1         crm_status=user.crm_status,
+    c1         nights=price.nights,
+    c1         total=price.total,
+    c1         check_in=check_in,
+    c1         today=today,
+    c1         has_comment=comment is not None,
+    c1         has_completed_stay=bool(has_completed_stay),
+    c1         has_pending_conflict=bool(has_pending_conflict),
+    c1     )
+    c1     booking = Booking(
+    c1         user=user,
+    c1         room=room,
+    c1         guest_name=guest_name,
+    c1         phone=phone,
+    c1         check_in=check_in,
+    c1         check_out=check_out,
+    c1         guests=guests,
+    c1         comment=comment,
+    c1         nights=price.nights,
+    c1         price_per_night=price.price_per_night,
+    c1         discount=price.discount,
+    c1         total_price=price.total,
+    c1         promo=promo,
+    c1     )
+    c1     db.add(booking)
+    c1     on_review = decision.status == BookingStatus.PENDING
+    c1     change_status(
+    c1         db,
+    c1         booking,
+    c1         BookingStatus.PENDING,
+    c1         Actor.GUEST,
+    c1         background,
+    c1         actor_user_id=user.id,
+    c1         reason_codes=decision.reasons if on_review else [],
+    c1     )
+    c1     if not on_review:
+    c1         change_status(db, booking, decision.status, Actor.SYSTEM, background, reason_codes=decision.reasons)
+    c1     return booking
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[390 #6310E39C @ae &a15 &a12] Листинг В.4. Обработка заявок администратором (backend/app/routers/admin.py)
+[391 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from fastapi import APIRouter, BackgroundTasks, Depends, Query
+    c1 from sqlalchemy import func, select
+    c1 from sqlalchemy.orm import Session, joinedload
+    c1 from app.booking_lifecycle import change_status, expire_stale_pending, get_booking
+    c1 from app.database import get_db
+    c1 from app.models import Actor, Booking, BookingStatus, User
+    c1 from app.schemas import AdminBookingDetail, AdminBookingOut, AdminBookingPage, AdminConfirmIn, AdminReasonIn
+    c1 from app.sessions import require_admin
+    c1 router = APIRouter(prefix="/api/admin", tags=["admin"], dependencies=[Depends(require_admin)])
+    c1 def admin_transition(
+    c1     db: Session,
+    c1     background: BackgroundTasks,
+    c1     booking_id: int,
+    c1     to_status: BookingStatus,
+    c1     admin: User,
+    c1     reason: str | None,
+    c1 ) -> Booking:
+    c1     expire_stale_pending(db, background)
+    c1     booking = get_booking(db, booking_id, lock=True)
+    c1     change_status(db, booking, to_status, Actor.ADMIN, background, actor_user_id=admin.id, reason_text=reason)
+    c1     db.commit()
+    c1     return booking
+    c1 def confirm_booking(
+    c1     booking_id: int,
+    c1     payload: AdminConfirmIn,
+    c1     background: BackgroundTasks,
+    c1     admin: User = Depends(require_admin),
+    c1     db: Session = Depends(get_db),
+    c1 ) -> Booking:
+    c1     return admin_transition(db, background, booking_id, BookingStatus.CONFIRMED, admin, payload.reason)
+    c1 def decline_booking(
+    c1     booking_id: int,
+    c1     payload: AdminReasonIn,
+    c1     background: BackgroundTasks,
+    c1     admin: User = Depends(require_admin),
+    c1     db: Session = Depends(get_db),
+    c1 ) -> Booking:
+    c1     return admin_transition(db, background, booking_id, BookingStatus.DECLINED, admin, payload.reason)
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[392 #4FF0D9B6 @ae &a15 &a12] Листинг В.5. Создание заказа услуг (backend/app/room_service.py)
+[393 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from datetime import datetime
+    c1 from fastapi import HTTPException, status
+    c1 from sqlalchemy.orm import Session
+    c1 from app.models import Booking, Hotel, Service, ServiceOrder, ServiceUnit
+    c1 def create_order(
+    c1     db: Session,
+    c1     booking: Booking,
+    c1     hotel: Hotel,
+    c1     service: Service,
+    c1     quantity: int,
+    c1     scheduled_at: datetime,
+    c1     comment: str | None,
+    c1 ) -> ServiceOrder:
+    c1     if not can_order(booking):
+    c1         raise HTTPException(
+    c1             status_code=status.HTTP_409_CONFLICT,
+    c1             detail="Услуги можно заказать только к подтверждённой брони, пока проживание не закончилось",
+    c1         )
+    c1     if not service.is_active:
+    c1         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Эта услуга сейчас недоступна")
+    c1     check_order_time(service, scheduled_at, booking, hotel)
+    c1     quantity = 1 if service.unit == ServiceUnit.PER_STAY else quantity
+    c1     order = ServiceOrder(
+    c1         booking=booking,
+    c1         service=service,
+    c1         quantity=quantity,
+    c1         unit_price=service.price,
+    c1         total=service.price * quantity,
+    c1         scheduled_at=scheduled_at,
+    c1         comment=comment,
+    c1     )
+    c1     db.add(order)
+    c1     db.flush()
+    c1     return order
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[394 #276A822E @ae &a15 &a12] Листинг В.6. Планирование уборки (backend/app/housekeeping.py)
+[395 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from datetime import date, timedelta
+    c1 from sqlalchemy import delete
+    c1 from sqlalchemy.orm import Session
+    c1 from app import hotel_time
+    c1 from app.models import Booking, HousekeepingKind, HousekeepingStatus, HousekeepingTask
+    c1 def create_stay_tasks(db: Session, booking: Booking) -> None:
+    c1     day = booking.check_in + timedelta(days=1)
+    c1     while day < booking.check_out:
+    c1         db.add(HousekeepingTask(booking=booking, room_id=booking.room_id, date=day, kind=HousekeepingKind.DAILY))
+    c1         day += timedelta(days=1)
+    c1     db.add(
+    c1         HousekeepingTask(
+    c1             booking=booking, room_id=booking.room_id, date=booking.check_out, kind=HousekeepingKind.CHECKOUT
+    c1         )
+    c1     )
+    c1     db.flush()
+    c1 def delete_planned_tasks(db: Session, booking: Booking) -> None:
+    c1     db.execute(
+    c1         delete(HousekeepingTask).where(
+    c1             HousekeepingTask.booking_id == booking.id, HousekeepingTask.status == HousekeepingStatus.PLANNED
+    c1         )
+    c1     )
+    c1 def guest_can_change_slot(kind: str, task_status: str, day: date) -> bool:
+    c1     return (
+    c1         kind == HousekeepingKind.DAILY
+    c1         and task_status == HousekeepingStatus.PLANNED
+    c1         and day > hotel_time.hotel_today()
+    c1     )
+    c1 def set_task_status(task: HousekeepingTask, to_status: HousekeepingStatus) -> None:
+    c1     task.status = to_status
+    c1     task.done_at = hotel_time.hotel_now() if to_status == HousekeepingStatus.DONE else None
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[396 #49F8355B @1f0 outline=0] Приложение Г(br)(обязательное)(br)Модели данных
+[397 #5223D37A @ae] Листинг Г.1. Основные модели данных (backend/app/models.py)
+[398 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from datetime import date, datetime
+    c1 from enum import StrEnum
+    c1 from sqlalchemy import JSON, Date, DateTime, ForeignKey, String, Text, func
+    c1 from sqlalchemy.dialects.postgresql import ARRAY
+    c1 from sqlalchemy.orm import Mapped, mapped_column, relationship
+    c1 from app.database import Base
+    c1 class Room(Base):
+    c1     __tablename__ = "rooms"
+    c1     id: Mapped[int] = mapped_column(primary_key=True)
+    c1     slug: Mapped[str] = mapped_column(String(60), unique=True, index=True)
+    c1     name: Mapped[str] = mapped_column(String(120))
+    c1     description: Mapped[str] = mapped_column(Text)
+    c1     price_per_night: Mapped[int]
+    c1     capacity: Mapped[int]
+    c1     area: Mapped[int]
+    c1     amenities: Mapped[list[str]] = mapped_column(JSON)
+    c1     image: Mapped[str] = mapped_column(String(200))
+    c1     is_available: Mapped[bool] = mapped_column(default=True)
+    c1 class BookingStatus(StrEnum):
+    c1     PENDING = "pending"
+    c1     CONFIRMED = "confirmed"
+    c1     DECLINED = "declined"
+    c1     CANCELLED = "cancelled"
+    c1 class Booking(Base):
+    c1     __tablename__ = "bookings"
+    c1     id: Mapped[int] = mapped_column(primary_key=True)
+    c1     room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), index=True)
+    c1     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    c1     guest_name: Mapped[str] = mapped_column(String(120))
+    c1     phone: Mapped[str] = mapped_column(String(40))
+    c1     check_in: Mapped[date] = mapped_column(Date)
+    c1     check_out: Mapped[date] = mapped_column(Date)
+    c1     guests: Mapped[int]
+    c1     comment: Mapped[str | None] = mapped_column(Text, default=None)
+    c1     status: Mapped[str] = mapped_column(String(20))
+    c1     decided_by: Mapped[str | None] = mapped_column(String(20), default=None)
+    c1     reason_codes: Mapped[list[str]] = mapped_column(ARRAY(String(32)), default=list)
+    c1     reason_text: Mapped[str | None] = mapped_column(Text, default=None)
+    c1     nights: Mapped[int]
+    c1     price_per_night: Mapped[int]
+    c1     discount: Mapped[int] = mapped_column(default=0)
+    c1     total_price: Mapped[int]
+    c1     promo_id: Mapped[int | None] = mapped_column(ForeignKey("promos.id", ondelete="RESTRICT"), index=True, default=None)
+    c1     cancelled_by: Mapped[str | None] = mapped_column(String(20), default=None)
+    c1     cancelled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    c1     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    c1     room: Mapped[Room] = relationship()
+    c1     user: Mapped["User"] = relationship()
+    c1     promo: Mapped["Promo | None"] = relationship()
+    c1     events: Mapped[list["BookingEvent"]] = relationship(back_populates="booking", order_by="BookingEvent.id")
+    c1 class BookingEvent(Base):
+    c1     __tablename__ = "booking_events"
+    c1     id: Mapped[int] = mapped_column(primary_key=True)
+    c1     booking_id: Mapped[int] = mapped_column(ForeignKey("bookings.id", ondelete="CASCADE"), index=True)
+    c1     from_status: Mapped[str | None] = mapped_column(String(20))
+    c1     to_status: Mapped[str] = mapped_column(String(20))
+    c1     actor: Mapped[str] = mapped_column(String(20))
+    c1     actor_user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    c1     reason_codes: Mapped[list[str]] = mapped_column(ARRAY(String(32)), default=list)
+    c1     reason_text: Mapped[str | None] = mapped_column(Text, default=None)
+    c1     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    c1     booking: Mapped[Booking] = relationship(back_populates="events")
+    c1 class HousekeepingTask(Base):
+    c1     __tablename__ = "housekeeping_tasks"
+    c1     id: Mapped[int] = mapped_column(primary_key=True)
+    c1     booking_id: Mapped[int] = mapped_column(ForeignKey("bookings.id", ondelete="CASCADE"), index=True)
+    c1     room_id: Mapped[int] = mapped_column(ForeignKey("rooms.id"), index=True)
+    c1     date: Mapped[date] = mapped_column(Date, index=True)
+    c1     kind: Mapped[str] = mapped_column(String(10))
+    c1     slot: Mapped[str] = mapped_column(String(10), default=HousekeepingSlot.MORNING)
+    c1     status: Mapped[str] = mapped_column(String(10), default=HousekeepingStatus.PLANNED)
+    c1     done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    c1     booking: Mapped[Booking] = relationship()
+    c1     room: Mapped[Room] = relationship()
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[399 #333974B2 @ae &a15] Листинг Г.2. Схемы проверки данных бронирования (backend/app/schemas.py)
+[400 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator
+    c1 from app.booking_rules import reason_texts
+    c1 class BookingCreate(StayIn):
+    c1     model_config = ConfigDict(str_strip_whitespace=True)
+    c1     room_id: int
+    c1     guest_name: str = Field(min_length=2, max_length=120)
+    c1     phone: str = Field(max_length=40)
+    c1     comment: str | None = Field(default=None, max_length=1000)
+    c1     @field_validator("phone")
+    c1     @classmethod
+    c1     def check_phone(cls, value: str) -> str:
+    c1         return validate_phone(value)
+    c1     @field_validator("comment")
+    c1     @classmethod
+    c1     def empty_comment_to_none(cls, value: str | None) -> str | None:
+    c1         return value or None
+    c1 class ReasonsOut(BaseModel):
+    c1     """Причины решения: коды и текст администратора превращаются в список фраз простыми словами.
+    c1     Коды наружу не отдаются: гость видит только тексты. Схемы админки добавляют коды отдельным полем.
+    c1     """
+    c1     model_config = ConfigDict(from_attributes=True)
+    c1     reason_codes: list[str] = Field(exclude=True)
+    c1     reason_text: str | None = Field(exclude=True)
+    c1     @computed_field
+    c1     @property
+    c1     def reasons(self) -> list[str]:
+    c1         return reason_texts(self.reason_codes, self.reason_text)
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[401 #21733F4E @1f0 outline=0] Приложение Д(br)(обязательное)(br)Код основных страниц web-приложения
+[402 #5D506887 @ae &a15 &a12] Листинг Д.1. Расчёт стоимости и отправка брони (frontend/app/components/BookingForm.vue)
+[403 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 <script setup lang="ts">
+    c1 import type { Booking, Promo, Quote, Room } from '~/types'
+    c1 const props = defineProps<{ room: Room }>()
+    c1 const errors = ref<Record<string, string>>({})
+    c1 const serverError = ref('')
+    c1 const isSending = ref(false)
+    c1 const result = ref<Booking | null>(null)
+    c1 const quote = ref<Quote | null>(null)
+    c1 const quoteError = ref('')
+    c1 let quoteRequest = 0
+    c1 watch(
+    c1   () => [form.check_in, form.check_out, form.guests, appliedCode.value] as const,
+    c1   async ([checkIn, checkOut, guests, promoCode]) => {
+    c1     quote.value = null
+    c1     quoteError.value = ''
+    c1     promoError.value = ''
+    c1     if (!checkIn || !checkOut || checkOut <= checkIn || guests < 1) {
+    c1       return
+    c1     }
+    c1     const request = ++quoteRequest
+    c1     try {
+    c1       const fresh = await $fetch<Quote>(`/api/rooms/${props.room.slug}/quote`, {
+    c1         query: { check_in: checkIn, check_out: checkOut, guests, ...(promoCode ? { promo_code: promoCode } : {}) },
+    c1       })
+    c1       if (request === quoteRequest) {
+    c1         quote.value = fresh
+    c1       }
+    c1     }
+    c1     catch (error) {
+    c1       if (request === quoteRequest) {
+    c1         const message = apiErrorMessage(error, 'Не удалось рассчитать стоимость. Проверьте даты.')
+    c1         if (promoCode && (error as { statusCode?: number }).statusCode === 400) {
+    c1           promoError.value = message
+    c1         }
+    c1         else {
+    c1           quoteError.value = message
+    c1         }
+    c1       }
+    c1     }
+    c1   },
+    c1 )
+    c1 const canSubmit = computed(() => quote.value?.available === true && !isSending.value)
+    c1 async function submit(): Promise<void> {
+    c1   serverError.value = ''
+    c1   if (!validate()) {
+    c1     return
+    c1   }
+    c1   isSending.value = true
+    c1   try {
+    c1     result.value = await $fetch<Booking>('/api/bookings', {
+    c1       method: 'POST',
+    c1       body: {
+    c1         room_id: props.room.id,
+    c1         guest_name: form.guest_name.trim(),
+    c1         phone: form.phone.trim(),
+    c1         check_in: form.check_in,
+    c1         check_out: form.check_out,
+    c1         guests: form.guests,
+    c1         comment: form.comment.trim() || null,
+    c1         promo_code: appliedCode.value || null,
+    c1       },
+    c1     })
+    c1   }
+    c1   catch (error) {
+    c1     errors.value = apiFieldErrors(error)
+    c1     serverError.value = apiErrorMessage(error, 'Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.')
+    c1   }
+    c1   finally {
+    c1     isSending.value = false
+    c1   }
+    c1 }
+    c1 </script>
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[404 #5BCB095C @ae &a15] Листинг Д.2. Функции страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)
+[405 table 1×1 cols=453.5pt w=453.5pt borders=top:0.75pt+left:0.75pt+bottom:0.75pt+right:0.75pt layout=fixed look=firstRow+firstColumn+noVBand cellr:&10pt c1[&a2]]
+  r1:
+    c1 <script setup lang="ts">
+    c1 import type { AdminAction, AdminBooking, AdminBookingDetail, AdminBookingPage, BookingEvent, BookingStatus } from '~/types'
+    c1 const PAGE_SIZE = 20
+    c1 const query = computed(() => ({
+    c1   limit: PAGE_SIZE,
+    c1   offset: page.value * PAGE_SIZE,
+    c1   ...(statusFilter.value ? { status: statusFilter.value } : {}),
+    c1 }))
+    c1 const { data, error, refresh } = await useFetch<AdminBookingPage>('/api/admin/bookings', { query })
+    c1 if (error.value?.statusCode === 401) {
+    c1   await toLogin()
+    c1 }
+    c1 const total = computed(() => data.value?.total ?? 0)
+    c1 const hasNextPage = computed(() => (page.value + 1) * PAGE_SIZE < total.value)
+    c1 const active = ref<{ booking: AdminBooking, action: AdminAction } | null>(null)
+    c1 async function onActionDone(): Promise<void> {
+    c1   active.value = null
+    c1   history.value = {}
+    c1   await refresh()
+    c1 }
+    c1 </script>
+   └ c1 @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa @aa
+[406 #2B3BB2BE &a7;&a15;&a16;+pageBreak +b] Сведения о самостоятельности выполнения работы
+[407 #2C44E38A] Курсовая работа «Разработка web-приложения гостиницы» выполнена мной самостоятельно.
+[408 #69D9E7AB] Используемые в работе материалы и концепции из публикуемой литературы и других источников имеют ссылки на них.
+[409 #67997059] Один печатный экземпляр работы и электронный вариант работы передан мной на кафедру.
+[410 #0477EF63 &a16] «» января 2027 г. __________________ К. С. Рубец
+[411 #08274F68 &a16;indL=212.65pt size=10pt] (подпись)
+@sec [25-412] 595.3ptx841.9pt margin=56.7pt/56.7pt/56.7pt/85.05pt cols=1 +titlePg ftr:even=footer1.xml ftr:default=footer2.xml ftr:first=footer3.xml
+@part word/footer1.xml
+  [footer1.xml:0 #65C0138A @af0 &a7;&a16;frame=vAnchor=text,hAnchor=margin] (f1)
+   └ f1 PAGE → "3" cached
+  [footer1.xml:1 empty]
+@part word/footer2.xml
+  [footer2.xml:0 #6A74101E @af0 &a7;&a16;frame=vAnchor=text,hAnchor=margin] (f1)
+   └ f1 PAGE → "9" cached
+  [footer2.xml:1 empty]
+@part word/footer3.xml
+  [footer3.xml:0 #71F7ECE9 @af0 &a7;&a16;frame=vAnchor=text,hAnchor=margin] (f1)
+   └ f1 PAGE → "9" cached
+  [footer3.xml:1 empty]
+@skip present but not rendered (named for totality; check --raw if layout puzzles): abstractNum@restartNumberingAfterBreak, adjustRightInd, adjustRightInd=off, aliases, autoRedefine, bevel, camera, camera@prst, cntxtAlts, docPartGallery, docPartObj, docPartUnique, effect, em, fldChar@fldCharType, framePr@wrap, framePr@xAlign, framePr@y, glow, glow@rad, hyperlink@anchor, hyperlink@history, kern, lastRenderedPageBreak, latentStyles, ligatures, lightRig, lightRig@dir, lightRig@rig, lvl@ilvl, lvl@tentative, lvl@tplc, lvlOverride@ilvl, noFill, noProof, noProof=off, numFmt, numForm, numIdMacAtCleanup, numSpacing, pgMar@footer, pgMar@gutter, pgMar@header, props3d, props3d@contourW, props3d@extrusionH, props3d@prstMaterial, prstDash, reflection, reflection@algn, reflection@blurRad, reflection@dir, reflection@dist, reflection@endA, reflection@endPos, reflection@fadeDir, reflection@kx, reflection@ky, reflection@stA, reflection@stPos, reflection@sx, reflection@sy, rot, rot@lat, rot@lon, rot@rev, rsid, scene3d, shadow@algn, shadow@blurRad, shadow@dir, shadow@dist, shadow@kx, shadow@ky, shadow@sx, shadow@sy, srgbClr, style@customStyle, stylisticSets, suppressAutoHyphens, textOutline, textOutline@algn, textOutline@cap, textOutline@cmpd, webHidden

@@ -1,0 +1,194 @@
+﻿[
+    {
+        "idx":  1,
+        "pStart":  1,
+        "pEnd":  1,
+        "listStr":  "",
+        "caption":  "",
+        "parasCount":  126
+    },
+    {
+        "idx":  2,
+        "pStart":  1,
+        "pEnd":  1,
+        "listStr":  "",
+        "caption":  "Члены комиссии:",
+        "parasCount":  20
+    },
+    {
+        "idx":  3,
+        "pStart":  2,
+        "pEnd":  2,
+        "listStr":  "",
+        "caption":  "филиал  в г. Северодвинске Архангельской области",
+        "parasCount":  176
+    },
+    {
+        "idx":  4,
+        "pStart":  8,
+        "pEnd":  8,
+        "listStr":  "Таблица 1.",
+        "caption":  "Категории номеров гостиницы",
+        "parasCount":  42
+    },
+    {
+        "idx":  5,
+        "pStart":  12,
+        "pEnd":  12,
+        "listStr":  "Таблица 2.",
+        "caption":  "Сравнение аналогов с разрабатываемым web-приложением",
+        "parasCount":  50
+    },
+    {
+        "idx":  6,
+        "pStart":  17,
+        "pEnd":  19,
+        "listStr":  "Таблица 3.",
+        "caption":  "Описание сущностей логической модели базы данных",
+        "parasCount":  690
+    },
+    {
+        "idx":  7,
+        "pStart":  19,
+        "pEnd":  23,
+        "listStr":  "Таблица 4.",
+        "caption":  "Описание таблиц и полей физической базы данных",
+        "parasCount":  805
+    },
+    {
+        "idx":  8,
+        "pStart":  26,
+        "pEnd":  26,
+        "listStr":  "Таблица 5.",
+        "caption":  "Описание компонентов web-приложения",
+        "parasCount":  21
+    },
+    {
+        "idx":  9,
+        "pStart":  65,
+        "pEnd":  65,
+        "listStr":  "",
+        "caption":  "Листинг А.1. Фрагмент файла docker-compose.yml",
+        "parasCount":  39
+    },
+    {
+        "idx":  10,
+        "pStart":  65,
+        "pEnd":  66,
+        "listStr":  "",
+        "caption":  "Листинг А.2. Фрагмент файла frontend/nuxt.config.ts",
+        "parasCount":  16
+    },
+    {
+        "idx":  11,
+        "pStart":  66,
+        "pEnd":  66,
+        "listStr":  "",
+        "caption":  "Листинг А.3. Подключение к базе данных (backend/app/database.py)",
+        "parasCount":  19
+    },
+    {
+        "idx":  12,
+        "pStart":  67,
+        "pEnd":  67,
+        "listStr":  "",
+        "caption":  "Листинг Б.1. Подключение маршрутов (backend/app/main.py)",
+        "parasCount":  23
+    },
+    {
+        "idx":  13,
+        "pStart":  67,
+        "pEnd":  68,
+        "listStr":  "",
+        "caption":  "Листинг Б.2. Проверка сессии и прав доступа (backend/app/sessions.py)",
+        "parasCount":  35
+    },
+    {
+        "idx":  14,
+        "pStart":  68,
+        "pEnd":  68,
+        "listStr":  "",
+        "caption":  "Листинг Б.3. Проверка доступа к страницам (frontend/app/middleware/auth.global.ts)",
+        "parasCount":  18
+    },
+    {
+        "idx":  15,
+        "pStart":  69,
+        "pEnd":  69,
+        "listStr":  "",
+        "caption":  "Листинг В.1. Создание заявки на бронирование (backend/app/routers/bookings.py)",
+        "parasCount":  51
+    },
+    {
+        "idx":  16,
+        "pStart":  70,
+        "pEnd":  71,
+        "listStr":  "",
+        "caption":  "Листинг В.2. Расчёт стоимости и автоматическое решение (backend/app/booking_rules.py)",
+        "parasCount":  71
+    },
+    {
+        "idx":  17,
+        "pStart":  71,
+        "pEnd":  73,
+        "listStr":  "",
+        "caption":  "Листинг В.3. Создание брони и фиксация переходов (backend/app/booking_lifecycle.py)",
+        "parasCount":  128
+    },
+    {
+        "idx":  18,
+        "pStart":  73,
+        "pEnd":  74,
+        "listStr":  "",
+        "caption":  "Листинг В.4. Обработка заявок администратором (backend/app/routers/admin.py)",
+        "parasCount":  39
+    },
+    {
+        "idx":  19,
+        "pStart":  74,
+        "pEnd":  74,
+        "listStr":  "",
+        "caption":  "Листинг В.5. Создание заказа услуг (backend/app/room_service.py)",
+        "parasCount":  35
+    },
+    {
+        "idx":  20,
+        "pStart":  74,
+        "pEnd":  75,
+        "listStr":  "",
+        "caption":  "Листинг В.6. Планирование уборки (backend/app/housekeeping.py)",
+        "parasCount":  32
+    },
+    {
+        "idx":  21,
+        "pStart":  76,
+        "pEnd":  77,
+        "listStr":  "",
+        "caption":  "Листинг Г.1. Основные модели данных (backend/app/models.py)",
+        "parasCount":  75
+    },
+    {
+        "idx":  22,
+        "pStart":  77,
+        "pEnd":  78,
+        "listStr":  "",
+        "caption":  "Листинг Г.2. Схемы проверки данных бронирования (backend/app/schemas.py)",
+        "parasCount":  28
+    },
+    {
+        "idx":  23,
+        "pStart":  79,
+        "pEnd":  80,
+        "listStr":  "",
+        "caption":  "Листинг Д.1. Расчёт стоимости и отправка брони (frontend/app/components/BookingForm.vue)",
+        "parasCount":  73
+    },
+    {
+        "idx":  24,
+        "pStart":  80,
+        "pEnd":  80,
+        "listStr":  "",
+        "caption":  "Листинг Д.2. Функции страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)",
+        "parasCount":  22
+    }
+]
