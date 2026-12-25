@@ -43,15 +43,15 @@ children = [
     [],
     [],
 ]
-xs = [2.0, 6.0, 10.0, 13.0, 15.6, 18.2]
+xs = [2.0, 7.0, 12.0, 15.0, 18.0, 21.0]
 lines = [
     "digraph org {",
     '  graph [layout=neato, dpi=150, bgcolor="white", splines=line, fontname="Arial", pad=0.15, outputorder=edgesfirst];',
     '  node [shape=plaintext, fontname="Arial"];',
     '  edge [color="#444444", penwidth=1.1, arrowsize=0.7, dir=none];',
     "",
-    f'  hotel [label={card("Organizational unit", "Гостиница Kivana", 180, 25)}, pos="10.1,7.4!"];',
-    f'  director [label={card("Role", "Директор", 180, 25)}, pos="10.1,6.0!"];',
+    f'  hotel [label={card("Organizational unit", "Гостиница Kivana", 180, 25)}, pos="10.9,7.4!"];',
+    f'  director [label={card("Role", "Директор", 180, 25)}, pos="10.9,6.0!"];',
 ]
 for (name, title), x in zip(services, xs):
     lines.append(f'  {name} [label={card("Organizational unit", title, 170, 26)}, pos="{x},4.4!"];')
@@ -59,10 +59,10 @@ for (name, title), x in zip(leaders, xs):
     lines.append(f'  {name} [label={card("Role", title, 150, 23)}, pos="{x},2.9!"];')
 for branch, x in zip(children, xs):
     for (name, title), child_x in zip(branch, [x - 1.25, x + 1.25]):
-        lines.append(f'  {name} [label={card("Role", title, 140, 23)}, pos="{child_x:.2f},1.0!"];')
+        lines.append(f'  {name} [label={card("Role", title, 150, 21)}, pos="{child_x:.2f},1.0!"];')
 
 lines.extend(["", "  hotel -> director;"])
-lines.append('  root_bus [shape=point, width=0.001, label="", pos="10.1,5.25!"];')
+lines.append('  root_bus [shape=point, width=0.001, label="", pos="10.9,5.25!"];')
 lines.append("  director -> root_bus;")
 for index, x in enumerate(xs):
     lines.append(f'  bus_{index} [shape=point, width=0.001, label="", pos="{x},5.25!"];')

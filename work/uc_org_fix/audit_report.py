@@ -100,7 +100,7 @@ with ZipFile(REPORT) as archive:
         print(f"PNG identical: {member} ({len(packaged)} bytes)")
 
 expected_extents = {
-    "66795DC2": ("5940000", "2368261"),
+    "66795DC2": ("5940000", "2079085"),
     "01FE22CC": ("5760000", "4594039"),
     "31CD9F7C": ("5760000", "3538286"),
 }
