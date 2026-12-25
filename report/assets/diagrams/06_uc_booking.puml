@@ -1,0 +1,30 @@
+@startuml
+!include _style.iuml
+left to right direction
+skinparam defaultFontSize 16
+skinparam nodesep 30
+skinparam ranksep 48
+skinparam linetype polyline
+
+actor "Гость" as guest
+
+rectangle "Декомпозиция ВИ «Бронирование номера»" {
+  usecase "Бронирование\nномера" as booking
+  usecase "Проверка параметров\nи доступности" as check
+  usecase "Расчёт стоимости\nи снимок цены" as price
+  usecase "Создание заявки\nи выбор статуса" as create
+  usecase "Запись событий\nв booking_events" as events
+  usecase "Уведомление\nгостя" as notify
+  usecase "Применение\nпромокода" as promo
+  usecase "Уборки и отклонение\nконфликтующих заявок" as confirmed
+}
+
+guest -- booking
+booking ..> check : <<include>>
+booking ..> price : <<include>>
+booking ..> create : <<include>>
+booking ..> events : <<include>>
+booking ..> notify : <<include>>
+promo ..> price : <<extend>>\n[промокод указан]
+confirmed ..> create : <<extend>>\n[заявка подтверждена]
+@enduml

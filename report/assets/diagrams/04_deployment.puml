@@ -1,10 +1,10 @@
 @startuml
 !include _style.iuml
 left to right direction
-skinparam defaultFontSize 20
-skinparam stereotypeFontSize 12
-skinparam nodesep 16
-skinparam ranksep 24
+skinparam defaultFontSize 34
+skinparam stereotypeFontSize 20
+skinparam nodesep 8
+skinparam ranksep 12
 skinparam linetype polyline
 
 node "<<client workstation>>\nУстройство пользователя" as client {
@@ -14,16 +14,16 @@ node "<<client workstation>>\nУстройство пользователя" as 
 }
 
 node "<<application server>>\nСервер развёртывания" as host {
-  node "<<execution environment>>\nDocker Compose" as compose {
-    node "<<execution environment>>\nfrontend: Node.js 24" as frontend {
-      component "Nuxt 4.5.2 + Nitro\nSSR, Vue 3, proxy /api/**" as web
+  node "<<execution environment>>\nWindows, Docker Desktop / WSL 2\nDocker Compose" as compose {
+    node "<<execution environment>>\nfrontend: Alpine Linux\nNode.js 24" as frontend {
+      component "Nuxt 4.5.2 + Nitro\nSSR, Vue 3, /api/**" as web
     }
-    node "<<execution environment>>\nbackend: Python 3.12" as backend {
+    node "<<execution environment>>\nbackend: Debian (slim)\nPython 3.12" as backend {
       component "Uvicorn + FastAPI\nREST API /api" as api
       artifact "Alembic\nмиграции" as alembic
       artifact "seed.py\nначальные данные" as seed
     }
-    node "<<execution environment>>\ndb: PostgreSQL 16" as db_node {
+    node "<<execution environment>>\ndb: Alpine Linux\nPostgreSQL 16" as db_node {
       database "Kivana\nbtree_gist" as pg
       artifact "db-data\nтом данных" as volume
     }
@@ -32,11 +32,11 @@ node "<<application server>>\nСервер развёртывания" as host {
 
 cloud "<<external service>>\nResend" as resend
 
-client -right-> frontend : 1. Браузер: HTTP :3000\nстраница / API
+client -right-> frontend : 1. HTTP :3000
 web -down-> api : 2. HTTP :8000\nNitro → API_BASE
 api -right-> pg : 3. TCP :5432\npsycopg 3
-api -down-> resend : HTTPS\nесли настроен
+api -down-> resend : HTTPS\nпри настройке
 alembic ..> pg : запуск
 seed ..> pg : запуск
-pg --> volume : хранение
+pg -down-> volume : хранение
 @enduml
