@@ -1,0 +1,29 @@
+Совпало листингов: 28; всего проверено: 28
+OK Листинг А.1. Содержимое файла docker-compose.yml: docker-compose.yml; строк 76/76; точное совпадение=False; редакция секретов=True
+OK Листинг А.2. Содержимое файла .env.example: .env.example; строк 64/64; точное совпадение=False; редакция секретов=True
+OK Листинг А.3. Содержимое файла frontend/nuxt.config.ts: frontend/nuxt.config.ts; строк 36/36; точное совпадение=True; редакция секретов=False
+OK Листинг А.4. Содержимое файла backend/app/database.py: backend/app/database.py; строк 25/25; точное совпадение=False; редакция секретов=True
+OK Листинг Б.1. Содержимое файла backend/app/main.py: backend/app/main.py; строк 30/30; точное совпадение=True; редакция секретов=False
+OK Листинг Б.2. Содержимое файла backend/app/sessions.py: backend/app/sessions.py; строк 90/90; точное совпадение=True; редакция секретов=False
+OK Листинг Б.3. Содержимое файла frontend/app/middleware/auth.global.ts: frontend/app/middleware/auth.global.ts; строк 21/21; точное совпадение=True; редакция секретов=False
+OK Листинг В.1. Содержимое файла backend/app/routers/hotel.py: backend/app/routers/hotel.py; строк 17/17; точное совпадение=True; редакция секретов=False
+OK Листинг В.2. Содержимое файла backend/app/routers/rooms.py: backend/app/routers/rooms.py; строк 73/73; точное совпадение=True; редакция секретов=False
+OK Листинг В.3. Содержимое файла backend/app/routers/services.py: backend/app/routers/services.py; строк 15/15; точное совпадение=True; редакция секретов=False
+OK Листинг В.4. Содержимое файла backend/app/routers/bookings.py: backend/app/routers/bookings.py; строк 97/97; точное совпадение=True; редакция секретов=False
+OK Листинг В.5. Содержимое файла backend/app/routers/auth.py: backend/app/routers/auth.py; строк 244/244; точное совпадение=True; редакция секретов=False
+OK Листинг В.6. Содержимое файла backend/app/routers/account.py: backend/app/routers/account.py; строк 192/192; точное совпадение=True; редакция секретов=False
+OK Листинг В.7. Содержимое файла backend/app/routers/admin.py: backend/app/routers/admin.py; строк 97/97; точное совпадение=True; редакция секретов=False
+OK Листинг В.8. Содержимое файла backend/app/routers/admin_crm.py: backend/app/routers/admin_crm.py; строк 140/140; точное совпадение=True; редакция секретов=False
+OK Листинг В.9. Содержимое файла backend/app/routers/admin_rooms.py: backend/app/routers/admin_rooms.py; строк 29/29; точное совпадение=True; редакция секретов=False
+OK Листинг В.10. Содержимое файла backend/app/routers/admin_services.py: backend/app/routers/admin_services.py; строк 144/144; точное совпадение=True; редакция секретов=False
+OK Листинг Г.1. Содержимое файла backend/app/models.py: backend/app/models.py; строк 295/295; точное совпадение=True; редакция секретов=False
+OK Листинг Г.2. Содержимое файла backend/app/schemas.py: backend/app/schemas.py; строк 632/632; точное совпадение=True; редакция секретов=False
+OK Листинг Д.1. Код страницы «Главная» (frontend/app/pages/index.vue): frontend/app/pages/index.vue; строк 516/516; точное совпадение=True; редакция секретов=False
+OK Листинг Д.2. Код страницы «Номера» (frontend/app/pages/rooms/index.vue): frontend/app/pages/rooms/index.vue; строк 295/295; точное совпадение=True; редакция секретов=False
+OK Листинг Д.3. Код страницы номера (frontend/app/pages/rooms/[slug].vue): frontend/app/pages/rooms/[slug].vue; строк 458/458; точное совпадение=True; редакция секретов=False
+OK Листинг Д.4. Код формы бронирования (frontend/app/components/BookingForm.vue): frontend/app/components/BookingForm.vue; строк 319/319; точное совпадение=True; редакция секретов=False
+OK Листинг Д.5. Код страницы «Вход» (frontend/app/pages/login.vue): frontend/app/pages/login.vue; строк 63/63; точное совпадение=True; редакция секретов=False
+OK Листинг Д.6. Код страницы «Регистрация» (frontend/app/pages/register.vue): frontend/app/pages/register.vue; строк 88/88; точное совпадение=True; редакция секретов=False
+OK Листинг Д.7. Код страницы «Мои брони» (frontend/app/pages/account/bookings/index.vue): frontend/app/pages/account/bookings/index.vue; строк 92/92; точное совпадение=True; редакция секретов=False
+OK Листинг Д.8. Код страницы брони (frontend/app/pages/account/bookings/[id].vue): frontend/app/pages/account/bookings/[id].vue; строк 307/307; точное совпадение=True; редакция секретов=False
+OK Листинг Д.9. Код страницы «Заявки» администратора (frontend/app/pages/admin/index.vue): frontend/app/pages/admin/index.vue; строк 283/283; точное совпадение=True; редакция секретов=False
