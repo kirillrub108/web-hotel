@@ -10,7 +10,7 @@
 | Серверная часть | Python 3.12, FastAPI 0.115.6, Pydantic 2.10, SQLAlchemy 2.0, Alembic, Uvicorn |
 | База данных | PostgreSQL 16, 11 таблиц, 5 миграций |
 | Запуск | `docker compose up --build`, три контейнера: `db`, `backend`, `frontend` |
-| Размер | 10 роутеров API, 23 страницы, 17 компонентов, 10 файлов тестов (346 тестов по [README](../../README.md#тесты)) |
+| Размер | 10 роутеров API, 23 страницы, 19 компонентов, 10 файлов backend-тестов (346 тестов по [README](../../README.md#тесты)) и 1 frontend-тест |
 | Безопасность | Argon2id, политика паролей NIST, сессии в httpOnly-cookie, ограничение частоты запросов |
 
 ---

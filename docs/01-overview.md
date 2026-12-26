@@ -48,8 +48,8 @@
 | PostgreSQL | 16 | EXCLUDE-ограничение по диапазону дат, `SELECT ... FOR UPDATE SKIP LOCKED`, массивы (`reason_codes`) |
 | argon2-cffi, zxcvbn | 25.1.0, 4.5.0 | Argon2id для хэшей, zxcvbn для оценки предсказуемости по NIST SP 800-63B-4 |
 | httpx | 0.28.1 | Запрос к API Resend при отправке писем |
-| Nuxt | 4 | SSR из коробки, файловый роутинг, глобальный middleware, встроенный прокси в nitro |
-| TypeScript | 5.9 | Типы ответов API описаны один раз в [types.ts](../frontend/app/types.ts) |
+| Nuxt / Vue | 4.5.2 / 3.5.42 | SSR из коробки, файловый роутинг, глобальный middleware, встроенный прокси в nitro |
+| TypeScript | 5.9.3 | Типы ответов API описаны один раз в [types.ts](../frontend/app/types.ts) |
 | Docker Compose | — | Три сервиса, один файл, ноль установок на хосте |
 
 ## Основные модули

@@ -67,7 +67,7 @@ docker compose up --build
 
 Сопроводительный текст — [04-backend.md](04-backend.md) и [05-data-model.md](05-data-model.md).
 
-Вторая половина дня: [promos.py](../backend/app/promos.py), [room_service.py](../backend/app/room_service.py), [housekeeping.py](../backend/app/housekeeping.py), [crm.py](../backend/app/crm.py), [mail.py](../backend/app/mail.py), [seed.py](../backend/seed.py) (идемпотентное наполнение) и [conftest.py](../backend/conftest.py): как тесты получают собственную базу и откатывают транзакцию. Запустите `docker compose exec backend pytest`: 346 тестов накатят все пять миграций на пустую базу `kivana_test`.
+Вторая половина дня: [promos.py](../backend/app/promos.py), [room_service.py](../backend/app/room_service.py), [housekeeping.py](../backend/app/housekeeping.py), [crm.py](../backend/app/crm.py), [mail.py](../backend/app/mail.py), [seed.py](../backend/seed.py) (идемпотентное наполнение) и [conftest.py](../backend/conftest.py): как тесты получают собственную базу и откатывают транзакцию. Запустите `docker compose exec backend pytest`: 346 тестов используют базу `kivana_test`; миграции накатываются с нуля только при её первом создании.
 
 ## День 3. Frontend и вёрстка (5–6 часов)
 
@@ -83,7 +83,7 @@ docker compose up --build
 | [pages/admin/index.vue](../frontend/app/pages/admin/index.vue) | Таблица-карточка, вкладки, диалог решения, история |
 | [main.css](../frontend/app/assets/css/main.css) | Раздел «Адаптивность»: брейкпоинты 640 и 1024, таблицы, диалоги, тач-цели |
 
-Сопроводительный текст — [06-frontend.md](06-frontend.md), особенно раздел 5 «Адаптивная вёрстка». Откройте админку на 360, 768 и 1280 px и посмотрите, как одна и та же таблица меняет вид.
+Сопроводительный текст — [06-frontend.md](06-frontend.md), особенно раздел 5 «Адаптивная вёрстка». Откройте админку на 360, 768 и 1280 px и посмотрите, как одна и та же таблица меняет вид. Запустите frontend-тест: `docker compose exec frontend node --test tests/rooms-plural.test.mjs`; он проверяет только склонение счётчика каталога и не заменяет ручную проверку вёрстки.
 
 ## Сквозная задача (2 часа)
 
@@ -94,7 +94,7 @@ docker compose up --build
 3. Поле в `RoomOut`, в сиде и в интерфейсе `Room` ([types.ts](../frontend/app/types.ts)).
 4. Вывод на [странице номера](../frontend/app/pages/rooms/[slug].vue) тегом `.tag` рядом с площадью.
 5. `docker compose restart backend` и проверка: номера, брони и заказы на месте, этаж отображается.
-6. `docker compose exec backend pytest`: тесты накатят все миграции на пустую базу.
+6. `docker compose exec backend pytest`: тесты применят недостающие миграции к `kivana_test`. Чтобы проверить всю цепочку на пустой базе, сначала удалите её командой из [07-infrastructure.md](07-infrastructure.md).
 
 Если в пункте 5 данные пропали, значит база пересоздавалась вместо миграции: перечитайте [05-data-model.md](05-data-model.md).
 
@@ -108,7 +108,7 @@ docker compose up --build
 | [mail_templates.py](../backend/app/mail_templates.py) | Тексты писем; смотрите, когда правите письма |
 | Формы-диалоги акций, услуг и номеров | Повторяют один шаблон `AdminActionDialog` |
 | Разделы 3–9 и 11 [00-specification.md](00-specification.md) | Сохранили текст версии 1.0 и частично расходятся с кодом, см. [09-tech-debt.md](09-tech-debt.md) |
-| `public/images/rooms/*.svg` | Плейсхолдеры вместо фотографий |
+| `public/images/`, `public/fonts/` | Локальные AVIF, SVG и Manrope TTF; бинарные ресурсы можно не изучать при разборе логики |
 
 ## Топ-10 файлов проекта
 

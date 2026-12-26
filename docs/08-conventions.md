@@ -98,9 +98,13 @@
 
 Сначала проверьте общие классы в [main.css](../frontend/app/assets/css/main.css). Цвета и отступы берутся из переменных (`var(--accent)`, `var(--space-3)`), а не пишутся числами. Всё специфичное для компонента живёт в его `<style scoped>`.
 
+Новую иконку добавляйте в тип `name` и разметку [AppIcon.vue](../frontend/app/components/AppIcon.vue), логотип меняйте в [BrandLogo.vue](../frontend/app/components/BrandLogo.vue). Изображения и шрифты локальные: фотографии — AVIF в `public/images/`, Manrope — TTF в `public/fonts/` с `@font-face` в `main.css`. Путь к изображению нового номера добавьте в [seed.py](../backend/seed.py); существующие строки базы сид не обновит.
+
 ## Тесты
 
-Запуск: `docker compose exec backend pytest` (сейчас 346 тестов); устройство окружения — в [04-backend.md](04-backend.md). Принципы:
+Backend: `docker compose exec backend pytest` (сейчас 346 тестов); один файл — `docker compose exec backend pytest tests/test_auth.py`, один тест — `docker compose exec backend pytest tests/test_auth.py::test_register_verify_login`. Устройство окружения — в [04-backend.md](04-backend.md).
+
+Frontend: `docker compose exec frontend node --test tests/rooms-plural.test.mjs`. Единственный тест проверяет склонение счётчика найденных номеров; компонентные и браузерные проверки не автоматизированы. Принципы backend-тестов:
 
 - **Тест на каждое правило и каждый код ошибки.** Новое поведение без теста не принимается; исправление ошибки начинается с теста, который её воспроизводит.
 - **Чистые правила — таблицами** без базы (`pytest.mark.parametrize`), как `decide` и `calculate_price`. Остальное — через `TestClient` и фикстуры из [conftest.py](../backend/conftest.py): `client`, `guest_client`, `unverified_client`, `admin_client`, `make_user`, `make_booking`.

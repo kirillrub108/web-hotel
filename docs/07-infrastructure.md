@@ -83,6 +83,8 @@ volumes:
 | `MAIL_FROM` | `Kivana <no-reply@kivana.ru>` | mail.py | Отправитель; домен должен быть подтверждён в Resend |
 | `ADMIN_NOTIFY_EMAIL` | пусто | [bookings.py](../backend/app/routers/bookings.py) | Кому писать о заявках на ручном разборе; пусто — не писать |
 
+`MAIL_FROM` в compose по умолчанию `Kivana <no-reply@kivana.ru>`, а пример [.env.example](../.env.example) подставляет `Kivana <no-reply@send.kivana.ru>`. При копировании примера используется второй адрес; его домен тоже должен быть подтверждён в Resend.
+
 ### Администратор и сид
 
 | Переменная | По умолчанию | Где читается | Назначение |
@@ -186,25 +188,38 @@ Autogenerate не видит `CHECK`-ограничения и `bookings_no_over
 
 ## Команды
 
+Все команды ниже выполняются из корня репозитория и требуют запущенные сервисы, кроме начального `up`.
+
 ```bash
+# Разработка: собрать образы и запустить db, backend, frontend
 docker compose up --build
-```
 
-```bash
+# Логи запуска, миграций, сида и console-писем
 docker compose logs -f backend
-```
 
-```bash
+# Все backend-тесты
 docker compose exec backend pytest
-```
 
-```bash
+# Один файл и один тест
+docker compose exec backend pytest tests/test_auth.py
+docker compose exec backend pytest tests/test_auth.py::test_register_verify_login
+
+# Frontend: единственный Node-тест склонения счётчика каталога
+docker compose exec frontend node --test tests/rooms-plural.test.mjs
+
+# Production-сборка Nuxt; результат появится в frontend/.output/
+docker compose exec frontend npm run build
+
+# Миграции, сид и сверка моделей со схемой
+docker compose exec backend alembic upgrade head
+docker compose exec backend python seed.py
 docker compose exec backend alembic check
-```
 
-```bash
+# Пример чтения рабочей базы
 docker compose exec db psql -U kivana -d kivana -c "select id, user_id, status, check_in from bookings order by id desc limit 20;"
 ```
+
+В `frontend/package.json` также есть `npm run dev`, `npm run build` и `npm run preview`; в контейнере dev-команда запускается как `npm run dev -- --host 0.0.0.0`. Скриптов `test`, `lint`, `format` и `typecheck` нет: frontend-тест запускается прямым `node --test`, линтер и форматтер не настроены.
 
 ## Сброс данных
 

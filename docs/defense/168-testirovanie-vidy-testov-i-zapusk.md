@@ -5,12 +5,13 @@
 Виды тестов: **модульные** (чистые функции: `decide`, `calculate_price`, `check_password`) и **интеграционные**
 (HTTP-запрос → роутер → база). `@pytest.mark.parametrize` — один тест на таблицу входов и ожидаемых результатов.
 
-Чего нет: тестов фронтенда (вёрстка и формы проверялись вручную на 360, 768 и 1280 px), нагрузочных тестов, CI.
+Чего нет: компонентных и сквозных frontend-тестов (вёрстка и формы проверяются вручную на 360, 768 и 1280 px), нагрузочных тестов, CI. Один Node-тест `frontend/tests/rooms-plural.test.mjs` проверяет склонение счётчика каталога.
 
 Запуск:
 
 ```bash
 docker compose exec backend pytest
+docker compose exec frontend node --test tests/rooms-plural.test.mjs
 ```
 
 ---

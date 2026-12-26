@@ -17,3 +17,41 @@
 ## Правило источника истины
 
 Источник истины — код (`backend/app/`), миграции (`backend/migrations/versions/`) и диаграммы (`report/assets/diagrams/`). Предложения по развитию модели всегда визуально и текстово отделяй от функционала, который уже реализован в коде.
+
+## Проект и команды
+
+Kivana — сайт гостиницы с бронированием, кабинетом гостя и админкой. Стек: Python 3.12, FastAPI 0.115.6, SQLAlchemy 2.0, PostgreSQL 16, Nuxt 4.5.2, Vue 3.5.42, TypeScript 5.9.3.
+
+Команды из корня репозитория:
+
+```bash
+docker compose up --build
+docker compose exec backend pytest
+docker compose exec backend pytest tests/test_auth.py::test_register_verify_login
+docker compose exec frontend node --test tests/rooms-plural.test.mjs
+docker compose exec frontend npm run build
+docker compose exec backend alembic upgrade head
+docker compose exec backend python seed.py
+```
+
+Линтер, форматтер и `typecheck` не настроены; frontend-тест запускается через `node --test`.
+
+## Архитектура и инварианты
+
+- `frontend/nuxt.config.ts` проксирует `/api/**` на FastAPI; frontend использует только относительные пути. SSR пробрасывает cookie через `useRequestFetch` в `useCurrentUser.ts`.
+- Роутеры `backend/app/routers/` владеют HTTP и `commit`; доменные функции не коммитят. Статус брони меняется только через `booking_lifecycle.change_status`, чтобы событие, письмо, уборки и заказы оставались согласованными.
+- `bookings_no_overlap` в миграции `0001` — гарантия от двойной брони. После изменения моделей создавай миграцию; `CHECK` и `EXCLUDE` автогенерация не восстанавливает.
+- Все `/api/admin/*` защищены `require_admin` на уровне роутера. Чужие объекты кабинета ищутся с условием владельца и возвращают 404.
+- `backend/seed.py` идемпотентен и не перезаписывает существующие номера, услуги и пароли.
+
+## Конвенции frontend
+
+Деньги — целые рубли; время бизнес-правил — через `hotel_time`. Типы API живут в `frontend/app/types.ts`. У каждой содержательной `td` адаптивной таблицы нужен `data-label`; иконки добавляются в `AppIcon.vue`, локальные фотографии и Manrope лежат в `frontend/public/`.
+
+## Документация
+
+- `docs/04-backend.md` и `docs/05-data-model.md` — API, транзакции, схема и миграции.
+- `docs/06-frontend.md` — маршруты, состояние, локальные ресурсы и адаптивность.
+- `docs/07-infrastructure.md` — переменные и полные команды запуска, тестов и сборки.
+- `docs/08-conventions.md` — рецепты изменений и критичные инварианты.
+- `docs/09-tech-debt.md` — ограничения и риски перед рефакторингом или выкладкой.
