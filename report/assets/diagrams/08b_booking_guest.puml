@@ -1,0 +1,52 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Гость" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Декомпозиция ВИ «Бронирование номера» — роль «Гость»" {
+  usecase "Бронирование\nномера" as booking
+  interface "Форма\n«Бронирование»" as I_booking
+  usecase "Выбор номера\nи параметров проживания" as selection
+  interface "Страница «Номер»,\nполя дат и гостей" as I_selection
+  usecase "Проверка доступности\nномера и дат" as availability
+  interface "Блок проверки\nдоступности" as I_availability
+  usecase "Расчёт стоимости\nпроживания" as quote
+  interface "Блок\n«Стоимость»" as I_quote
+  usecase "Применение\nпромокода" as promo
+  interface "Поле «Промокод»\nи кнопка «Применить»" as I_promo
+  usecase "Автоматическое решение\nпо заявке" as automatic
+  interface "Блок\n«Заявка отправлена»" as I_automatic
+}
+booking -- I_booking
+browser ..> I_booking
+selection -- I_selection
+browser ..> I_selection
+availability -- I_availability
+browser ..> I_availability
+quote -- I_quote
+browser ..> I_quote
+promo -- I_promo
+browser ..> I_promo
+automatic -- I_automatic
+browser ..> I_automatic
+user -- booking
+booking ..> selection : <<include>>
+booking ..> availability : <<include>>
+booking ..> quote : <<include>>
+promo ..> quote : <<extend>>\n[промокод указан]
+automatic ..> booking : <<extend>>\n[ручная проверка
+не требуется]
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml

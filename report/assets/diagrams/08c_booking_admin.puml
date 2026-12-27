@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Администратор" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Обработка ВИ «Бронирование номера» — роль «Администратор»" {
+  usecase "Обработка заявки\nна бронирование" as review
+  interface "Страница\n«Заявки»" as I_review
+  usecase "Просмотр заявки\nи журнала событий" as details
+  interface "Строка заявки\nи блок «История»" as I_details
+  usecase "Подтверждение\nзаявки" as confirm
+  interface "Диалог\n«Подтверждение»" as I_confirm
+  usecase "Отклонение\nзаявки" as decline
+  interface "Диалог\n«Отклонение»" as I_decline
+  usecase "Отмена брони" as cancel
+  interface "Диалог\n«Отмена брони»" as I_cancel
+}
+review -- I_review
+browser ..> I_review
+details -- I_details
+browser ..> I_details
+confirm -- I_confirm
+browser ..> I_confirm
+decline -- I_decline
+browser ..> I_decline
+cancel -- I_cancel
+browser ..> I_cancel
+user -- review
+review ..> details : <<include>>
+confirm ..> review : <<extend>>\n[статус pending]
+decline ..> review : <<extend>>\n[статус pending]
+cancel ..> review : <<extend>>\n[допустим срок
+отмены]
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml

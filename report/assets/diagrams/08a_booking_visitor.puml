@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Посетитель" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Получение доступа к ВИ «Бронирование номера» — роль «Посетитель»" {
+  usecase "Подготовка\nк бронированию номера" as access
+  interface "Страница «Номер»,\nблок доступа" as I_access
+  usecase "Выбор номера" as selection
+  interface "Страницы «Номера»\nи «Номер»" as I_selection
+  usecase "Регистрация" as register
+  interface "Форма\n«Регистрация»" as I_register
+  usecase "Вход в систему" as login
+  interface "Форма\n«Вход»" as I_login
+  usecase "Подтверждение\nэлектронной почты" as verify
+  interface "Страница\n«Подтверждение email»" as I_verify
+}
+access -- I_access
+browser ..> I_access
+selection -- I_selection
+browser ..> I_selection
+register -- I_register
+browser ..> I_register
+login -- I_login
+browser ..> I_login
+verify -- I_verify
+browser ..> I_verify
+user -- access
+access ..> selection : <<include>>
+register ..> access : <<extend>>\n[нет аккаунта]
+login ..> access : <<extend>>\n[аккаунт существует]
+verify ..> access : <<extend>>\n[email не подтверждён]
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml

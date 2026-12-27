@@ -1,0 +1,71 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Посетитель" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Web-приложение Kivana — роль «Посетитель»" {
+  usecase "Просмотр главной\nстраницы" as home
+  interface "Страница\n«Главная»" as I_home
+  usecase "Просмотр каталога\nномеров" as rooms
+  interface "Страница\n«Номера»" as I_rooms
+  usecase "Просмотр карточки\nномера" as room
+  interface "Страница\n«Номер»" as I_room
+  usecase "Просмотр цены за ночь\nи условий бронирования" as price
+  interface "Блок «Стоимость\nпроживания»" as I_price
+  usecase "Просмотр каталога\nдополнительных услуг" as services
+  interface "Страница\n«Услуги»" as I_services
+  usecase "Просмотр контактов\nи политики данных" as contacts
+  interface "Страницы «Контакты»\nи «Политика»" as I_contacts
+  usecase "Регистрация" as register
+  interface "Форма\n«Регистрация»" as I_register
+  usecase "Подтверждение\nэлектронной почты" as verify
+  interface "Страница\n«Подтверждение email»" as I_verify
+  usecase "Вход в систему" as login
+  interface "Форма\n«Вход»" as I_login
+  usecase "Восстановление\nпароля" as recovery
+  interface "Страницы\n«Восстановление»\nи «Сброс пароля»" as I_recovery
+}
+home -- I_home
+browser ..> I_home
+rooms -- I_rooms
+browser ..> I_rooms
+room -- I_room
+browser ..> I_room
+price -- I_price
+browser ..> I_price
+services -- I_services
+browser ..> I_services
+contacts -- I_contacts
+browser ..> I_contacts
+register -- I_register
+browser ..> I_register
+verify -- I_verify
+browser ..> I_verify
+login -- I_login
+browser ..> I_login
+recovery -- I_recovery
+browser ..> I_recovery
+user -- home
+user -- rooms
+user -- room
+user -- price
+user -- services
+user -- contacts
+user -- register
+user -- verify
+user -- login
+user -- recovery
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml

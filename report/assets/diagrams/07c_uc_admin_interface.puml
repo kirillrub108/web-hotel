@@ -1,0 +1,91 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Администратор" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Web-приложение Kivana — роль «Администратор»" {
+  usecase "Просмотр заявок, брони\nи журнала событий" as requests
+  interface "Страница «Заявки»\nи блок «История»" as I_requests
+  usecase "Подтверждение заявки" as confirm
+  interface "Диалог\n«Подтверждение»" as I_confirm
+  usecase "Отклонение заявки" as reject
+  interface "Диалог\n«Отклонение»" as I_reject
+  usecase "Отмена брони" as cancel
+  interface "Диалог\n«Отмена брони»" as I_cancel
+  usecase "Ведение клиентской базы:\nCRM-статус и заметки" as clients
+  interface "Страницы «Клиенты»\nи «Клиент»" as I_clients
+  usecase "Управление акциями\nи промокодами" as promos
+  interface "Страница «Акции»\nи форма акции" as I_promos
+  usecase "Управление номерами:\nцена, описание, доступность" as rooms
+  interface "Страница «Номера»\nи форма номера" as I_rooms
+  usecase "Управление каталогом\nуслуг" as services
+  interface "Страница «Услуги»\nи форма услуги" as I_services
+  usecase "Обработка заказов\nи изменение их статусов" as orders
+  interface "Страница\n«Заказы услуг»" as I_orders
+  usecase "Ведение графика уборки\nи статусов задач" as cleaning
+  interface "Страница\n«Уборка»" as I_cleaning
+  usecase "Просмотр сведений\nи каталогов" as public
+  interface "Публичные страницы\nи навигация" as I_public
+  usecase "Редактирование\nпрофиля" as profile
+  interface "Форма\n«Профиль»" as I_profile
+  usecase "Смена пароля" as password
+  interface "Форма\n«Смена пароля»" as I_password
+  usecase "Выход из системы" as logout
+  interface "Кнопка\n«Выйти»" as I_logout
+}
+requests -- I_requests
+browser ..> I_requests
+confirm -- I_confirm
+browser ..> I_confirm
+reject -- I_reject
+browser ..> I_reject
+cancel -- I_cancel
+browser ..> I_cancel
+clients -- I_clients
+browser ..> I_clients
+promos -- I_promos
+browser ..> I_promos
+rooms -- I_rooms
+browser ..> I_rooms
+services -- I_services
+browser ..> I_services
+orders -- I_orders
+browser ..> I_orders
+cleaning -- I_cleaning
+browser ..> I_cleaning
+public -- I_public
+browser ..> I_public
+profile -- I_profile
+browser ..> I_profile
+password -- I_password
+browser ..> I_password
+logout -- I_logout
+browser ..> I_logout
+user -- requests
+user -- confirm
+user -- reject
+user -- cancel
+user -- clients
+user -- promos
+user -- rooms
+user -- services
+user -- orders
+user -- cleaning
+user -- public
+user -- profile
+user -- password
+user -- logout
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml

@@ -1,0 +1,81 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam linetype ortho
+actor "Гость" as user
+actor "<<system>>\nБраузер" as browser
+actor "<<system>>\nNuxt/Nitro\nweb-сервер" as nuxt
+actor "<<system>>\nFastAPI\nсервер приложений" as api
+actor "<<system>>\nPostgreSQL 16\nСУБД" as dbms
+actor "<<system>>\nБД Kivana" as db
+actor "<<system>>\nResend\nпочтовый сервис" as resend
+rectangle "Web-приложение Kivana — роль «Гость»" {
+  usecase "Просмотр сведений\nи каталогов" as public
+  interface "Публичные страницы\nи навигация" as I_public
+  usecase "Бронирование номера" as booking
+  interface "Форма\n«Бронирование»" as I_booking
+  usecase "Просмотр списка\nсобственных броней" as bookings
+  interface "Страница\n«Мои брони»" as I_bookings
+  usecase "Просмотр брони\nи истории статусов" as details
+  interface "Страница «Бронь»\nи блок «История»" as I_details
+  usecase "Отмена брони" as cancel
+  interface "Блок\n«Отмена брони»" as I_cancel
+  usecase "Заказ дополнительной\nуслуги к брони" as order
+  interface "Форма\n«Новый заказ»" as I_order
+  usecase "Отмена заказа\nдополнительной услуги" as cancel_order
+  interface "Список заказов,\nкнопка «Отменить»" as I_cancel_order
+  usecase "Выбор времени\nежедневной уборки" as cleaning
+  interface "Блок «Уборка»,\nформа времени" as I_cleaning
+  usecase "Просмотр персональных\nи общих акций" as promos
+  interface "Блок\n«Ваши предложения»" as I_promos
+  usecase "Редактирование\nпрофиля" as profile
+  interface "Форма\n«Профиль»" as I_profile
+  usecase "Смена пароля" as password
+  interface "Форма\n«Смена пароля»" as I_password
+  usecase "Выход из системы" as logout
+  interface "Кнопка\n«Выйти из аккаунта»" as I_logout
+}
+public -- I_public
+browser ..> I_public
+booking -- I_booking
+browser ..> I_booking
+bookings -- I_bookings
+browser ..> I_bookings
+details -- I_details
+browser ..> I_details
+cancel -- I_cancel
+browser ..> I_cancel
+order -- I_order
+browser ..> I_order
+cancel_order -- I_cancel_order
+browser ..> I_cancel_order
+cleaning -- I_cleaning
+browser ..> I_cleaning
+promos -- I_promos
+browser ..> I_promos
+profile -- I_profile
+browser ..> I_profile
+password -- I_password
+browser ..> I_password
+logout -- I_logout
+browser ..> I_logout
+user -- public
+user -- booking
+user -- bookings
+user -- details
+user -- cancel
+user -- order
+user -- cancel_order
+user -- cleaning
+user -- promos
+user -- profile
+user -- password
+user -- logout
+browser ..> nuxt : HTTP
+nuxt ..> api : HTTP /api/**
+api ..> dbms : TCP :5432
+dbms ..> db : SQL
+api ..> resend : HTTPS
+@enduml
