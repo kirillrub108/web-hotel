@@ -145,6 +145,10 @@ def run(path: Path, nums: dict, items: list) -> None:
     lst_main = [t for s, n, t in paras if s == smap["listing_caption"] and n != "0"]
     if len(figs) != len(nums["fig"]):
         problems.append(f"подписей рисунков {len(figs)}, а рисунков в контенте {len(nums['fig'])}")
+    expected_figs = [f"Рисунок {nums['fig'][it[1]]}. {it[3]}" for it in items if it[0] in {"fig", "fig_placeholder"}]
+    for index, (actual, expected) in enumerate(zip(figs, expected_figs), 1):
+        if actual != expected:
+            problems.append(f"подпись {index}: «{actual}» вместо «{expected}»")
     if len(tabs) != len(nums["tab"]):
         problems.append(f"подписей таблиц {len(tabs)}, а таблиц в контенте {len(nums['tab'])}")
     if lst_main:

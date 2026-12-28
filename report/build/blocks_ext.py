@@ -104,6 +104,16 @@ class ExtBlockFactory(BlockFactory):
 
     # ----- рисунок ------------------------------------------------------------------------ #
 
+    def figure_caption(self, text: str, *, number: int | str | None = None) -> str:
+        """Подпись с явным номером, включая буквенные 7а–7в и 8а–8в."""
+        if number is None:
+            return super().figure_caption(text)
+        sid = self.s.get("figure_caption")
+        if not sid:
+            return super().figure_caption(text)
+        ppr = _ppr(style_id=sid, extra_after_pStyle='<w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>')
+        return f"<w:p>{ppr}{_run(f'Рисунок {number}. {text}')}</w:p>"
+
     def figure_image(self, png_path: Path, width_cm: float = MAX_WIDTH_CM, crop_ratio: float | None = None,
                      max_height_cm: float = MAX_HEIGHT_CM) -> str:
         """Рисунок по ширине области текста. crop_ratio — показать только верх картинки высотой

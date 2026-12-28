@@ -123,6 +123,15 @@ def render_all() -> list[Path]:
     pumls = [str(p) for p in sorted(DIAGRAMS.glob("[0-9]*.puml"))]
     subprocess.run(["java", "-Djava.awt.headless=true", "-jar", _plantuml_jar(), "-charset", "UTF-8",
                     "-tpng", *pumls], check=True, env=env)
+
+    # Специальные рендереры должны идти последними: общие Graphviz/PlantUML
+    # не сохраняют ручную трассировку связей и перезаписывают эти PNG.
+    from role_interface_use_cases import main as render_role_interfaces
+    from use_case_diagrams import main as render_use_cases
+
+    render_use_cases()
+    render_role_interfaces()
+
     pngs = sorted(DIAGRAMS.glob("[0-9]*.png"))
     expected = {p.stem for p in DIAGRAMS.glob("[0-9]*.puml")} | {p.stem for p in DIAGRAMS.glob("[0-9]*.dot")}
     missing = expected - {p.stem for p in pngs}

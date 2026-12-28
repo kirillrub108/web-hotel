@@ -259,18 +259,9 @@ def render(diagram: Diagram) -> None:
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor="#333333",
                            linewidth=1.2, zorder=0))
     is_role = diagram.filename in {"05a_uc_visitor", "05b_uc_guest", "05c_uc_admin"}
-    title_x = diagram.width / 2 if is_role else (x0 + x1) / 2
+    title_x = (x0 + x1) / 2
     ax.text(title_x, y1 - 0.18, diagram.title, ha="center", va="top",
             fontsize=20 if is_role else 22, fontweight="bold", zorder=6)
-    if diagram.filename == "05_uc_general":
-        chain_note = (9.0, 4.45)
-    elif diagram.filename == "06_uc_booking":
-        chain_note = (14.45, 13.05)
-    else:
-        chain_note = (11.85, diagram.height - 0.30)
-    ax.text(*chain_note, "Общий путь обращения для всех ВИ", ha="center", va="top",
-            fontsize=12, color=TECH, fontweight="bold", zorder=6)
-
     ucs = {uc.alias: uc for uc in diagram.use_cases}
     actors = {actor.alias: actor for actor in diagram.actors}
 

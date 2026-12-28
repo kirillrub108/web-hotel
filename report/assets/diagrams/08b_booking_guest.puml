@@ -42,7 +42,8 @@ booking ..> selection : <<include>>
 booking ..> availability : <<include>>
 booking ..> quote : <<include>>
 promo ..> quote : <<extend>>\n[промокод указан]
-automatic ..> booking : <<extend>>\n[ручная проверка\nне требуется]
+automatic ..> booking : <<extend>>\n[ручная проверка
+не требуется]
 browser ..> nuxt : HTTP
 nuxt ..> api : HTTP /api/**
 api ..> dbms : TCP :5432

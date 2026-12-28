@@ -1,0 +1,67 @@
+digraph "05_uc_general" {
+  graph [layout=neato, bgcolor="white", splines=line, fontname="Arial", pad=0.12, outputorder=edgesfirst];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=18, penwidth=1.1];
+  edge [color="#4A4A4A", penwidth=0.9, dir=none];
+  subgraph cluster_system {
+    label="Web-приложение гостиницы Kivana"; labelloc="t"; fontsize=22; fontname="Arial Bold"; color="#333333";
+    booking [label="Бронирование
+номера", width=4.1, height=0.9, fixedsize=true, pos="4.1,16.0!"];
+    own [label="Собственные брони,
+история и акции", width=4.1, height=0.9, fixedsize=true, pos="4.1,14.1!"];
+    services [label="Заказ и отмена
+услуг к брони", width=4.1, height=0.9, fixedsize=true, pos="4.1,12.2!"];
+    cleaning [label="Выбор времени
+уборки", width=4.1, height=0.9, fixedsize=true, pos="4.1,10.3!"];
+    catalogs [label="Просмотр сведений
+и каталогов", width=4.1, height=0.9, fixedsize=true, pos="9.0,16.0!"];
+    registration [label="Регистрация
+и подтверждение email", width=4.1, height=0.9, fixedsize=true, pos="9.0,14.1!"];
+    access [label="Вход и восстановление
+доступа", width=4.1, height=0.9, fixedsize=true, pos="9.0,12.2!"];
+    profile [label="Профиль, смена пароля
+и выход", width=4.1, height=0.9, fixedsize=true, pos="9.0,10.3!"];
+    requests [label="Обработка заявок
+и журнала брони", width=4.1, height=0.9, fixedsize=true, pos="13.9,16.0!"];
+    clients [label="Ведение
+клиентской базы", width=4.1, height=0.9, fixedsize=true, pos="13.9,14.1!"];
+    content [label="Управление акциями,
+номерами и услугами", width=4.1, height=0.9, fixedsize=true, pos="13.9,12.2!"];
+    operations [label="Заказы услуг
+и график уборки", width=4.1, height=0.9, fixedsize=true, pos="13.9,10.3!"];
+  }
+  guest [shape=plaintext, label="○\n/|\\\n/ \\nГость", fontcolor="#1f2933", fontsize=16, pos="3.4,8.2!"];
+  visitor [shape=plaintext, label="○\n/|\\\n/ \\nПосетитель", fontcolor="#1f2933", fontsize=16, pos="7.0,8.2!"];
+  registered [shape=plaintext, label="○\n/|\\\n/ \\nЗарегистрированный
+пользователь", fontcolor="#1f2933", fontsize=16, pos="9.0,6.2!"];
+  admin [shape=plaintext, label="○\n/|\\\n/ \\nАдминистратор", fontcolor="#1f2933", fontsize=16, pos="14.6,8.2!"];
+  browser [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБраузер", fontcolor="#52606d", fontsize=16, pos="2.0,1.0!"];
+  nuxt [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nNuxt/Nitro
+web-сервер", fontcolor="#52606d", fontsize=16, pos="5.5,1.0!"];
+  api [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nFastAPI
+сервер приложений", fontcolor="#52606d", fontsize=16, pos="9.0,1.0!"];
+  dbms [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nPostgreSQL 16
+СУБД", fontcolor="#52606d", fontsize=16, pos="12.5,1.0!"];
+  db [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБД Kivana", fontcolor="#52606d", fontsize=16, pos="16.0,1.0!"];
+  resend [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nResend
+почтовый сервис", fontcolor="#52606d", fontsize=16, pos="9.0,3.3!"];
+  guest -> booking [color="#3e4c59"];
+  guest -> own [color="#3e4c59"];
+  guest -> services [color="#3e4c59"];
+  guest -> cleaning [color="#3e4c59"];
+  visitor -> catalogs [color="#3e4c59"];
+  visitor -> registration [color="#3e4c59"];
+  visitor -> access [color="#3e4c59"];
+  registered -> catalogs [color="#3e4c59"];
+  registered -> profile [color="#3e4c59"];
+  admin -> requests [color="#3e4c59"];
+  admin -> clients [color="#3e4c59"];
+  admin -> content [color="#3e4c59"];
+  admin -> operations [color="#3e4c59"];
+  guest -> registered [dir=forward, arrowhead=empty];
+  admin -> registered [dir=forward, arrowhead=empty];
+  browser -> nuxt [dir=forward, arrowhead=open, style=dashed, color="#7b8794"];
+  nuxt -> api [dir=forward, arrowhead=open, style=dashed, color="#7b8794"];
+  api -> dbms [dir=forward, arrowhead=open, style=dashed, color="#7b8794"];
+  dbms -> db [dir=forward, arrowhead=open, style=dashed, color="#7b8794"];
+  api -> resend [dir=forward, arrowhead=open, style=dashed, color="#7b8794"];
+}

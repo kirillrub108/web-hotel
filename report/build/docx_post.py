@@ -1,6 +1,7 @@
 """Пост-обработка распакованного документа после insert_into_doc: поле оглавления и settings.xml."""
 from pathlib import Path
 
+import docx
 from lxml import etree
 
 from title import q
@@ -66,6 +67,36 @@ def disable_autonumbering(unpacked: Path, style_ids: set[str]) -> None:
         if num is not None:
             ppr.remove(num)
     tree.write(str(path), xml_declaration=True, encoding="UTF-8", standalone=True)
+
+
+def fix_figure_captions(path: Path, style_id: str, captions: list[tuple[int | str, str]]) -> None:
+    """Закрепляет явные номера после нормализатора, который иначе перезапускает автонумерацию."""
+    document = docx.Document(str(path))
+    paragraphs = [p for p in document.element.body.iter(q("p"))
+                  if (p.find(f"{q('pPr')}/{q('pStyle')}") is not None
+                      and p.find(f"{q('pPr')}/{q('pStyle')}").get(q("val")) == style_id)]
+    assert len(paragraphs) == len(captions), (len(paragraphs), len(captions))
+    for paragraph, (number, title) in zip(paragraphs, captions):
+        ppr = paragraph.find(q("pPr"))
+        old_num = ppr.find(q("numPr"))
+        if old_num is not None:
+            ppr.remove(old_num)
+        num_pr = etree.Element(q("numPr"))
+        etree.SubElement(num_pr, q("ilvl")).set(q("val"), "0")
+        etree.SubElement(num_pr, q("numId")).set(q("val"), "0")
+        before_num = {"pStyle", "keepNext", "keepLines", "pageBreakBefore", "framePr", "widowControl"}
+        insert_at = 0
+        for child in ppr:
+            if etree.QName(child).localname not in before_num:
+                break
+            insert_at += 1
+        ppr.insert(insert_at, num_pr)
+        for child in list(paragraph):
+            if child is not ppr:
+                paragraph.remove(child)
+        run = etree.SubElement(paragraph, q("r"))
+        etree.SubElement(run, q("t")).text = f"Рисунок {number}. {title}"
+    document.save(str(path))
 
 
 def enable_update_fields(unpacked: Path) -> None:

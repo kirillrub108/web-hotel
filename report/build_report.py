@@ -35,7 +35,7 @@ from build_blocks import _ppr, _run  # noqa: E402
 from content import analogs, back, front, interface, part1, part2  # noqa: E402
 from content.data_model import ENTITIES, ORDER  # noqa: E402
 from content.references import SOURCES  # noqa: E402
-from docx_post import disable_autonumbering, enable_update_fields, fix_toc  # noqa: E402
+from docx_post import disable_autonumbering, enable_update_fields, fix_figure_captions, fix_toc  # noqa: E402
 from schema import parse_models  # noqa: E402
 from title import transfer_title  # noqa: E402
 
@@ -127,10 +127,17 @@ def number(items: list) -> dict:
     """Номера по порядку появления; заодно проверка, что ссылка в тексте стоит до рисунка/таблицы."""
     nums = {"fig": {}, "tab": {}, "ref": {}}
     mentioned: set[tuple[str, str]] = set()
+    next_fig = 1
     for item in items:
         if item[0] in FIG_ITEMS:
             assert ("fig", item[1]) in mentioned, f"рисунок {item[1]} не упомянут в тексте до него"
-            nums["fig"][item[1]] = len(nums["fig"]) + 1
+            opts = item[4] if len(item) > 4 else {}
+            if "label" in opts:
+                nums["fig"][item[1]] = opts["label"]
+            else:
+                next_fig = opts.get("number", next_fig)
+                nums["fig"][item[1]] = next_fig
+                next_fig += 1
         elif item[0] in TABLE_ITEMS:
             assert ("tab", item[1]) in mentioned, f"таблица {item[1]} не упомянута в тексте до неё"
             nums["tab"][item[1]] = len(nums["tab"]) + 1
@@ -211,7 +218,7 @@ def render(item, b: ExtBlockFactory, nums: dict) -> str:
         opts = item[4] if len(item) > 4 else {}
         img = b.figure_image(ASSETS / item[2], width_cm=opts.get("width", 16.5), crop_ratio=opts.get("crop"),
                              max_height_cm=opts.get("max_h", 21.5))
-        return img + b.figure_caption(item[3])
+        return img + b.figure_caption(item[3], number=nums["fig"][item[1]])
     if kind == "fig_placeholder":
         return b.figure_placeholder(item[2], height_cm=8, width_cm=16) + b.figure_caption(item[3])
     if kind == "table":
@@ -321,6 +328,8 @@ def main() -> None:
     insert_into_doc.pack_and_validate(unpacked, packed, validate=False)
     subprocess.run([sys.executable, str(SKILL / "sto2026_normalize.py"), str(packed), str(normalized)],
                    check=True, env=env)
+    captions = [(nums["fig"][it[1]], it[3]) for it in items if it[0] in FIG_ITEMS]
+    fix_figure_captions(normalized, style_map["figure_caption"], captions)
 
     result = OUT_ON_LOCK if any(REPORT.glob("~$*")) else OUT
     if result == OUT and OUT.exists() and not BACKUP.exists():

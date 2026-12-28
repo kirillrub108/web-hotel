@@ -18,7 +18,7 @@ rectangle "Web-приложение Kivana — роль «Посетитель»
   interface "Страница «Номера»,\nфильтры каталога" as I_rooms
   usecase "Просмотр карточки\nномера" as room
   interface "Страница\n«Номер»" as I_room
-  usecase "Просмотр цены за ночь\nи условий бронирования" as price
+  usecase "Расчёт стоимости\nпроживания" as price
   interface "Блок «Стоимость\nпроживания»" as I_price
   usecase "Просмотр каталога\nдополнительных услуг" as services
   interface "Страница\n«Услуги»" as I_services
