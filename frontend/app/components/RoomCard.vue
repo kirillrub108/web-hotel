@@ -3,6 +3,13 @@ import type { Room } from '~/types'
 
 const props = defineProps<{ room: Room }>()
 const capacityLabel = computed(() => props.room.capacity === 1 ? '1 гость' : `до ${props.room.capacity} гостей`)
+const roomCountLabel = computed(() => {
+  const count = props.room.room_count
+  const lastTwo = count % 100
+  const last = count % 10
+  const word = lastTwo >= 11 && lastTwo <= 14 ? 'комнат' : last === 1 ? 'комната' : last >= 2 && last <= 4 ? 'комнаты' : 'комнат'
+  return `${count} ${word}`
+})
 const roomImage = computed(() => props.room.image.replace(/\.svg$/, '.avif'))
 </script>
 
@@ -22,6 +29,7 @@ const roomImage = computed(() => props.room.image.replace(/\.svg$/, '.avif'))
       <div class="room__meta">
         <span><AppIcon name="users" :size="17" />{{ capacityLabel }}</span>
         <span><AppIcon name="area" :size="17" />{{ room.area }} м²</span>
+        <span><AppIcon name="rooms" :size="17" />{{ roomCountLabel }}</span>
       </div>
       <p class="room__description">{{ room.description }}</p>
 

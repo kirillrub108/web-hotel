@@ -1,4 +1,4 @@
-digraph 05a_uc_visitor {
+digraph "05a_uc_visitor" {
   graph [layout=neato, bgcolor="white", splines=line, fontname="Arial", pad=0.12, outputorder=edgesfirst];
   node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=19, penwidth=1.1];
   edge [color="#4A4A4A", penwidth=0.9, dir=none];

@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app import hotel_time
 from app.models import Booking, BookingStatus, Room, User
 
-VALID = {"price_per_night": 5000, "description": "Обновлённое описание номера", "is_available": True}
+VALID = {"price_per_night": 5000, "room_count": 2, "description": "Обновлённое описание номера", "is_available": True}
 
 
 def standart(db: Session) -> Room:
@@ -27,8 +27,11 @@ def test_admin_updates_room(db: Session, admin_client: TestClient) -> None:
     response = admin_client.patch(f"/api/admin/rooms/{room.id}", json={**VALID, "is_available": False})
     assert response.status_code == 200
     assert response.json()["price_per_night"] == 5000
+    assert response.json()["room_count"] == 2
     db.refresh(room)
-    assert (room.price_per_night, room.description, room.is_available) == (5000, VALID["description"], False)
+    assert (room.price_per_night, room.room_count, room.description, room.is_available) == (
+        5000, 2, VALID["description"], False
+    )
 
 
 @pytest.mark.parametrize(
@@ -36,6 +39,9 @@ def test_admin_updates_room(db: Session, admin_client: TestClient) -> None:
     [
         ({"price_per_night": 0}, "Цена за ночь"),
         ({"price_per_night": -100}, "Цена за ночь"),
+        ({"room_count": 0}, "Количество комнат"),
+        ({"room_count": -1}, "Количество комнат"),
+        ({"room_count": 21}, "Количество комнат"),
         ({"description": ""}, "Описание не может быть пустым"),
         ({"description": "   "}, "Описание не может быть пустым"),
         ({"description": "я" * 2001}, "не длиннее 2000"),
@@ -49,6 +55,16 @@ def test_invalid_room_is_rejected(db: Session, admin_client: TestClient, change:
     assert message in response.json()["detail"][0]["msg"]
     db.refresh(room)
     assert room.price_per_night == 4500
+    assert room.room_count == 1
+
+
+def test_room_count_is_required(db: Session, admin_client: TestClient) -> None:
+    room = standart(db)
+    payload = {key: value for key, value in VALID.items() if key != "room_count"}
+    response = admin_client.patch(f"/api/admin/rooms/{room.id}", json=payload)
+    assert response.status_code == 422
+    db.refresh(room)
+    assert room.room_count == 1
 
 
 def test_unknown_room_is_404(admin_client: TestClient) -> None:

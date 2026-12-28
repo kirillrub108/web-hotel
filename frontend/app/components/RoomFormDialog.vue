@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Room, RoomForm } from '~/types'
 
-// Изменение номера: цена, описание и доступность для новых броней.
+// Изменение номера: цена, число комнат, описание и доступность для новых броней.
 const props = defineProps<{ room: Room }>()
 const emit = defineEmits<{ close: [], done: [], unauthorized: [] }>()
 
@@ -9,6 +9,7 @@ const { room } = props
 
 const form = reactive<RoomForm>({
   price_per_night: room.price_per_night,
+  room_count: room.room_count,
   description: room.description,
   is_available: room.is_available,
 })
@@ -54,6 +55,12 @@ async function submit(): Promise<void> {
         <label for="room-price">Цена за ночь, ₽</label>
         <input id="room-price" v-model.number="form.price_per_night" type="number" inputmode="numeric" min="1">
         <span v-if="errors.price_per_night" class="field__error">{{ errors.price_per_night }}</span>
+      </div>
+
+      <div class="field">
+        <label for="room-count">Количество комнат</label>
+        <input id="room-count" v-model.number="form.room_count" type="number" inputmode="numeric" min="1" max="20">
+        <span v-if="errors.room_count" class="field__error">{{ errors.room_count }}</span>
       </div>
 
       <div class="field">

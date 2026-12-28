@@ -181,7 +181,7 @@ backend/
 | Метод | Путь | Успех | Ошибки |
 |---|---|---|---|
 | GET | `/api/admin/rooms` | 200 | — |
-| PATCH | `/api/admin/rooms/{id}` | 200: цена, описание, `is_available` | 404, 422 |
+| PATCH | `/api/admin/rooms/{id}` | 200: цена, `room_count`, описание, `is_available` | 404, 422 |
 | GET | `/api/admin/services` | 200 с числом заказов | — |
 | POST | `/api/admin/services` | 201 | 409 (slug занят), 422 |
 | PATCH | `/api/admin/services/{id}` | 200 | 404, 409, 422 |
@@ -211,6 +211,7 @@ backend/
 | | `consent` | только `true` |
 | | `password` | политика паролей, проверяется в роутере |
 | `ProfileUpdate` | `phone` | как выше; пустой — `null` |
+| `RoomIn` | `room_count` | целое от 1 до 20 |
 | `ServiceOrderIn` | `quantity` | 1–20 |
 | | `scheduled_at` | время без пояса считается временем отеля (так его шлёт `datetime-local`) |
 | | `comment` | до 500 |

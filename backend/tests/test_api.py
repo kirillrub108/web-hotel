@@ -22,6 +22,7 @@ def test_list_rooms(client: TestClient) -> None:
     response = client.get("/api/rooms")
     assert response.status_code == 200
     assert len(response.json()) == len(ROOMS)
+    assert [room["room_count"] for room in response.json()] == [room["room_count"] for room in ROOMS]
 
 
 def test_filter_rooms_by_max_price(client: TestClient) -> None:
@@ -41,6 +42,7 @@ def test_get_room_by_slug(client: TestClient) -> None:
     response = client.get("/api/rooms/lyuks")
     assert response.status_code == 200
     assert response.json()["slug"] == "lyuks"
+    assert response.json()["room_count"] == 2
 
 
 def test_get_room_unknown_slug_returns_404(client: TestClient) -> None:

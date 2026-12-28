@@ -33,7 +33,7 @@ useHead({
       <AdminNav />
       <h1>Номера</h1>
       <p class="muted lead">
-        Здесь меняются цена, описание и доступность номера. Если снять номер с продажи, новые брони на него
+        Здесь меняются цена, количество комнат, описание и доступность номера. Если снять номер с продажи, новые брони на него
         оформить нельзя, а уже оформленные заявки и подтверждённые брони не меняются. Цена в оформленных бронях
         тоже остаётся прежней. Фотографии номеров загрузить нельзя.
       </p>
@@ -48,6 +48,7 @@ useHead({
             <tr>
               <th>Номер</th>
               <th>Гостей</th>
+              <th>Комнат</th>
               <th>Цена за ночь</th>
               <th>Описание</th>
               <th>Состояние</th>
@@ -61,6 +62,7 @@ useHead({
                 <span class="muted">{{ room.slug }}</span>
               </td>
               <td data-label="Гостей">{{ room.capacity }}</td>
+              <td data-label="Комнат">{{ room.room_count }}</td>
               <td data-label="Цена за ночь" class="nowrap">{{ formatRubles(room.price_per_night) }}</td>
               <td data-label="Описание" class="description">{{ room.description }}</td>
               <td data-label="Состояние">{{ room.is_available ? 'Доступен' : 'Снят с продажи' }}</td>

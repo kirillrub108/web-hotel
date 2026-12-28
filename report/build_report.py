@@ -3,7 +3,7 @@
 
 копия «Шаблона КР» → analyze_template.py → перенос и заполнение титула из шаблона курсовой →
 диаграммы → контент (BlockFactory + blocks_ext) → insert_into_doc (replace) → починка TOC →
-упаковка → проверки (build/verify.py). Скриншоты снимаются отдельно: build/capture.py.
+упаковка → нормализация СТО 2026 → проверки (build/verify.py). Скриншоты снимаются отдельно: build/capture.py.
 """
 import argparse
 import ast
@@ -19,10 +19,14 @@ REPORT = Path(__file__).resolve().parent
 ROOT = REPORT.parent
 BUILD = REPORT / "build"
 ASSETS = REPORT / "assets"
-SKILL = ROOT / "unik-report" / "scripts"
+LOCAL_SKILL = ROOT / "unik-report" / "scripts"
+SKILL = (Path(os.environ["UNIK_REPORT_SCRIPTS"]) if os.environ.get("UNIK_REPORT_SCRIPTS")
+         else LOCAL_SKILL if LOCAL_SKILL.exists() else Path.home() / ".kimi-code" / "skills" / "unik-report" / "scripts")
 TEMPLATE_KR = ROOT / "docs" / "templates" / "Шаблон КР.docx"
 TEMPLATE_KURS = ROOT / "docs" / "templates" / "Шаблон Курсовой работы (НЕ ПО СТО).docx"
-OUT = REPORT / "Курсовая_работа.docx"
+OUT = REPORT / "Курсовая_работа_Рубец_СТО_САФУ.docx"
+OUT_ON_LOCK = REPORT / "Курсовая_работа_Рубец_СТО_САФУ_new.docx"
+BACKUP = BUILD / "backup_Kursovaya_before_room_count.docx"
 sys.path[:0] = [str(BUILD), str(SKILL), str(REPORT)]
 
 import insert_into_doc  # noqa: E402
@@ -183,10 +187,10 @@ def render(item, b: ExtBlockFactory, nums: dict) -> str:
         caption, headers, rows = item[2], item[3], item[4]
         return b.data_table(caption, headers, [[resolve(c, nums) for c in r] for r in rows])
     if kind == "rooms_table":
-        rows = [[r["name"], str(r["capacity"]), str(r["area"]), f'{r["price_per_night"]:,}'.replace(",", " "),
-                 ", ".join(r["amenities"])] for r in seed_rooms()]
-        return b.data_table(item[2], ["Категория", "Вмести\u00adмость, чел.", "Площадь, м²", "Цена за ночь, руб.",
-                                      "Удобства"], rows)
+        rows = [[r["name"], str(r["capacity"]), str(r["area"]), str(r["room_count"]),
+                 f'{r["price_per_night"]:,}'.replace(",", " "), ", ".join(r["amenities"])] for r in seed_rooms()]
+        return b.data_table(item[2], ["Категория", "Вмести\u00adмость, чел.", "Площадь, м²", "Комнат",
+                                      "Цена за ночь, руб.", "Удобства"], rows)
     if kind == "entities_table":
         return b.data_table(item[2], ["Наимено\u00adвание сущности", "Описание сущности", "Наимено\u00adвание атрибута",
                                       "Уникаль\u00adность атрибута", "Обязатель\u00adность атрибута"],
@@ -272,18 +276,33 @@ def main() -> None:
     (BUILD / "content.xml").write_text(xml, encoding="utf-8")
     (BUILD / "numbers.json").write_text(json.dumps(nums, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    # 5. Вставка скриптом скилла, починка оглавления, упаковка.
+    # 5. Вставка скриптом скилла, починка оглавления, упаковка и нормализация СТО 2026.
     insert_into_doc.insert_content(unpacked, xml, mode="replace")
     b.flush()
     fix_toc(unpacked, {style_map["toc_1"], style_map["toc_2"], style_map["toc_3"]})
     enable_update_fields(unpacked)
-    insert_into_doc.pack_and_validate(unpacked, OUT, validate=False)
+    packed = BUILD / "packed.docx"
+    normalized = BUILD / "normalized.docx"
+    insert_into_doc.pack_and_validate(unpacked, packed, validate=False)
+    subprocess.run([sys.executable, str(SKILL / "sto2026_normalize.py"), str(packed), str(normalized)],
+                   check=True, env=env)
 
-    # 6. Проверки; схемная проверка OOXML — validate.py docx-скилла, если путь к нему задан.
+    result = OUT_ON_LOCK if any(REPORT.glob("~$*")) else OUT
+    if result == OUT and OUT.exists() and not BACKUP.exists():
+        shutil.copy2(OUT, BACKUP)
+    try:
+        os.replace(normalized, result)
+    except PermissionError:
+        result = OUT_ON_LOCK
+        os.replace(normalized, result)
+    if result == OUT_ON_LOCK:
+        print(f"Документ открыт в Word. Результат сохранён в {result}; для финальной замены закройте Word.")
+
+    # 6. Проверки; схемная проверка OOXML — validate_docx.py скилла, если путь к нему задан.
     import verify
-    verify.run(OUT, nums, items)
+    verify.run(result, nums, items)
     if os.environ.get("DOCX_VALIDATOR"):
-        subprocess.run([sys.executable, os.environ["DOCX_VALIDATOR"], str(OUT)], check=True, env=env)
+        subprocess.run([sys.executable, os.environ["DOCX_VALIDATOR"], str(result)], check=True, env=env)
 
 
 if __name__ == "__main__":

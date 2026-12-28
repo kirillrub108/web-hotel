@@ -18,6 +18,7 @@ export interface Room {
   price_per_night: number
   capacity: number
   area: number
+  room_count: number
   amenities: string[]
   image: string
   is_available: boolean
@@ -26,6 +27,7 @@ export interface Room {
 // Тело изменения номера админом: PATCH принимает все поля сразу.
 export interface RoomForm {
   price_per_night: number
+  room_count: number
   description: string
   is_available: boolean
 }

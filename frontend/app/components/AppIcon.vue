@@ -1,6 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-  name: 'leaf' | 'arrow-right' | 'arrow-up-right' | 'users' | 'area' | 'check' | 'phone' | 'mail' | 'pin' | 'clock' | 'calendar' | 'coffee' | 'sparkles' | 'car' | 'wellness' | 'shield' | 'menu' | 'close' | 'chevron-down' | 'wifi' | 'heart'
+  name: 'leaf' | 'arrow-right' | 'arrow-up-right' | 'users' | 'area' | 'check' | 'phone' | 'mail' | 'pin' | 'clock' | 'calendar' | 'coffee' | 'sparkles' | 'car' | 'wellness' | 'shield' | 'menu' | 'close' | 'chevron-down' | 'wifi' | 'heart' | 'rooms'
   size?: number
 }>()
 </script>
@@ -87,6 +87,10 @@ defineProps<{
     </template>
     <template v-else-if="name === 'heart'">
       <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+    </template>
+    <template v-else-if="name === 'rooms'">
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M12 3v18M3 12h9M15 12h.01" />
     </template>
   </svg>
 </template>

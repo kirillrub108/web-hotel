@@ -67,17 +67,19 @@ class RoomOut(BaseModel):
     price_per_night: int
     capacity: int
     area: int
+    room_count: int
     amenities: list[str]
     image: str
     is_available: bool
 
 
 class RoomIn(BaseModel):
-    """Изменение номера администратором: цена, описание и доступность для новых броней. Приходят все три поля."""
+    """Изменение номера администратором: цена, число комнат, описание и доступность. Приходят все четыре поля."""
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
     price_per_night: int
+    room_count: int
     description: str
     is_available: bool
 
@@ -86,6 +88,13 @@ class RoomIn(BaseModel):
     def check_price(cls, value: int) -> int:
         if not 0 < value <= 1_000_000:
             raise ValueError("Цена за ночь — от 1 до 1 000 000 ₽")
+        return value
+
+    @field_validator("room_count")
+    @classmethod
+    def check_room_count(cls, value: int) -> int:
+        if not 1 <= value <= 20:
+            raise ValueError("Количество комнат — от 1 до 20")
         return value
 
     @field_validator("description")

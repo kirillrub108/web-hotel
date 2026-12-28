@@ -15,6 +15,13 @@ if (!room.value) {
 
 useHead({ title: room.value.name + ' — Kivana' })
 
+function roomCountLabel(count: number): string {
+  const lastTwo = count % 100
+  const last = count % 10
+  const word = lastTwo >= 11 && lastTwo <= 14 ? 'комнат' : last === 1 ? 'комната' : last >= 2 && last <= 4 ? 'комнаты' : 'комнат'
+  return `${count} ${word}`
+}
+
 const aside = ref<HTMLElement | null>(null)
 const isAsideVisible = ref(false)
 const isFooterVisible = ref(false)
@@ -56,6 +63,7 @@ onMounted(() => {
           <div class="meta">
             <span><AppIcon name="users" :size="19" />до {{ room.capacity }} {{ room.capacity === 1 ? 'гостя' : 'гостей' }}</span>
             <span><AppIcon name="area" :size="19" />{{ room.area }} м²</span>
+            <span><AppIcon name="rooms" :size="19" />{{ roomCountLabel(room.room_count) }}</span>
             <span><AppIcon name="wifi" :size="19" />Бесплатный Wi-Fi</span>
           </div>
 

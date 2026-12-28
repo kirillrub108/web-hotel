@@ -135,10 +135,11 @@ def test_demo_sends_no_mail(db: Session, demo: dict[str, int]) -> None:
 def test_seed_keeps_admin_edits_of_rooms(db: Session) -> None:
     room = db.scalars(select(Room).where(Room.slug == "econom")).one()
     room.price_per_night = 3300
+    room.room_count = 3
     room.is_available = False
     db.flush()
 
     seed.seed_rooms(db)
 
     db.refresh(room)
-    assert room.price_per_night == 3300 and room.is_available is False
+    assert room.price_per_night == 3300 and room.room_count == 3 and room.is_available is False

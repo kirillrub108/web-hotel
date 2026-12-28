@@ -32,6 +32,7 @@ class Room(Base):
     price_per_night: Mapped[int]
     capacity: Mapped[int]
     area: Mapped[int]
+    room_count: Mapped[int]
     amenities: Mapped[list[str]] = mapped_column(JSON)
     image: Mapped[str] = mapped_column(String(200))
     is_available: Mapped[bool] = mapped_column(default=True)

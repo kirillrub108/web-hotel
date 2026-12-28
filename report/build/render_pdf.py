@@ -11,7 +11,7 @@ import pymupdf
 import win32com.client
 
 HERE = Path(__file__).resolve().parent
-DOCX = HERE.parent / "Курсовая_работа.docx"
+DOCX = HERE.parent / "Курсовая_работа_Рубец_СТО_САФУ.docx"
 OUT = HERE / "render"
 
 

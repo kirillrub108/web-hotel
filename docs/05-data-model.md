@@ -1,6 +1,6 @@
 # 05. Модель данных
 
-Одиннадцать таблиц. Модели — в [models.py](../backend/app/models.py), схема базы — в миграциях [0001–0005](../backend/migrations/versions/). Источник истины для схемы — миграции: модели описывают колонки и связи, а ограничения, которые SQLAlchemy-моделью не выражаются (`EXCLUDE`, часть `CHECK`), живут только в миграциях. Как эти таблицы используются в динамике — в [03-runtime-flows.md](03-runtime-flows.md), какие эндпоинты их читают — в [04-backend.md](04-backend.md).
+Одиннадцать таблиц. Модели — в [models.py](../backend/app/models.py), схема базы — в миграциях [0001–0006](../backend/migrations/versions/). Источник истины для схемы — миграции: модели описывают колонки и связи, а ограничения, которые SQLAlchemy-моделью не выражаются (`EXCLUDE`, часть `CHECK`), живут только в миграциях. Как эти таблицы используются в динамике — в [03-runtime-flows.md](03-runtime-flows.md), какие эндпоинты их читают — в [04-backend.md](04-backend.md).
 
 ## Схема
 
@@ -17,6 +17,7 @@ erDiagram
     string slug UK
     int price_per_night
     int capacity
+    int room_count
     bool is_available
   }
   USERS {
@@ -126,6 +127,7 @@ erDiagram
 | `name`, `description`, `image` | varchar, text | NOT NULL | `image` — путь вида `/images/rooms/lyuks.avif` |
 | `price_per_night` | int | NOT NULL | Рубли; брони хранят снимок цены |
 | `capacity`, `area` | int | NOT NULL | Вместимость проверяет роутер, а не база |
+| `room_count` | int | NOT NULL, CHECK `rooms_room_count_check` (`room_count >= 1`) | Число жилых комнат; API дополнительно ограничивает значение диапазоном 1–20 |
 | `amenities` | JSON | NOT NULL | Массив строк |
 | `is_available` | bool | NOT NULL | Снимает номер с продажи; правится в админке |
 
@@ -288,6 +290,8 @@ EXCLUDE-ограничение запрещает две строки, для к
 
 **Массив причин — `varchar(32)[]`.** Коды причин решения (`auto_ok`, `long_stay` и др.) — короткие ключи; перечень на бронь невелик, отдельная таблица была бы лишней. Тексты по-русски хранятся в коде (`REASON_TEXTS`), а не в базе.
 
+**Число жилых комнат — `room_count`.** Отдельная целочисленная колонка заменяет неявные сведения в свободном тексте: описание и удобства не парсятся. Миграция 0006 заполняет существующие строки согласованными проектными начальными значениями: `econom`, `standart`, `studiya` — 1; `semeyny`, `lyuks` — 2; `apartamenty` — 3. База гарантирует `room_count >= 1`, API ограничивает редактирование диапазоном 1–20.
+
 **Удобства номера — JSON-массив строк.** Одна колонка вместо двух таблиц и join; по удобствам нельзя искать через индекс, но поиска по ним нет.
 
 **Изображение — путь вида `/images/rooms/lyuks.avif`.** Файлы лежат в [frontend/public/images/rooms/](../frontend/public/images/rooms/). Загрузки файлов в проекте нет.
@@ -300,7 +304,7 @@ EXCLUDE-ограничение запрещает две строки, для к
 
 ## Миграции
 
-Версии применяются по цепочке `0001 → 0002 → 0003 → 0004 → 0005` командой `alembic upgrade head` при каждом старте backend. Конфигурация — [alembic.ini](../backend/alembic.ini) и [env.py](../backend/migrations/env.py), URL берётся из `DATABASE_URL`.
+Шесть версий применяются по цепочке `0001 → 0002 → 0003 → 0004 → 0005 → 0006` командой `alembic upgrade head` при каждом старте backend. Конфигурация — [alembic.ini](../backend/alembic.ini) и [env.py](../backend/migrations/env.py), URL берётся из `DATABASE_URL`.
 
 | Версия | Файл | Что меняет |
 |---|---|---|
@@ -309,6 +313,7 @@ EXCLUDE-ограничение запрещает две строки, для к
 | 0003 | [0003_booking_lifecycle.py](../backend/migrations/versions/0003_booking_lifecycle.py) | Жизненный цикл: статусы `pending`/`confirmed`/`declined`/`cancelled`, `bookings.user_id` вместо `email`, поля решения, цены и отмены, таблица `booking_events`, `users.crm_status` |
 | 0004 | [0004_crm_promos.py](../backend/migrations/versions/0004_crm_promos.py) | `users.crm_note`, таблица `promos`, `bookings.promo_id` |
 | 0005 | [0005_services_housekeeping.py](../backend/migrations/versions/0005_services_housekeeping.py) | Таблицы `services`, `service_orders`, `housekeeping_tasks` |
+| 0006 | [0006_room_count.py](../backend/migrations/versions/0006_room_count.py) | Колонка `rooms.room_count`, заполнение существующих категорий проектными значениями 1/1/1/2/2/3 по `slug` (дефолт 1), `NOT NULL` и `rooms_room_count_check` |
 
 **Нетривиальное.**
 
@@ -333,7 +338,7 @@ EXCLUDE-ограничение запрещает две строки, для к
 | Блок | Что делает | Идемпотентность |
 |---|---|---|
 | `seed_hotel` | Одна гостиница: заезд 14:00, выезд 12:00 | Пропускается, если в `hotels` есть строка |
-| `seed_rooms` | 6 номеров: `econom` 2 900 ₽ (1 гость), `standart` 4 500 (2), `studiya` 5 600 (2), `semeyny` 6 800 (4), `lyuks` 9 900 (2), `apartamenty` 12 500 (5) | Добавляет только недостающие `slug`, существующие не трогает |
+| `seed_rooms` | 6 номеров: `econom` 2 900 ₽ (1 гость, 1 комната), `standart` 4 500 (2, 1), `studiya` 5 600 (2, 1), `semeyny` 6 800 (4, 2), `lyuks` 9 900 (2, 2), `apartamenty` 12 500 (5, 3); значения `room_count` — согласованные проектные начальные | Добавляет только недостающие `slug`, существующие не трогает |
 | `seed_services` | 14 услуг: 7 блюд и завтраков, 3 уборки, трансфер, массаж, 2 прочих; порядок строк — `sort_order` | Добавляет только недостающие `slug` |
 | `create_admin` | Администратор из `ADMIN_EMAIL` и `ADMIN_PASSWORD` с подтверждённой почтой. Пароль проверяется политикой паролей: при отказе `SystemExit`, и uvicorn не стартует | Пропускается, если пользователь с этим email есть; пароль существующего не меняется |
 | `seed_demo` (при `SEED_DEMO=true`) | Четыре демо-клиента `@demo.kivana.ru` с паролем `DEMO_PASSWORD`: `anna` (regular), `viktor` (VIP), `igor` (blocked), `maria` (regular); четыре акции `ANNA-10`, `MARIA-500`, `VIKTOR-LUX`, `KIVANA-10`; 8 броней во всех статусах, три заказа услуг и уборки | Пропускается целиком, если демо-клиенты уже есть |
