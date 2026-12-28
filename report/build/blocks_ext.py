@@ -182,7 +182,7 @@ class ExtBlockFactory(BlockFactory):
             keep_next=True,
             extra_after_pStyle='<w:numPr><w:ilvl w:val="0"/><w:numId w:val="0"/></w:numPr>',
         )
-        return f"<w:p>{manual}{_run(f'Листинг {label} — {caption}')}</w:p>" + xml[len(cap):]
+        return f"<w:p>{manual}{_run(f'Листинг {label}. {caption}')}</w:p>" + xml[len(cap):]
 
     # ----- списки ------------------------------------------------------------------------- #
 

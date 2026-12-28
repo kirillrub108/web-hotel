@@ -35,7 +35,7 @@ from build_blocks import _ppr, _run  # noqa: E402
 from content import analogs, back, front, interface, part1, part2  # noqa: E402
 from content.data_model import ENTITIES, ORDER  # noqa: E402
 from content.references import SOURCES  # noqa: E402
-from docx_post import enable_update_fields, fix_toc  # noqa: E402
+from docx_post import disable_autonumbering, enable_update_fields, fix_toc  # noqa: E402
 from schema import parse_models  # noqa: E402
 from title import transfer_title  # noqa: E402
 
@@ -69,6 +69,43 @@ def mask_secrets(text: str, suffix: str) -> str:
         # Значения по умолчанию у os.getenv("..._PASSWORD", "литерал").
         text = re.sub(rf"(getenv\(\s*\"{SECRET_KEY}\"\s*,\s*)\"[^\"]*\"", r'\1"***"', text)
     return text
+
+
+def select_code(text: str, selector: str | None) -> str:
+    if selector is None:
+        return text
+    if selector == "script":
+        match = re.search(r"<script\b[^>]*>.*?</script>", text, re.S)
+        assert match, "во Vue-файле нет блока script"
+        return match.group(0)
+    if selector.startswith("lines:"):
+        lines = text.splitlines()
+        chunks = []
+        for bounds in selector[6:].split(","):
+            start, end = (int(v) for v in bounds.split("-"))
+            assert 1 <= start <= end <= len(lines), f"некорректный диапазон {bounds}"
+            chunks.append("\n".join(lines[start - 1:end]))
+        return "\n\n".join(chunks)
+    if selector.startswith("defs:"):
+        wanted = set(selector[5:].split(","))
+        tree = ast.parse(text)
+        selected = []
+        found = set()
+        for node in tree.body:
+            name = None
+            if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+                name = node.name
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+                name = next((t.id for t in targets if isinstance(t, ast.Name)), None)
+            if name not in wanted:
+                continue
+            start = min([node.lineno] + [d.lineno for d in getattr(node, "decorator_list", [])])
+            selected.append("\n".join(text.splitlines()[start - 1:node.end_lineno]))
+            found.add(name)
+        assert found == wanted, f"не найдены определения: {sorted(wanted - found)}"
+        return "\n\n".join(selected)
+    raise ValueError(f"неизвестный способ выбора кода: {selector}")
 
 
 # --------------------------------------------------------------------------------------------- #
@@ -133,13 +170,7 @@ def _tables():
 
 
 def entities_rows() -> list[list[str]]:
-    rows = []
-    for t in _tables():
-        ent, desc, cols = ENTITIES[t.name]
-        for c in t.columns:
-            rows.append([ent, desc, cols[c.name][0], "Да" if c.pk or c.unique else "Нет",
-                         "Нет" if c.nullable else "Да"])
-    return rows
+    return [[ENTITIES[t.name][0], ENTITIES[t.name][1]] for t in _tables()]
 
 
 def fields_rows() -> list[list[str]]:
@@ -188,17 +219,19 @@ def render(item, b: ExtBlockFactory, nums: dict) -> str:
         return b.data_table(caption, headers, [[resolve(c, nums) for c in r] for r in rows])
     if kind == "rooms_table":
         rows = [[r["name"], str(r["capacity"]), str(r["area"]), str(r["room_count"]),
-                 f'{r["price_per_night"]:,}'.replace(",", " "), ", ".join(r["amenities"])] for r in seed_rooms()]
+                 f'{r["price_per_night"]:,}'.replace(",", " ")] for r in seed_rooms()]
         return b.data_table(item[2], ["Категория", "Вмести\u00adмость, чел.", "Площадь, м²", "Комнат",
-                                      "Цена за ночь, руб.", "Удобства"], rows)
+                                      "Цена за ночь, руб."], rows)
     if kind == "entities_table":
-        return b.data_table(item[2], ["Наимено\u00adвание сущности", "Описание сущности", "Наимено\u00adвание атрибута",
-                                      "Уникаль\u00adность атрибута", "Обязатель\u00adность атрибута"],
-                            entities_rows(), merge_cols=(0, 1))
+        return b.data_table(item[2], ["Наимено\u00adвание сущности", "Назначение"], entities_rows())
     if kind == "fields_table":
-        return b.data_table(item[2], ["Наимено\u00adвание таблицы", "Имя поля", "Тип данных", "Размер", "Описание",
-                                      "Уникаль\u00adность"],
-                            fields_rows(), merge_cols=(0,))
+        headers = ["Наимено\u00adвание таблицы", "Имя поля", "Тип данных", "Размер", "Описание",
+                   "Уникаль\u00adность"]
+        rows = fields_rows()
+        bounds = (0, 20, 44, 65, 89, 108, len(rows))
+        return b.table_parts(item[2], headers=headers,
+                             row_parts=[rows[a:z] for a, z in zip(bounds, bounds[1:])],
+                             col_widths_dxa=b.auto_widths(headers, rows), number=nums["tab"][item[1]])
     if kind == "references":
         order = sorted(nums["ref"], key=nums["ref"].get)
         return b.references([SOURCES[k] for k in order])
@@ -211,9 +244,10 @@ def render_appendices(b: ExtBlockFactory) -> str:
         out.append(b.structural(f"ПРИЛОЖЕНИЕ {letter}"))
         out.append(b.centered("(обязательное)"))
         out.append(b.centered(title, bold=True))
-        for i, (caption, rel) in enumerate(listings, 1):
+        for i, (caption, rel, selector) in enumerate(listings, 1):
             path = ROOT / rel
-            code = mask_secrets(path.read_text(encoding="utf-8"), path.suffix or path.name)
+            code = select_code(path.read_text(encoding="utf-8"), selector)
+            code = mask_secrets(code, path.suffix or path.name)
             out.append(b.appendix_listing(f"{letter}.{i}", caption, code.rstrip("\n")))
     return "".join(out)
 
@@ -281,6 +315,7 @@ def main() -> None:
     b.flush()
     fix_toc(unpacked, {style_map["toc_1"], style_map["toc_2"], style_map["toc_3"]})
     enable_update_fields(unpacked)
+    disable_autonumbering(unpacked, {style_map[f"heading_{i}"] for i in (1, 2, 3)} | {style_map["listing_caption"]})
     packed = BUILD / "packed.docx"
     normalized = BUILD / "normalized.docx"
     insert_into_doc.pack_and_validate(unpacked, packed, validate=False)

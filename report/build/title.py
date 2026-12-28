@@ -228,6 +228,9 @@ def put_in_cell_below(root, label: str, value: str) -> None:
 
 
 def fill(frag_root, s: dict) -> None:
+    for text in frag_root.iter(q("t")):
+        if text.text:
+            text.text = text.text.replace("подпиь", "подпись").replace("Александровна ,", "Александровна,")
     for r in frag_root.iter(q("r")):
         if text_of(r) == "НАЗВАНИЕ ВАШЕЙ ТЕМЫ":
             _set_run_text(r, s["topic"])
@@ -239,8 +242,8 @@ def fill(frag_root, s: dict) -> None:
     for r in runs[1:]:
         p.remove(r)
     put_in_cell_below(frag_root, "Выполнил обучающийся:", s["fio"])
-    set_tail(_paragraph(frag_root, lambda t: t.startswith("Курс:")), "Курс:", s["course"])
-    set_tail(_paragraph(frag_root, lambda t: t.startswith("Группа:")), "Группа:", s["group"])
+    set_tail(_paragraph(frag_root, lambda t: t.startswith("Курс:")), "Курс:", " " + s["course"])
+    set_tail(_paragraph(frag_root, lambda t: t.startswith("Группа:")), "Группа:", " " + s["group"])
     # Лист задания
     # Ячейка сразу за «студенту» шириной ~2 см: ФИО пишется в широкую строку под ней.
     put_in_row_below(frag_root, "студенту", s["fio_dative"])

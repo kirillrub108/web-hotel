@@ -56,6 +56,18 @@ def fix_toc(unpacked: Path, toc_style_ids: set[str]) -> None:
     tree.write(str(path), xml_declaration=True, encoding="UTF-8", standalone=True)
 
 
+def disable_autonumbering(unpacked: Path, style_ids: set[str]) -> None:
+    path = unpacked / "word" / "styles.xml"
+    tree = etree.parse(str(path))
+    for style_id in style_ids:
+        style = next(s for s in tree.iter(q("style")) if s.get(q("styleId")) == style_id)
+        ppr = style.find(q("pPr"))
+        num = ppr.find(q("numPr")) if ppr is not None else None
+        if num is not None:
+            ppr.remove(num)
+    tree.write(str(path), xml_declaration=True, encoding="UTF-8", standalone=True)
+
+
 def enable_update_fields(unpacked: Path) -> None:
     path = unpacked / "word" / "settings.xml"
     tree = etree.parse(str(path))

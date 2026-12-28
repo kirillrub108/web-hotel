@@ -41,9 +41,9 @@ def main() -> None:
     doc = pymupdf.open(pdf)
     marks = {}
     for i, page in enumerate(doc, 1):
-        head = [ln.strip() for ln in page.get_text().splitlines() if ln.strip() and not ln.strip().isdigit()][:2]
+        head = [ln.strip().upper() for ln in page.get_text().splitlines() if ln.strip() and not ln.strip().isdigit()][:1]
         for key in ("НОРМАТИВНЫЕ ССЫЛКИ", "ВВЕДЕНИЕ", "1 АНАЛИТИЧЕСКАЯ ЧАСТЬ", "2 ПРОЕКТНАЯ ЧАСТЬ", "ЗАКЛЮЧЕНИЕ",
-                    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", "ПРИЛОЖЕНИЕ А", "Сведения о самостоятельности"):
+                    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ", "ПРИЛОЖЕНИЕ А", "СВЕДЕНИЯ О САМОСТОЯТЕЛЬНОСТИ"):
             if any(ln.startswith(key) for ln in head) and key not in marks:
                 marks[key] = i
     print(f"страниц: {len(doc)}; начала разделов: {marks}")

@@ -4,33 +4,17 @@ TOPIC = "Разработка web-приложения гостиницы"
 
 CONCLUSION = [
     ("structural", "Заключение"),
-    ("p", f"В результате выполнения курсовой работы по теме «{TOPIC}» был произведен анализ предметной "
-          "области, включающий в себя анализ деятельности гостиницы Kivana и ее сотрудников. Приведен обзор и "
-          "анализ аналогов web-приложения, обзор инструментальных средств, используемых при проектировании и "
-          "разработке web-приложений."),
-    ("p", "На основе проведенного анализа:"),
+    ("p", f"В ходе курсовой работы по теме «{TOPIC}» проанализированы предметная область, аналоги и "
+          "инструментальные средства. Получены следующие результаты:"),
     ("nlist", [
-        "Разработана модель организационной структуры гостиницы Kivana в нотации ARIS Org chart;",
-        "Спроектирована логическая модель данных в соответствии с нотацией IE: одиннадцать сущностей;",
-        "Разработана физическая база данных в СУБД PostgreSQL 16 с ограничениями целостности, исключающими "
-        "двойное бронирование;",
-        "Разработан проект web-приложения: диаграммы размещения, вариантов использования и деятельности;",
-        "Разработан интерфейс web-приложения для неавторизованного пользователя, гостя и администратора.",
-    ]),
-    ("p", "В результате разработано web-приложение, позволяющее:"),
-    ("nlist", [
-        "просматривать сведения о гостинице, каталог номеров и услуг, рассчитывать стоимость проживания на "
-        "выбранные даты;",
-        "регистрироваться с подтверждением электронной почты, входить в систему и восстанавливать пароль;",
-        "бронировать номера с применением промокодов и автоматическим решением по заявке на основе правил;",
-        "просматривать брони и историю их статусов, отменять брони, заказывать дополнительные услуги и "
-        "выбирать время уборки в личном кабинете;",
-        "обрабатывать заявки на бронирование администратору: подтверждать, отклонять и отменять брони с "
-        "указанием причины;",
-        "вести клиентскую базу с CRM-статусами, акции и промокоды, редактировать цены, описания и доступность "
-        "номеров, управлять каталогом услуг;",
-        "обрабатывать заказы услуг и вести график уборки номеров;",
-        "уведомлять гостей по электронной почте об изменении статуса брони.",
+        "Построена организационная модель гостиницы и определены функции посетителя, гостя и администратора;",
+        "Спроектированы логическая и физическая модели из одиннадцати сущностей, включая ограничения целостности "
+        "и защиту от двойного бронирования;",
+        "Разработаны диаграммы размещения, вариантов использования и деятельности для ключевых сценариев;",
+        "Реализованы регистрация, бронирование с расчётом цены и промокодами, история решений, заказ услуг и "
+        "выбор уборки;",
+        "Созданы интерфейсы администратора для обработки заявок, клиентов, номеров, акций, услуг, заказов и "
+        "графика уборки.",
     ]),
     ("p", "Поставленные задачи выполнены, цель курсовой работы достигнута."),
 ]
@@ -40,42 +24,47 @@ REFERENCES = [
     ("references",),
 ]
 
-# (буква, название, [(подпись, путь от корня репозитория), ...])
+# (буква, название, [(подпись, путь от корня репозитория, способ выбора фрагмента), ...])
 APPENDICES = [
-    ("А", "Файлы конфигурации web-приложения", [
-        ("Содержимое файла docker-compose.yml", "docker-compose.yml"),
-        ("Содержимое файла .env.example", ".env.example"),
-        ("Содержимое файла frontend/nuxt.config.ts", "frontend/nuxt.config.ts"),
-        ("Содержимое файла backend/app/database.py", "backend/app/database.py"),
+    ("А", "Конфигурация и развёртывание web-приложения", [
+        ("Сервисы и порядок запуска в docker-compose.yml", "docker-compose.yml", None),
+        ("Проксирование API в frontend/nuxt.config.ts", "frontend/nuxt.config.ts", None),
     ]),
-    ("Б", "Маршрутизация web-приложения", [
-        ("Содержимое файла backend/app/main.py", "backend/app/main.py"),
-        ("Содержимое файла backend/app/sessions.py", "backend/app/sessions.py"),
-        ("Содержимое файла frontend/app/middleware/auth.global.ts", "frontend/app/middleware/auth.global.ts"),
+    ("Б", "Маршрутизация и проверка доступа", [
+        ("Регистрация маршрутов в backend/app/main.py", "backend/app/main.py", None),
+        ("Проверка пользователя и роли в backend/app/sessions.py", "backend/app/sessions.py",
+         "defs:get_current_user,require_user,require_verified_user,require_admin"),
+        ("Защита страниц в frontend/app/middleware/auth.global.ts",
+         "frontend/app/middleware/auth.global.ts", None),
     ]),
-    ("В", "Контроллеры (обработчики запросов) серверной части", [
-        (f"Содержимое файла backend/app/routers/{name}.py", f"backend/app/routers/{name}.py")
-        for name in ("hotel", "rooms", "services", "bookings", "auth", "account",
-                     "admin", "admin_crm", "admin_rooms", "admin_services")
+    ("В", "Ключевые обработчики серверной части", [
+        ("Создание брони и переходы статусов в backend/app/booking_lifecycle.py",
+         "backend/app/booking_lifecycle.py", "defs:change_status,submit_booking"),
+        ("Решения администратора в backend/app/routers/admin.py", "backend/app/routers/admin.py",
+         "defs:admin_transition,confirm_booking,decline_booking,cancel_booking"),
+        ("Редактирование номера в backend/app/routers/admin_rooms.py", "backend/app/routers/admin_rooms.py",
+         "defs:update_room"),
     ]),
-    ("Г", "Модели данных", [
-        ("Содержимое файла backend/app/models.py", "backend/app/models.py"),
-        ("Содержимое файла backend/app/schemas.py", "backend/app/schemas.py"),
+    ("Г", "Модели, правила и ограничения данных", [
+        ("Модели номера, брони, событий и уборки в backend/app/models.py", "backend/app/models.py",
+         "defs:Room,BookingStatus,Actor,Booking,BookingEvent,HousekeepingKind,HousekeepingSlot,HousekeepingStatus,HousekeepingTask"),
+        ("Причины, цена и автоматическое решение в backend/app/booking_rules.py", "backend/app/booking_rules.py",
+         "defs:AUTO_CONFIRM_MAX_NIGHTS,AUTO_CONFIRM_MAX_TOTAL,AUTO_CONFIRM_MAX_LEAD_DAYS,Reason,REASON_TEXTS,reason_texts,Price,calculate_price,decide"),
+        ("Валидация и видимость причин в backend/app/schemas.py", "backend/app/schemas.py",
+         "defs:RoomIn,ReasonsOut,GuestBookingOut,AdminBookingOut,AdminBookingEventOut"),
+        ("Ограничение двойного бронирования в миграции 0001", "backend/migrations/versions/0001_initial.py",
+         "lines:64-70"),
+        ("Ограничения уборки в миграции 0005", "backend/migrations/versions/0005_services_housekeeping.py",
+         "lines:53-70"),
+        ("Добавление числа комнат в миграции 0006", "backend/migrations/versions/0006_room_count.py",
+         "defs:upgrade"),
     ]),
-    ("Д", "Код основных страниц web-приложения", [
-        ("Код страницы «Главная» (frontend/app/pages/index.vue)", "frontend/app/pages/index.vue"),
-        ("Код страницы «Номера» (frontend/app/pages/rooms/index.vue)", "frontend/app/pages/rooms/index.vue"),
-        ("Код страницы номера (frontend/app/pages/rooms/[slug].vue)", "frontend/app/pages/rooms/[slug].vue"),
-        ("Код формы бронирования (frontend/app/components/BookingForm.vue)",
-         "frontend/app/components/BookingForm.vue"),
-        ("Код страницы «Вход» (frontend/app/pages/login.vue)", "frontend/app/pages/login.vue"),
-        ("Код страницы «Регистрация» (frontend/app/pages/register.vue)", "frontend/app/pages/register.vue"),
-        ("Код страницы «Мои брони» (frontend/app/pages/account/bookings/index.vue)",
-         "frontend/app/pages/account/bookings/index.vue"),
-        ("Код страницы брони (frontend/app/pages/account/bookings/[id].vue)",
-         "frontend/app/pages/account/bookings/[id].vue"),
-        ("Код страницы «Заявки» администратора (frontend/app/pages/admin/index.vue)",
-         "frontend/app/pages/admin/index.vue"),
+    ("Д", "Ключевые фрагменты клиентской части", [
+        ("Котировка и отправка заявки в BookingForm.vue", "frontend/app/components/BookingForm.vue",
+         "lines:46-130"),
+        ("Фильтры каталога в frontend/app/pages/rooms/index.vue", "frontend/app/pages/rooms/index.vue", "script"),
+        ("Загрузка и обработка заявок в frontend/app/pages/admin/index.vue",
+         "frontend/app/pages/admin/index.vue", "script"),
     ]),
 ]
 

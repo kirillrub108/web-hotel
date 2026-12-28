@@ -15,8 +15,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 
-TITLE_MUST = ["Рубец Кирилл Сергеевич", "Рубцу Кириллу Сергеевичу", "521428", "Разработка web-приложения гостиницы"]
-FORBIDDEN = ["521328", "НАЗВАНИЕ ВАШЕЙ ТЕМЫ", "КОНТРОЛЬНАЯ РАБОТА", "Здесь должно быть", "ЗДЕСЬ ДОЛЖНО БЫТЬ",
+TITLE_MUST = ["Рубец Кирилл Сергеевич", "Рубцу Кириллу Сергеевичу", "Курс: 3", "Группа: 521428",
+              "Разработка web-приложения гостиницы"]
+FORBIDDEN = ["521328", "подпиь", "НАЗВАНИЕ ВАШЕЙ ТЕМЫ", "КОНТРОЛЬНАЯ РАБОТА", "Здесь должно быть", "ЗДЕСЬ ДОЛЖНО БЫТЬ",
              "НАЗВАНИЕ ОРГАНИЗАЦИИ", "НАЗВАНИЕ СРЕДСТВА", "ТЕМА КУРСОВОЙ РАБОТЫ", "Аналог 1", "Аналог 2",
              "Название аналога", "И т.д.", "……", "…..", "Вариант использования 1", "мастер-класс", "Мастер-класс",
              "мастерск", "Strapi", "Тярина", "Django", "settings.py", "views.py", "urls.py", "Замечание!!!",
@@ -114,6 +115,24 @@ def run(path: Path, nums: dict, items: list) -> None:
     problems += [f"на титуле нет «{s}»" for s in TITLE_MUST if s not in title]
 
     smap = json.loads((HERE / "style_map.json").read_text(encoding="utf-8"))
+    with zipfile.ZipFile(path) as z:
+        styles = {s.get(q("styleId")): s for s in etree.fromstring(z.read("word/styles.xml")).iter(q("style"))}
+    for level in (1, 2, 3):
+        sid = smap[f"heading_{level}"]
+        if styles[sid].find(f"{q('pPr')}/{q('numPr')}") is not None:
+            problems.append(f"у heading_{level} осталась автонумерация поверх ручных номеров")
+        for s, _, t in paras:
+            if s != sid:
+                continue
+            m = re.match(r"^(\d+(?:\.\d+)*)\s+\S", t)
+            if not m or len(m.group(1).split(".")) != level:
+                problems.append(f"некорректный номер заголовка уровня {level}: {t}")
+            elif re.match(r"^(\d+(?:\.\d+)*)\s+\1(?:\s|$)", t):
+                problems.append(f"двойной номер заголовка: {t}")
+    listing_caps = [t for s, _, t in paras if s == smap["listing_caption"]]
+    for text in listing_caps:
+        if not re.match(r"^Листинг [А-ЯЁ]\.\d+\. \S", text):
+            problems.append(f"некорректная подпись листинга приложения: {text}")
     problems += [f"остался маркер шаблона/старой работы «{s}»" for s in FORBIDDEN if s in full]
     problems += [f"остался маркер {rx}" for rx in FORBIDDEN_CASE if re.search(rx, full)]
     prose = "\n".join(t for s, _, t in paras if s != smap["listing_body"])
