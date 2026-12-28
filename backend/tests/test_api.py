@@ -32,6 +32,17 @@ def test_filter_rooms_by_max_price(client: TestClient) -> None:
     assert all(price <= 5000 for price in prices)
 
 
+def test_filter_rooms_by_room_count(client: TestClient) -> None:
+    response = client.get("/api/rooms", params={"room_count": 2})
+    assert response.status_code == 200
+    assert [room["slug"] for room in response.json()] == ["semeyny", "lyuks"]
+
+
+@pytest.mark.parametrize("room_count", [0, 21])
+def test_filter_rooms_rejects_invalid_room_count(client: TestClient, room_count: int) -> None:
+    assert client.get("/api/rooms", params={"room_count": room_count}).status_code == 422
+
+
 def test_filter_rooms_returns_empty_list(client: TestClient) -> None:
     response = client.get("/api/rooms", params={"max_price": 1})
     assert response.status_code == 200

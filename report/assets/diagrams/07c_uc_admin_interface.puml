@@ -24,7 +24,7 @@ rectangle "Web-приложение Kivana — роль «Администрат
   interface "Страницы «Клиенты»\nи «Клиент»" as I_clients
   usecase "Управление акциями\nи промокодами" as promos
   interface "Страница «Акции»\nи форма акции" as I_promos
-  usecase "Управление номерами:\nцена, описание, доступность" as rooms
+  usecase "Управление номерами:\nцена, число комнат,\nописание, доступность" as rooms
   interface "Страница «Номера»\nи форма номера" as I_rooms
   usecase "Управление каталогом\nуслуг" as services
   interface "Страница «Услуги»\nи форма услуги" as I_services

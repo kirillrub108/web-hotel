@@ -91,7 +91,7 @@ backend/
 |---|---|---|---|---|
 | GET | `/api/health` | [main.py](../backend/app/main.py) | 200 | — |
 | GET | `/api/hotel` | [hotel.py](../backend/app/routers/hotel.py) | 200 | 404, если база пуста |
-| GET | `/api/rooms` | [rooms.py](../backend/app/routers/rooms.py) | 200, фильтры `capacity`, `max_price`; возможен пустой список | 422 |
+| GET | `/api/rooms` | [rooms.py](../backend/app/routers/rooms.py) | 200, фильтры `capacity`, `room_count` (точное значение 1–20), `max_price`; возможен пустой список | 422 |
 | GET | `/api/rooms/{slug}` | rooms.py | 200 | 404 |
 | GET | `/api/rooms/{slug}/quote` | rooms.py | 200: свободен ли номер, цена, скидка | 400 (промокод не подошёл), 404, 422 |
 | GET | `/api/services` | [services.py](../backend/app/routers/services.py) | 200, только активные услуги | — |

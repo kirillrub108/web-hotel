@@ -133,7 +133,7 @@ DIAGRAMS = [
         "Посетитель",
         [
             ("home", "Просмотр главной\nстраницы"),
-            ("rooms", "Просмотр каталога\nномеров"),
+            ("rooms", "Просмотр и фильтрация\nкаталога номеров"),
             ("room", "Просмотр карточки\nномера"),
             ("quote", "Расчёт стоимости\nпроживания"),
             ("services", "Просмотр каталога\nдополнительных услуг"),
@@ -173,7 +173,7 @@ DIAGRAMS = [
             ("cancel", "Отмена брони"),
             ("clients", "Ведение клиентской базы:\nCRM-статус и заметки"),
             ("promos", "Управление акциями\nи промокодами"),
-            ("rooms", "Управление номерами:\nцена, описание, доступность"),
+            ("rooms", "Управление номерами:\nцена, число комнат,\nописание, доступность"),
             ("services", "Управление каталогом\nуслуг"),
             ("orders", "Обработка заказов\nи изменение их статусов"),
             ("cleaning", "Ведение графика уборки\nи статусов задач"),
@@ -375,7 +375,7 @@ def render(diagram: Diagram) -> None:
 
 def dot_source(diagram: Diagram) -> str:
     lines = [
-        f"digraph {diagram.filename} {{",
+        f'digraph "{diagram.filename}" {{',
         '  graph [layout=neato, bgcolor="white", splines=line, fontname="Arial", pad=0.12, outputorder=edgesfirst];',
         f'  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize={diagram.font_size}, penwidth=1.1];',
         '  edge [color="#4A4A4A", penwidth=0.9, dir=none];',

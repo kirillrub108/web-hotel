@@ -14,7 +14,8 @@ CRM-статус и заметки", width=5.35, height=0.76, fixedsize=true, po
     promos [label="Управление акциями
 и промокодами", width=5.35, height=0.76, fixedsize=true, pos="5.0,10.080000000000002!"];
     rooms [label="Управление номерами:
-цена, описание, доступность", width=5.35, height=0.76, fixedsize=true, pos="5.0,8.96!"];
+цена, число комнат,
+описание, доступность", width=5.35, height=0.76, fixedsize=true, pos="5.0,8.96!"];
     services [label="Управление каталогом
 услуг", width=5.35, height=0.76, fixedsize=true, pos="5.0,7.840000000000001!"];
     orders [label="Обработка заказов

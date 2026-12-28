@@ -2,18 +2,21 @@
 import type { Room } from '~/types'
 
 const capacity = ref(0)
+const roomCount = ref(0)
 const maxPrice = ref(0)
 
 const query = computed(() => ({
   ...(capacity.value ? { capacity: capacity.value } : {}),
+  ...(roomCount.value ? { room_count: roomCount.value } : {}),
   ...(maxPrice.value ? { max_price: maxPrice.value } : {}),
 }))
 
 const { data: rooms, status, error } = await useFetch<Room[]>('/api/rooms', { query })
-const hasFilters = computed(() => capacity.value > 0 || maxPrice.value > 0)
+const hasFilters = computed(() => capacity.value > 0 || roomCount.value > 0 || maxPrice.value > 0)
 
 function reset(): void {
   capacity.value = 0
+  roomCount.value = 0
   maxPrice.value = 0
 }
 
@@ -55,6 +58,16 @@ useHead({ title: 'Номера — Kivana' })
           </div>
 
           <div class="field">
+            <label for="room_count">Количество комнат</label>
+            <select id="room_count" v-model.number="roomCount">
+              <option :value="0">Любое количество</option>
+              <option :value="1">1 комната</option>
+              <option :value="2">2 комнаты</option>
+              <option :value="3">3 комнаты</option>
+            </select>
+          </div>
+
+          <div class="field">
             <label for="max_price">Бюджет за ночь</label>
             <select id="max_price" v-model.number="maxPrice">
               <option :value="0">Любая цена</option>
@@ -89,7 +102,7 @@ useHead({ title: 'Номера — Kivana' })
         <div v-else class="card empty">
           <span class="empty__icon"><AppIcon name="leaf" :size="30" /></span>
           <h2>Ничего не найдено</h2>
-          <p>Попробуйте увеличить бюджет или уменьшить число гостей — мы подберём другой вариант.</p>
+          <p>Попробуйте изменить число гостей, комнат или бюджет — мы подберём другой вариант.</p>
           <button class="button" type="button" @click="reset">Показать все номера</button>
         </div>
       </div>
@@ -281,7 +294,6 @@ useHead({ title: 'Номера — Kivana' })
 
 @media (min-width: 1100px) {
   .filters {
-    flex-wrap: nowrap;
     gap: 22px;
     padding: 26px 28px;
   }

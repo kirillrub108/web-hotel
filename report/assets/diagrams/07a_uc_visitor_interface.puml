@@ -14,8 +14,8 @@ actor "<<system>>\nResend\nпочтовый сервис" as resend
 rectangle "Web-приложение Kivana — роль «Посетитель»" {
   usecase "Просмотр главной\nстраницы" as home
   interface "Страница\n«Главная»" as I_home
-  usecase "Просмотр каталога\nномеров" as rooms
-  interface "Страница\n«Номера»" as I_rooms
+  usecase "Просмотр и фильтрация\nкаталога номеров" as rooms
+  interface "Страница «Номера»,\nфильтры каталога" as I_rooms
   usecase "Просмотр карточки\nномера" as room
   interface "Страница\n«Номер»" as I_room
   usecase "Просмотр цены за ночь\nи условий бронирования" as price

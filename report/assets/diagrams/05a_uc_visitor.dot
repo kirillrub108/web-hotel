@@ -6,8 +6,8 @@ digraph "05a_uc_visitor" {
     label="Web-приложение Kivana — роль «Посетитель»"; labelloc="t"; fontsize=22; fontname="Arial Bold"; color="#333333";
     home [label="Просмотр главной
 страницы", width=5.35, height=0.76, fixedsize=true, pos="5.0,11.200000000000001!"];
-    rooms [label="Просмотр каталога
-номеров", width=5.35, height=0.76, fixedsize=true, pos="5.0,10.080000000000002!"];
+    rooms [label="Просмотр и фильтрация
+каталога номеров", width=5.35, height=0.76, fixedsize=true, pos="5.0,10.080000000000002!"];
     room [label="Просмотр карточки
 номера", width=5.35, height=0.76, fixedsize=true, pos="5.0,8.96!"];
     quote [label="Расчёт стоимости

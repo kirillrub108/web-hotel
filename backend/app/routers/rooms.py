@@ -19,12 +19,15 @@ router = APIRouter(prefix="/api/rooms", tags=["rooms"])
 @router.get("", response_model=list[RoomOut])
 def list_rooms(
     capacity: int | None = Query(default=None, ge=1, description="Минимальная вместимость"),
+    room_count: int | None = Query(default=None, ge=1, le=20, description="Точное число жилых комнат"),
     max_price: int | None = Query(default=None, ge=0, description="Максимальная цена за ночь"),
     db: Session = Depends(get_db),
 ) -> list[Room]:
     query = select(Room).order_by(Room.price_per_night)
     if capacity is not None:
         query = query.where(Room.capacity >= capacity)
+    if room_count is not None:
+        query = query.where(Room.room_count == room_count)
     if max_price is not None:
         query = query.where(Room.price_per_night <= max_price)
     return list(db.scalars(query))
