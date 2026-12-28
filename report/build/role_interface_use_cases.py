@@ -147,7 +147,7 @@ DECOMPOSITIONS = (
             Dependency("booking", "availability", "include"),
             Dependency("booking", "quote", "include"),
             Dependency("promo", "quote", "extend", "промокод указан"),
-            Dependency("automatic", "booking", "extend", "ручная проверка\nне требуется"),
+            Dependency("booking", "automatic", "include"),
         ),
         True,
     ),
@@ -224,7 +224,8 @@ def puml(diagram: Diagram) -> str:
     for dep in diagram.dependencies:
         label = f"<<{dep.kind}>>"
         if dep.condition:
-            label += f"\\n[{dep.condition}]"
+            condition = dep.condition.replace("\n", "\\n")
+            label += f"\\n[{condition}]"
         lines.append(f"{dep.source} ..> {dep.target} : {label}")
     lines.extend(
         (
@@ -315,7 +316,7 @@ def render(diagram: Diagram) -> None:
     # Граница функциональной модели: овалы и отвечающие им элементы интерфейса.
     ax.add_patch(Rectangle((1.45, 0.70), 8.70, height - 1.35, fill=False, edgecolor=LINE, linewidth=1.15, zorder=0))
     boundary_title = (f"Web-приложение Kivana\nроль «{diagram.role}»" if diagram.decomposition else diagram.title)
-    ax.text(5.80, height - 0.93, boundary_title, ha="center", va="center", fontsize=17 if diagram.decomposition else 20,
+    ax.text(5.80, height - 0.93, boundary_title, ha="center", va="center", fontsize=17 if diagram.decomposition else 18,
             fontweight="bold", color=LINE, linespacing=1.0, zorder=8)
 
     tech = technical_positions(height)

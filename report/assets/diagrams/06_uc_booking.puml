@@ -32,7 +32,7 @@ booking ..> selection : <<include>>
 booking ..> availability : <<include>>
 booking ..> quote : <<include>>
 promo ..> quote : <<extend>>\n[промокод указан]
-automatic ..> booking : <<extend>>\n[решение без ручной проверки]
+booking ..> automatic : <<include>>
 review ..> booking : <<extend>>\n[заявка имеет статус pending]
 browser --> nuxt : HTTP
 nuxt --> api : HTTP /api/**

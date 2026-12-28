@@ -1,39 +1,39 @@
 digraph "05a_uc_visitor" {
   graph [layout=neato, bgcolor="white", splines=line, fontname="Arial", pad=0.12, outputorder=edgesfirst];
-  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=19, penwidth=1.1];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=17, penwidth=1.1];
   edge [color="#4A4A4A", penwidth=0.9, dir=none];
   subgraph cluster_system {
     label="Web-приложение Kivana — роль «Посетитель»"; labelloc="t"; fontsize=22; fontname="Arial Bold"; color="#333333";
     home [label="Просмотр главной
-страницы", width=5.35, height=0.76, fixedsize=true, pos="5.0,11.200000000000001!"];
+страницы", width=5.35, height=0.96, fixedsize=true, pos="5.0,11.799999999999999!"];
     rooms [label="Просмотр и фильтрация
-каталога номеров", width=5.35, height=0.76, fixedsize=true, pos="5.0,10.080000000000002!"];
+каталога номеров", width=5.35, height=0.96, fixedsize=true, pos="5.0,10.62!"];
     room [label="Просмотр карточки
-номера", width=5.35, height=0.76, fixedsize=true, pos="5.0,8.96!"];
+номера", width=5.35, height=0.96, fixedsize=true, pos="5.0,9.44!"];
     quote [label="Расчёт стоимости
-проживания", width=5.35, height=0.76, fixedsize=true, pos="5.0,7.840000000000001!"];
+проживания", width=5.35, height=0.96, fixedsize=true, pos="5.0,8.259999999999998!"];
     services [label="Просмотр каталога
-дополнительных услуг", width=5.35, height=0.76, fixedsize=true, pos="5.0,6.720000000000001!"];
+дополнительных услуг", width=5.35, height=0.96, fixedsize=true, pos="5.0,7.079999999999999!"];
     contacts [label="Просмотр контактов
-и политики данных", width=5.35, height=0.76, fixedsize=true, pos="5.0,5.6000000000000005!"];
-    register [label="Регистрация", width=5.35, height=0.76, fixedsize=true, pos="5.0,4.48!"];
+и политики данных", width=5.35, height=0.96, fixedsize=true, pos="5.0,5.8999999999999995!"];
+    register [label="Регистрация", width=5.35, height=0.96, fixedsize=true, pos="5.0,4.719999999999999!"];
     verify [label="Подтверждение
-электронной почты", width=5.35, height=0.76, fixedsize=true, pos="5.0,3.3600000000000003!"];
-    login [label="Вход в систему", width=5.35, height=0.76, fixedsize=true, pos="5.0,2.24!"];
+электронной почты", width=5.35, height=0.96, fixedsize=true, pos="5.0,3.539999999999999!"];
+    login [label="Вход в систему", width=5.35, height=0.96, fixedsize=true, pos="5.0,2.3599999999999994!"];
     recovery [label="Восстановление
-пароля", width=5.35, height=0.76, fixedsize=true, pos="5.0,1.1199999999999992!"];
+пароля", width=5.35, height=0.96, fixedsize=true, pos="5.0,1.1799999999999997!"];
   }
-  user [shape=plaintext, label="○\n/|\\\n/ \\nПосетитель", fontcolor="#1f2933", fontsize=16, pos="0.75,6.16!"];
-  browser [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБраузер", fontcolor="#52606d", fontsize=16, pos="10.65,11.200000000000001!"];
+  user [shape=plaintext, label="○\n/|\\\n/ \\nПосетитель", fontcolor="#1f2933", fontsize=16, pos="0.75,6.489999999999999!"];
+  browser [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБраузер", fontcolor="#52606d", fontsize=16, pos="10.65,11.799999999999999!"];
   nuxt [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nNuxt/Nitro
-web-сервер", fontcolor="#52606d", fontsize=16, pos="10.65,8.700000000000001!"];
+web-сервер", fontcolor="#52606d", fontsize=16, pos="10.65,9.149999999999999!"];
   api [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nFastAPI
-сервер приложений", fontcolor="#52606d", fontsize=16, pos="10.65,6.2!"];
+сервер приложений", fontcolor="#52606d", fontsize=16, pos="10.65,6.499999999999999!"];
   dbms [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nPostgreSQL 16
-СУБД", fontcolor="#52606d", fontsize=16, pos="10.65,3.6999999999999993!"];
+СУБД", fontcolor="#52606d", fontsize=16, pos="10.65,3.8499999999999996!"];
   db [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБД Kivana", fontcolor="#52606d", fontsize=16, pos="10.65,1.1999999999999993!"];
   resend [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nResend
-почтовый сервис", fontcolor="#52606d", fontsize=16, pos="13.15,6.2!"];
+почтовый сервис", fontcolor="#52606d", fontsize=16, pos="13.15,6.499999999999999!"];
   user -> home [color="#3e4c59"];
   user -> rooms [color="#3e4c59"];
   user -> room [color="#3e4c59"];

@@ -120,8 +120,9 @@ def render_all() -> list[Path]:
     env = dict(os.environ, GRAPHVIZ_DOT=dot)
     for src in sorted(DIAGRAMS.glob("*.dot")):
         subprocess.run([dot, "-Tpng", "-Gdpi=150", str(src), "-o", str(src.with_suffix(".png"))], check=True)
-    pumls = [str(p) for p in sorted(DIAGRAMS.glob("[0-9]*.puml"))]
-    subprocess.run(["java", "-Djava.awt.headless=true", "-jar", _plantuml_jar(), "-charset", "UTF-8",
+    java = os.environ.get("JAVA_EXE", "java")
+    pumls = [str(p) for p in sorted(DIAGRAMS.glob("[0-9]*.puml")) if p.stem != "09_act_auth"]
+    subprocess.run([java, "-Djava.awt.headless=true", "-jar", _plantuml_jar(), "-charset", "UTF-8",
                     "-tpng", *pumls], check=True, env=env)
 
     # Специальные рендереры должны идти последними: общие Graphviz/PlantUML
@@ -131,6 +132,10 @@ def render_all() -> list[Path]:
 
     render_use_cases()
     render_role_interfaces()
+
+    from activity_auth import render_auth
+
+    render_auth(java, _plantuml_jar(), env)
 
     pngs = sorted(DIAGRAMS.glob("[0-9]*.png"))
     expected = {p.stem for p in DIAGRAMS.glob("[0-9]*.puml")} | {p.stem for p in DIAGRAMS.glob("[0-9]*.dot")}

@@ -1,45 +1,45 @@
 digraph "05c_uc_admin" {
   graph [layout=neato, bgcolor="white", splines=line, fontname="Arial", pad=0.12, outputorder=edgesfirst];
-  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=19, penwidth=1.1];
+  node [shape=ellipse, style="filled", fillcolor="white", color="#333333", fontname="Arial", fontsize=17, penwidth=1.1];
   edge [color="#4A4A4A", penwidth=0.9, dir=none];
   subgraph cluster_system {
     label="Web-приложение Kivana — роль «Администратор»"; labelloc="t"; fontsize=22; fontname="Arial Bold"; color="#333333";
     requests [label="Просмотр заявок, брони
-и журнала событий", width=5.35, height=0.76, fixedsize=true, pos="5.0,15.680000000000001!"];
-    confirm [label="Подтверждение заявки", width=5.35, height=0.76, fixedsize=true, pos="5.0,14.560000000000002!"];
-    reject [label="Отклонение заявки", width=5.35, height=0.76, fixedsize=true, pos="5.0,13.440000000000001!"];
-    cancel [label="Отмена брони", width=5.35, height=0.76, fixedsize=true, pos="5.0,12.32!"];
+и журнала событий", width=5.35, height=0.96, fixedsize=true, pos="5.0,16.52!"];
+    confirm [label="Подтверждение заявки", width=5.35, height=0.96, fixedsize=true, pos="5.0,15.34!"];
+    reject [label="Отклонение заявки", width=5.35, height=0.96, fixedsize=true, pos="5.0,14.16!"];
+    cancel [label="Отмена брони", width=5.35, height=0.96, fixedsize=true, pos="5.0,12.98!"];
     clients [label="Ведение клиентской базы:
-CRM-статус и заметки", width=5.35, height=0.76, fixedsize=true, pos="5.0,11.200000000000001!"];
+CRM-статус и заметки", width=5.35, height=0.96, fixedsize=true, pos="5.0,11.8!"];
     promos [label="Управление акциями
-и промокодами", width=5.35, height=0.76, fixedsize=true, pos="5.0,10.080000000000002!"];
+и промокодами", width=5.35, height=0.96, fixedsize=true, pos="5.0,10.620000000000001!"];
     rooms [label="Управление номерами:
 цена, число комнат,
-описание, доступность", width=5.35, height=0.76, fixedsize=true, pos="5.0,8.96!"];
+описание, доступность", width=5.35, height=1.04, fixedsize=true, pos="5.0,9.44!"];
     services [label="Управление каталогом
-услуг", width=5.35, height=0.76, fixedsize=true, pos="5.0,7.840000000000001!"];
+услуг", width=5.35, height=0.96, fixedsize=true, pos="5.0,8.26!"];
     orders [label="Обработка заказов
-и изменение их статусов", width=5.35, height=0.76, fixedsize=true, pos="5.0,6.720000000000001!"];
+и изменение их статусов", width=5.35, height=0.96, fixedsize=true, pos="5.0,7.08!"];
     cleaning [label="Ведение графика уборки
-и статусов задач", width=5.35, height=0.76, fixedsize=true, pos="5.0,5.6!"];
+и статусов задач", width=5.35, height=0.96, fixedsize=true, pos="5.0,5.9!"];
     public [label="Просмотр сведений
-и каталогов", width=5.35, height=0.76, fixedsize=true, pos="5.0,4.48!"];
+и каталогов", width=5.35, height=0.96, fixedsize=true, pos="5.0,4.720000000000001!"];
     profile [label="Редактирование
-профиля", width=5.35, height=0.76, fixedsize=true, pos="5.0,3.360000000000001!"];
-    password [label="Смена пароля", width=5.35, height=0.76, fixedsize=true, pos="5.0,2.24!"];
-    logout [label="Выход из системы", width=5.35, height=0.76, fixedsize=true, pos="5.0,1.1199999999999992!"];
+профиля", width=5.35, height=0.96, fixedsize=true, pos="5.0,3.540000000000001!"];
+    password [label="Смена пароля", width=5.35, height=0.96, fixedsize=true, pos="5.0,2.3599999999999994!"];
+    logout [label="Выход из системы", width=5.35, height=0.96, fixedsize=true, pos="5.0,1.1799999999999997!"];
   }
-  user [shape=plaintext, label="○\n/|\\\n/ \\nАдминистратор", fontcolor="#1f2933", fontsize=16, pos="0.75,8.4!"];
-  browser [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБраузер", fontcolor="#52606d", fontsize=16, pos="10.65,15.680000000000001!"];
+  user [shape=plaintext, label="○\n/|\\\n/ \\nАдминистратор", fontcolor="#1f2933", fontsize=16, pos="0.75,8.85!"];
+  browser [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБраузер", fontcolor="#52606d", fontsize=16, pos="10.65,16.52!"];
   nuxt [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nNuxt/Nitro
-web-сервер", fontcolor="#52606d", fontsize=16, pos="10.65,12.06!"];
+web-сервер", fontcolor="#52606d", fontsize=16, pos="10.65,12.69!"];
   api [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nFastAPI
-сервер приложений", fontcolor="#52606d", fontsize=16, pos="10.65,8.440000000000001!"];
+сервер приложений", fontcolor="#52606d", fontsize=16, pos="10.65,8.86!"];
   dbms [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nPostgreSQL 16
-СУБД", fontcolor="#52606d", fontsize=16, pos="10.65,4.82!"];
+СУБД", fontcolor="#52606d", fontsize=16, pos="10.65,5.029999999999999!"];
   db [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nБД Kivana", fontcolor="#52606d", fontsize=16, pos="10.65,1.1999999999999993!"];
   resend [shape=plaintext, label="○\n/|\\\n/ \\n«system»\nResend
-почтовый сервис", fontcolor="#52606d", fontsize=16, pos="13.15,8.440000000000001!"];
+почтовый сервис", fontcolor="#52606d", fontsize=16, pos="13.15,8.86!"];
   user -> requests [color="#3e4c59"];
   user -> confirm [color="#3e4c59"];
   user -> reject [color="#3e4c59"];

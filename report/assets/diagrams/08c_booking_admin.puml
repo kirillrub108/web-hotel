@@ -37,8 +37,7 @@ user -- review
 review ..> details : <<include>>
 confirm ..> review : <<extend>>\n[статус pending]
 decline ..> review : <<extend>>\n[статус pending]
-cancel ..> review : <<extend>>\n[допустим срок
-отмены]
+cancel ..> review : <<extend>>\n[допустим срок\nотмены]
 browser ..> nuxt : HTTP
 nuxt ..> api : HTTP /api/**
 api ..> dbms : TCP :5432

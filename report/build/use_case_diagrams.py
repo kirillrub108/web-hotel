@@ -102,9 +102,10 @@ def vertical_technical_chain(x: float, top: float, bottom: float, resend_x: floa
 def role_diagram(filename: str, role: str, cases: list[tuple[str, str]],
                  extra_relations: list[Relation] | None = None) -> Diagram:
     n = len(cases)
-    spacing = 1.12
+    spacing = 1.18
     top = n * spacing
-    ucs = tuple(UseCase(alias, label, 5.0, top - i * spacing, 5.35, 0.76)
+    ucs = tuple(UseCase(alias, label, 5.0, top - i * spacing, 5.35,
+                        1.04 if label.count("\n") >= 2 else 0.96)
                 for i, (alias, label) in enumerate(cases))
     aliases = [alias for alias, _ in cases]
     middle = (ucs[0].y + ucs[-1].y) / 2
@@ -123,7 +124,7 @@ def role_diagram(filename: str, role: str, cases: list[tuple[str, str]],
         use_cases=ucs,
         actors=tuple(actors),
         relations=tuple(relations),
-        font_size=19,
+        font_size=17,
     )
 
 
@@ -312,7 +313,20 @@ def render(diagram: Diagram) -> None:
         elif rel.kind in {"include", "extend"}:
             source = ucs[rel.source]
             target = ucs[rel.target]
-            if diagram.filename == "06_uc_booking" and source.alias in {"automatic", "review"}:
+            if (diagram.filename == "06_uc_booking" and source.alias == "booking"
+                    and target.alias == "automatic"):
+                # Обязательное авто-решение: include от базового ВИ к подчинённому.
+                start = (5.55, 10.36)
+                upper = (1.75, 9.55)
+                corner = (1.75, 5.60)
+                end = (target.x - target.w / 2, target.y)
+                ax.plot([start[0], upper[0], corner[0]], [start[1], upper[1], corner[1]],
+                        color=LINE, lw=1.0, linestyle=(0, (5, 4)), zorder=2)
+                ax.add_patch(FancyArrowPatch(corner, end, arrowstyle="-|>", mutation_scale=14,
+                                             linewidth=1.0, linestyle=(0, (5, 4)), color=LINE,
+                                             shrinkA=0, shrinkB=0, zorder=2))
+                mx, my = 3.25, 7.00
+            elif diagram.filename == "06_uc_booking" and source.alias in {"automatic", "review"}:
                 route_x = 1.75 if source.alias == "automatic" else 1.30
                 start = (source.x - source.w / 2, source.y)
                 corner = (route_x, source.y)
@@ -459,7 +473,7 @@ def booking_diagram() -> Diagram:
         Relation("booking", "availability", "include", "«include»"),
         Relation("booking", "quote", "include", "«include»"),
         Relation("promo", "quote", "extend", "«extend»\n[промокод указан]"),
-        Relation("automatic", "booking", "extend", "«extend»\n[автоматическое решение]"),
+        Relation("booking", "automatic", "include", "«include»"),
         Relation("review", "booking", "extend", "«extend»\n[статус pending]"),
         *chain_relations,
     ]
@@ -501,7 +515,7 @@ booking ..> selection : <<include>>
 booking ..> availability : <<include>>
 booking ..> quote : <<include>>
 promo ..> quote : <<extend>>\\n[промокод указан]
-automatic ..> booking : <<extend>>\\n[решение без ручной проверки]
+booking ..> automatic : <<include>>
 review ..> booking : <<extend>>\\n[заявка имеет статус pending]
 browser --> nuxt : HTTP
 nuxt --> api : HTTP /api/**
@@ -552,7 +566,7 @@ def validate_model(diagram: Diagram) -> None:
             ("booking", "availability", "include"),
             ("booking", "quote", "include"),
             ("promo", "quote", "extend"),
-            ("automatic", "booking", "extend"),
+            ("booking", "automatic", "include"),
             ("review", "booking", "extend"),
         }
         associations = {(rel.source, rel.target) for rel in diagram.relations
