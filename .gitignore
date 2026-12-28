@@ -13,3 +13,6 @@ node_modules/
 .data/
 
 /ПИС
+
+# Локальные копии и проверки отчёта
+report/work/
