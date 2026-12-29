@@ -30,6 +30,16 @@ export interface RoomForm {
   room_count: number
   description: string
   is_available: boolean
+  image?: string
+}
+
+export interface RoomCreate extends RoomForm {
+  slug: string
+  name: string
+  capacity: number
+  area: number
+  amenities: string[]
+  image: string
 }
 
 export type BookingStatus = 'pending' | 'confirmed' | 'declined' | 'cancelled'

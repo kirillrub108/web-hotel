@@ -73,8 +73,12 @@ class RoomOut(BaseModel):
     is_available: bool
 
 
+class RoomImageOut(BaseModel):
+    image: str
+
+
 class RoomIn(BaseModel):
-    """Изменение номера администратором: цена, число комнат, описание и доступность. Приходят все четыре поля."""
+    """Изменение номера администратором: четыре основных поля и необязательное новое изображение."""
 
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -82,6 +86,7 @@ class RoomIn(BaseModel):
     room_count: int
     description: str
     is_available: bool
+    image: str | None = None
 
     @field_validator("price_per_night")
     @classmethod
@@ -104,6 +109,35 @@ class RoomIn(BaseModel):
             raise ValueError("Описание не может быть пустым")
         if len(value) > 2000:
             raise ValueError("Описание не длиннее 2000 символов")
+        return value
+
+    @field_validator("image")
+    @classmethod
+    def check_image(cls, value: str | None) -> str:
+        if value is None or len(value) > 200 or not re.fullmatch(
+            r"/(?:images|api/uploads)/rooms/[a-z0-9][a-z0-9._-]*\.(?:avif|jpe?g|png|webp)", value
+        ):
+            raise ValueError("Выберите локальное изображение номера")
+        return value
+
+
+class RoomCreate(RoomIn):
+    """Создание категории номера со всеми обязательными характеристиками."""
+
+    slug: str = Field(pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$", max_length=60)
+    name: str = Field(min_length=2, max_length=120)
+    capacity: int = Field(ge=1)
+    area: int = Field(ge=1)
+    amenities: list[str] = Field(min_length=1)
+    image: str
+
+    @field_validator("amenities")
+    @classmethod
+    def check_amenities(cls, value: list[str]) -> list[str]:
+        if any(not item for item in value):
+            raise ValueError("Удобства не могут содержать пустые строки")
+        if any(len(item) > 120 for item in value):
+            raise ValueError("Каждое удобство — не длиннее 120 символов")
         return value
 
 

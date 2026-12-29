@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from app.routers import account, admin, admin_crm, admin_rooms, admin_services, auth, bookings, hotel, rooms, services
 
@@ -23,6 +24,7 @@ app.include_router(admin_crm.router)
 app.include_router(admin_rooms.router)
 app.include_router(services.router)
 app.include_router(admin_services.router)
+app.mount("/api/uploads", StaticFiles(directory=admin_rooms.UPLOAD_DIR, check_dir=False), name="uploads")
 
 
 @app.get("/api/health", tags=["health"])

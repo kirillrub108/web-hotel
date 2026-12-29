@@ -87,6 +87,8 @@ frontend/
 | [StatusBadge.vue](../frontend/app/components/StatusBadge.vue), [StateBadge.vue](../frontend/app/components/StateBadge.vue) | Бейдж статуса брони и универсальный бейдж состояния с подписью |
 | [AdminNav.vue](../frontend/app/components/AdminNav.vue), [AccountNav.vue](../frontend/app/components/AccountNav.vue) | Подменю разделов, см. раздел 5.4 |
 
+**Номера администратора** [admin/rooms/index.vue](../frontend/app/pages/admin/rooms/index.vue): кнопка «Новый номер» открывает `RoomFormDialog` без `room` и отправляет POST со всеми характеристиками категории. Удобства вводятся по одному на строку. Выбранная фотография сначала загружается через `POST /api/admin/rooms/images`, затем её путь сохраняется в категории. При редактировании компонент получает `room`, показывает текущее фото и отправляет PATCH с основными полями; `image` добавляется только при выборе нового файла.
+
 **Страница брони** [account/bookings/[id].vue](../frontend/app/pages/account/bookings/[id].vue): сводка в `.facts`, отмена с подтверждением (срок онлайн-отмены считает backend: `can_cancel`, `cancel_deadline`), история, заказ услуг и еды, выбор времени уборки. Бронь, заказы и уборки обновляются ответом сервера целиком (`onDetailChanged`), без повторной загрузки.
 
 **Список заявок** [admin/index.vue](../frontend/app/pages/admin/index.vue): вкладки статусов (по умолчанию «На разборе», `?status=` из карточки клиента открывает нужную), `useFetch` с реактивным `query` (статус, `limit`, `offset`); смена фильтра сбрасывает страницу на первую. История заявки грузится по кнопке, чтобы список не тянул журнал всех броней.

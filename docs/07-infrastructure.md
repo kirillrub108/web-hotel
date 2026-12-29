@@ -44,7 +44,7 @@ Compose переопределяет `CMD` из Dockerfile, который за�
 
 `FORWARDED_ALLOW_IPS: "*"` разрешает uvicorn брать IP клиента из `X-Forwarded-For`. Порт 8000 из сети закрыт, поэтому напрямую этот заголовок backend никто не пришлёт. Но dev-сервер Nuxt пропускает заголовок, присланный клиентом, так что через прокси IP всё равно подделывается. Как с этим справляется ограничение частоты, описано в [04-backend.md](04-backend.md).
 
-Каталог `./backend` смонтирован в `/app`, флаг `--reload` перезапускает сервер при правке кода. Переменные окружения `--reload` не перечитывает: читаются они при импорте модулей, поэтому после смены значения в `.env` контейнер нужно пересоздать (`docker compose up -d backend`).
+Каталог `./backend` смонтирован в `/app`, флаг `--reload` перезапускает сервер при правке кода. Загруженные фотографии пишутся в `UPLOAD_DIR=/app/uploads`, куда примонтирован именованный том `uploads-data`: они не попадают в bind-mount исходников и переживают пересоздание контейнера. Переменные окружения `--reload` не перечитывает: читаются они при импорте модулей, поэтому после смены значения в `.env` контейнер нужно пересоздать (`docker compose up -d backend`).
 
 Файл `.env` читает сам compose, и в контейнер он **целиком не попадает**: backend получает только те переменные, что перечислены в блоке `environment` compose. Переменная, которой там нет (например `PROMO_MAX_PERCENT`), из `.env` не подхватится: её нужно добавить в compose.
 
@@ -73,6 +73,7 @@ volumes:
 | `POSTGRES_DB` | `kivana` | compose: `db`, healthcheck, `DATABASE_URL` | Имя базы |
 | `DATABASE_URL` | собирается в compose из трёх выше; без compose `postgresql+psycopg://kivana:kivana@localhost:5432/kivana` | [database.py](../backend/app/database.py), [env.py](../backend/migrations/env.py), [conftest.py](../backend/conftest.py) | Строка подключения SQLAlchemy. Тесты берут из неё сервер и подменяют имя базы на `kivana_test` |
 | `APP_BASE_URL` | `http://localhost:3000` | [mail_templates.py](../backend/app/mail_templates.py) | Адрес сайта: от него строятся ссылки в письмах |
+| `UPLOAD_DIR` | `/app/uploads` в compose; `uploads` без него | [admin_rooms.py](../backend/app/routers/admin_rooms.py), [main.py](../backend/app/main.py) | Каталог загруженных изображений; в compose это том `uploads-data` |
 
 ### Почта
 
@@ -140,6 +141,7 @@ volumes:
 | Что | Где | Переживает `down` | Переживает `down -v` |
 |---|---|---|---|
 | База | том `kivana_db-data` | да | нет |
+| Загруженные фотографии | том `kivana_uploads-data` | да | нет |
 | Исходники backend | bind-mount `./backend` → `/app` | да, лежат на хосте | да |
 | Исходники frontend | bind-mount `./frontend` → `/app` | да | да |
 | `node_modules` frontend | анонимный том `/app/node_modules` | пересоздаётся | пересоздаётся |
@@ -251,7 +253,7 @@ docker compose exec db psql -U kivana -d kivana -c "DROP DATABASE kivana_test"
 | Ограничитель частоты в памяти одного процесса, IP подделывается через заголовок | Redis и прокси, который перезаписывает `X-Forwarded-For` |
 | Просрочка заявок ленивая, без планировщика | Периодическая задача, если нужны письма и статусы без заходов в систему |
 | Нет healthcheck у `backend` и `frontend`, нет `restart` | Добавить healthcheck и политику перезапуска |
-| Нет резервного копирования тома и мониторинга | Регулярный `pg_dump`, алерты |
+| Нет резервного копирования томов и мониторинга | Регулярный `pg_dump`, копия `uploads-data`, алерты |
 | Дефолтные `POSTGRES_*` слабые | Свой пароль до первой инициализации тома |
 
 ## Вопросы на понимание

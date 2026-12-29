@@ -13,9 +13,8 @@ digraph "05c_uc_admin" {
 CRM-статус и заметки", width=5.35, height=0.96, fixedsize=true, pos="5.0,11.8!"];
     promos [label="Управление акциями
 и промокодами", width=5.35, height=0.96, fixedsize=true, pos="5.0,10.620000000000001!"];
-    rooms [label="Управление номерами:
-цена, число комнат,
-описание, доступность", width=5.35, height=1.04, fixedsize=true, pos="5.0,9.44!"];
+    rooms [label="Создание и редактирование
+категорий номеров", width=5.35, height=0.96, fixedsize=true, pos="5.0,9.44!"];
     services [label="Управление каталогом
 услуг", width=5.35, height=0.96, fixedsize=true, pos="5.0,8.26!"];
     orders [label="Обработка заказов

@@ -98,7 +98,7 @@
 
 Сначала проверьте общие классы в [main.css](../frontend/app/assets/css/main.css). Цвета и отступы берутся из переменных (`var(--accent)`, `var(--space-3)`), а не пишутся числами. Всё специфичное для компонента живёт в его `<style scoped>`.
 
-Новую иконку добавляйте в тип `name` и разметку [AppIcon.vue](../frontend/app/components/AppIcon.vue), логотип меняйте в [BrandLogo.vue](../frontend/app/components/BrandLogo.vue). Изображения и шрифты локальные: фотографии — AVIF в `public/images/`, Manrope — TTF в `public/fonts/` с `@font-face` в `main.css`. Путь к изображению нового номера добавьте в [seed.py](../backend/seed.py); существующие строки базы сид не обновит.
+Новую иконку добавляйте в тип `name` и разметку [AppIcon.vue](../frontend/app/components/AppIcon.vue), логотип меняйте в [BrandLogo.vue](../frontend/app/components/BrandLogo.vue). Исходные изображения и шрифты локальные: фотографии — AVIF в `public/images/`, Manrope — TTF в `public/fonts/` с `@font-face` в `main.css`. Новые фотографии администратор загружает в форме номера: backend сохраняет их в том `uploads-data` и возвращает путь `/api/uploads/rooms/…`. Пути исходных изображений начальных номеров задаются в [seed.py](../backend/seed.py); существующие строки базы сид не обновит.
 
 ## Тесты
 

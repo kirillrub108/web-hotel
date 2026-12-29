@@ -14,7 +14,7 @@ if (error.value?.statusCode === 401) {
   await toLogin()
 }
 
-const editing = ref<Room | null>(null)
+const editing = ref<Room | 'new' | null>(null)
 
 async function onSaved(): Promise<void> {
   editing.value = null
@@ -31,11 +31,15 @@ useHead({
   <section class="section">
     <div class="container">
       <AdminNav />
-      <h1>Номера</h1>
+      <div class="toolbar">
+        <h1>Номера</h1>
+        <button class="button" type="button" @click="editing = 'new'">Новый номер</button>
+      </div>
       <p class="muted lead">
-        Здесь меняются цена, количество комнат, описание и доступность номера. Если снять номер с продажи, новые брони на него
-        оформить нельзя, а уже оформленные заявки и подтверждённые брони не меняются. Цена в оформленных бронях
-        тоже остаётся прежней. Фотографии номеров загрузить нельзя.
+        При создании задаются все характеристики категории, включая число комнат. У существующего номера меняются цена,
+        количество комнат, описание и доступность. Если снять номер с продажи, новые брони на него оформить нельзя,
+        а уже оформленные заявки и подтверждённые брони не меняются. Цена в оформленных бронях тоже остаётся прежней.
+        Фотографию можно загрузить или заменить в форме номера.
       </p>
 
       <p v-if="error && error.statusCode !== 401" class="notice notice--error">
@@ -75,13 +79,13 @@ useHead({
       </div>
 
       <div v-else-if="data" class="card empty">
-        <p>Номеров пока нет.</p>
+        <p>Номеров пока нет. Создайте первый кнопкой «Новый номер».</p>
       </div>
     </div>
 
     <RoomFormDialog
       v-if="editing"
-      :room="editing"
+      :room="editing === 'new' ? undefined : editing"
       @close="editing = null"
       @done="onSaved"
       @unauthorized="toLogin"
