@@ -27,8 +27,8 @@ REFERENCES = [
 # (буква, название, [(подпись, путь от корня репозитория, способ выбора фрагмента), ...])
 APPENDICES = [
     ("А", "Конфигурация и развёртывание web-приложения", [
-        ("Сервисы и порядок запуска в docker-compose.yml", "docker-compose.yml", None),
-        ("Проксирование API в frontend/nuxt.config.ts", "frontend/nuxt.config.ts", None),
+        ("Сервисы и порядок запуска в docker-compose.yml", "docker-compose.yml", "lines:1-25,48-48,51-79"),
+        ("Проксирование API в frontend/nuxt.config.ts", "frontend/nuxt.config.ts", "lines:1-3,7-7,31-33,36-36"),
     ]),
     ("Б", "Маршрутизация и проверка доступа", [
         ("Регистрация маршрутов в backend/app/main.py", "backend/app/main.py", None),
