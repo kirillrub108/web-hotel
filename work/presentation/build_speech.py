@@ -114,7 +114,7 @@ def build():
     add_text(document, "Руководитель: Водовозова Юлия Александровна", size=12, align=WD_ALIGN_PARAGRAPH.CENTER, after=28)
     total = sum(slide_seconds(slide) for slide in SLIDES)
     video_total = sum(DURATIONS.values())
-    add_text(document, f"Расчётный хронометраж: {clock(total)} · видео: {clock(video_total)} · слайдов: {len(SLIDES)}", bold=True, size=13, color=GREEN, align=WD_ALIGN_PARAGRAPH.CENTER, after=28)
+    add_text(document, f"Расчётный хронометраж доклада: {clock(total)}", bold=True, size=13, color=GREEN, align=WD_ALIGN_PARAGRAPH.CENTER, after=28)
     add_text(document, "Правила показа", bold=True, size=12, color=GREEN, after=6)
     for text in (
         "Каждая строка «КЛИК» — одно действие мышью: переход, появление элементов или запуск видео.",
@@ -148,7 +148,7 @@ def build():
             if slide["number"] % 2 == 0:
                 set_cell_shading(cell, "F3F7F4")
             style_run(cell.paragraphs[0].add_run(text), size=9, bold=index == 0, color=GREEN if index == 0 else "1E2925")
-    add_text(document, f"Итого: {clock(total)}. Из них видеодемонстрации — {clock(video_total)}.", bold=True, size=11, color=GREEN, before=8)
+    add_text(document, f"Итого: {clock(total)}.", bold=True, size=11, color=GREEN, before=8)
 
     document.add_page_break()
     add_heading(document, "Полный текст доклада и команды показа", 1)

@@ -98,7 +98,7 @@ click_lines = [p.text for p in text_document.paragraphs if p.text.startswith("К
 expected_clicks = sum(len(slide["steps"]) for slide in SLIDES)
 assert len(click_lines) == expected_clicks, (len(click_lines), expected_clicks)
 full_text = "\n".join(p.text for p in text_document.paragraphs)
-for marker in ("TODO", "PLACEHOLDER", "уточняется"):
+for marker in ("TODO", "PLACEHOLDER", "уточняется", "слайд по отчёту", "видео с рабочего сайта", "слайдов:"):
     assert marker not in full_text, marker
 
 summary = {

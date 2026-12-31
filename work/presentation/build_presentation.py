@@ -131,17 +131,6 @@ def card(slide, title, body, x, y, w, h, *, fill=WHITE, title_color=GREEN, body_
     return shape
 
 
-def metric(slide, value, label, x, y, w, h, fill=MINT):
-    shape = rect(slide, x, y, w, h, fill, None)
-    set_text(shape, f"{value}\n{label}", size=10, color=GRAY, align=2, margins=8, valign=3)
-    first = shape.TextFrame.TextRange.Paragraphs(1, 1)
-    first.Font.Size = 24
-    first.Font.Bold = -1
-    first.Font.Color.RGB = GREEN
-    fit_text(shape, min_size=8)
-    return shape
-
-
 def picture(slide, path, x, y, w, h):
     path = Path(path)
     with Image.open(path) as image:
@@ -153,7 +142,7 @@ def picture(slide, path, x, y, w, h):
 
 
 def picture_card(slide, path, x, y, w, h, padding=8):
-    background = rect(slide, x, y, w, h, WHITE)
+    background = rect(slide, x, y, w, h, WHITE, radius=False)
     pic = picture(slide, path, x + padding, y + padding, w - 2 * padding, h - 2 * padding)
     return [background, pic]
 
@@ -234,13 +223,15 @@ def slide01():
 def slide02():
     n = 2
     slide = new_slide(n)
+    goal = card(slide, "Цель курсовой работы", "Разработать web-приложение гостиницы, автоматизирующее бронирование номеров, обработку заявок персоналом и заказ дополнительных услуг.", 48, 98, 864, 100, fill=MINT, size=14, title_size=17)
     tasks = [
-        card(slide, "01 · Предметная область", "Исследовать гостиницу, роли и бизнес-процессы", 48, 106, 270, 168, size=13, title_size=16),
-        card(slide, "02 · Инструменты", "Выбрать backend, frontend, БД и средства моделирования", 345, 106, 270, 168, size=13, title_size=16),
-        card(slide, "03 · Аналоги", "Сравнить AZIMUT Hotels и Cosmos, определить полезные решения", 642, 106, 270, 168, size=13, title_size=16),
-        card(slide, "04 · Проектирование", "Спецификация, модель данных, UML и архитектура приложения", 48, 302, 415, 176, size=13, title_size=16),
-        card(slide, "05 · Реализация", "Разработать и проверить интерфейс web-приложения", 497, 302, 415, 176, fill=MINT, size=13, title_size=16),
+        card(slide, "01 · Предметная область", "Исследование и анализ\nпредметной области", 48, 222, 270, 116, size=11.5, title_size=14),
+        card(slide, "02 · Инструменты", "Анализ инструментальных средств\nпроектирования и разработки", 345, 222, 270, 116, size=11.5, title_size=14),
+        card(slide, "03 · Аналоги", "Обзор и анализ аналогов\nweb-приложения", 642, 222, 270, 116, size=11.5, title_size=14),
+        card(slide, "04 · Проектирование", "Разработка и проектирование\nспецификации web-приложения", 48, 358, 415, 116, size=11.5, title_size=14),
+        card(slide, "05 · Реализация", "Реализация интерфейса\nweb-приложения", 497, 358, 415, 116, fill=MINT, size=11.5, title_size=14),
     ]
+    reveal(slide, n, "goal", goal)
     reveal(slide, n, "tasks", tasks)
     notes(slide, n)
 
@@ -467,11 +458,9 @@ def slide20():
     text(slide, "ЗАКЛЮЧЕНИЕ", 52, 38, 400, 22, size=11, color=rgb("B9D8C3"), bold=True)
     results = card(slide, "Итоги курсовой работы", "Предметная область, аналоги и инструменты исследованы\n11 сущностей · 6 миграций · ограничения целостности\nОрганизационная, IE, физическая и UML-модели\nБронирование · промокоды · история · услуги · уборка\nКабинет гостя и разделы администратора реализованы", 52, 90, 580, 350, fill=rgb("294E40"), title_color=rgb("C7E3CF"), body_color=WHITE, size=15, title_size=20)
     results.TextFrame.VerticalAnchor = 3
-    metrics = [
-        metric(slide, "21", "слайд по отчёту", 662, 90, 250, 160, fill=MINT),
-        metric(slide, "3", "видео с рабочего сайта", 662, 280, 250, 160, fill=MINT),
-    ]
-    reveal(slide, n, "results", [results] + metrics)
+    outcome = card(slide, "Цель достигнута", "Поставленные задачи\nвыполнены", 662, 90, 250, 350, fill=MINT, size=15, title_size=20, align=2)
+    outcome.TextFrame.VerticalAnchor = 3
+    reveal(slide, n, "results", [results, outcome])
     notes(slide, n)
 
 
