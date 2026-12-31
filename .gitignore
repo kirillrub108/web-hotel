@@ -17,3 +17,18 @@ node_modules/
 
 # Локальные копии и проверки отчёта
 report/work/
+
+# Рабочие файлы генерации и проверки презентации
+work/presentation/anna_storage.json
+work/presentation/__pycache__/
+work/presentation/video-tmp/
+work/presentation/*_test.pptx
+work/presentation/fullscreen_tmp.pptx
+work/presentation/rendered_doc/
+work/presentation/rendered_slides/
+work/presentation/site_audit/
+work/presentation/slides_contact_sheet.jpg
+work/presentation/ppt_manifest.json
+work/presentation/ppt_overflow.json
+work/presentation/slideshow_smoke.json
+work/presentation/validation_summary.json

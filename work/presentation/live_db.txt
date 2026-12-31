@@ -1,0 +1,31 @@
+     tablename
+--------------------
+ alembic_version
+ booking_events
+ bookings
+ email_tokens
+ hotels
+ housekeeping_tasks
+ promos
+ rooms
+ service_orders
+ services
+ sessions
+ users
+(12 rows)
+
+             conname             |                                                                                            pg_get_constraintdef
+---------------------------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ booking_events_actor_check      | CHECK (((actor)::text = ANY ((ARRAY['system'::character varying, 'admin'::character varying, 'guest'::character varying])::text[])))
+ bookings_status_check           | CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'confirmed'::character varying, 'declined'::character varying, 'cancelled'::character varying])::text[])))
+ email_tokens_purpose_check      | CHECK (((purpose)::text = ANY ((ARRAY['verify_email'::character varying, 'reset_password'::character varying])::text[])))
+ housekeeping_tasks_kind_check   | CHECK (((kind)::text = ANY ((ARRAY['daily'::character varying, 'checkout'::character varying])::text[])))
+ housekeeping_tasks_slot_check   | CHECK (((slot)::text = ANY ((ARRAY['morning'::character varying, 'day'::character varying, 'evening'::character varying, 'dnd'::character varying])::text[])))
+ housekeeping_tasks_status_check | CHECK (((status)::text = ANY ((ARRAY['planned'::character varying, 'done'::character varying, 'skipped'::character varying])::text[])))
+ promos_kind_check               | CHECK (((kind)::text = ANY ((ARRAY['percent'::character varying, 'fixed'::character varying])::text[])))
+ service_orders_status_check     | CHECK (((status)::text = ANY ((ARRAY['new'::character varying, 'accepted'::character varying, 'done'::character varying, 'cancelled'::character varying])::text[])))
+ services_category_check         | CHECK (((category)::text = ANY ((ARRAY['food'::character varying, 'housekeeping'::character varying, 'transfer'::character varying, 'wellness'::character varying, 'other'::character varying])::text[])))
+ services_unit_check             | CHECK (((unit)::text = ANY ((ARRAY['per_item'::character varying, 'per_stay'::character varying])::text[])))
+ users_crm_status_check          | CHECK (((crm_status)::text = ANY ((ARRAY['regular'::character varying, 'vip'::character varying, 'blocked'::character varying])::text[])))
+ users_role_check                | CHECK (((role)::text = ANY ((ARRAY['guest'::character varying, 'admin'::character varying])::text[])))
+(12 rows)

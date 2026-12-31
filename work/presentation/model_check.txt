@@ -1,0 +1,38 @@
+Actor (3): system, admin, guest
+BookingStatus (4): pending, confirmed, declined, cancelled
+CrmStatus (3): regular, vip, blocked
+DisplayStatus (6): pending, confirmed, in_stay, completed, declined, cancelled
+HousekeepingKind (2): daily, checkout
+HousekeepingSlot (4): morning, day, evening, dnd
+HousekeepingStatus (3): planned, done, skipped
+OrderStatus (4): new, accepted, done, cancelled
+PromoKind (2): percent, fixed
+Reason (10): auto_ok, client_blocked, pending_conflict, long_stay, high_total, same_day, far_future, has_comment, expired, dates_taken
+Segment (3): new, guest, regular
+ServiceCategory (5): food, housekeeping, transfer, wellness, other
+ServiceUnit (2): per_item, per_stay
+TokenPurpose (2): verify_email, reset_password
+UserRole (2): guest, admin
+
+CHECK-ограничений со списком значений IN: 14
+  booking_events_actor_check: actor IN ('system', 'admin', 'guest')
+  bookings_cancelled_by_check: cancelled_by IN ('guest', 'admin')
+  bookings_decided_by_check: decided_by IN ('system', 'admin')
+  bookings_status_check: status IN ('pending', 'confirmed', 'declined', 'cancelled')
+  email_tokens_purpose_check: purpose IN ('verify_email', 'reset_password')
+  housekeeping_tasks_kind_check: kind IN ('daily', 'checkout')
+  housekeeping_tasks_slot_check: slot IN ('morning', 'day', 'evening', 'dnd')
+  housekeeping_tasks_status_check: status IN ('planned', 'done', 'skipped')
+  promos_kind_check: kind IN ('percent', 'fixed')
+  service_orders_status_check: status IN ('new', 'accepted', 'done', 'cancelled')
+  services_category_check: category IN ('food', 'housekeeping', 'transfer', 'wellness', 'other')
+  services_unit_check: unit IN ('per_item', 'per_stay')
+  users_crm_status_check: crm_status IN ('regular', 'vip', 'blocked')
+  users_role_check: role IN ('guest', 'admin')
+
+Миграций: 6; таблиц в upgrade-миграциях: 11
+Таблиц-справочников enum в миграциях нет
+
+IE-сущностей: 11 — только бизнес-таблицы, справочников enum нет
+Связи: bookings ||--o{ housekeeping_tasks; rooms ||--o{ housekeeping_tasks
+SELF-CHECK OK
