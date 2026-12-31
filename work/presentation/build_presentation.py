@@ -179,7 +179,7 @@ def new_slide(number, *, dark=False):
     slide.Background.Fill.Solid()
     slide.Background.Fill.ForeColor.RGB = DARK if dark else PALE
     item = data(number)
-    if number not in (1, 19, 20):
+    if number not in (1, 20, 21):
         text(slide, item["section"].upper(), 44, 18, 760, 18, size=8.5, color=ACCENT, bold=True)
         text(slide, item["title"], 44, 39, 870, 40, size=25, color=WHITE if dark else DARK, bold=True)
         rect(slide, 44, 82, 872, 2, ACCENT, None, False)
@@ -301,22 +301,18 @@ def slide05():
 def slide06():
     n = 6
     slide = new_slide(n)
-    stack = [
-        card(slide, "Backend", "Python 3.12 · FastAPI\nSQLAlchemy 2.0 · Pydantic\nAlembic · 6 миграций", 48, 102, 272, 145, size=11.5, title_size=15),
-        card(slide, "Frontend", "Nuxt 4.5.2 · Vue 3.5\nTypeScript 5.9 · SSR\nNitro proxy /api/**", 344, 102, 272, 145, size=11.5, title_size=15),
-        card(slide, "Данные и запуск", "PostgreSQL 16 · EXCLUDE\nDocker Compose · 3 контейнера\nМиграции + идемпотентный seed", 640, 102, 272, 145, size=11.5, title_size=15),
-    ]
-    deployment = picture_card(slide, REPORT / "diagrams/04_deployment.png", 48, 265, 864, 215)
-    reveal(slide, n, "stack", stack)
+    deployment = picture_card(slide, REPORT / "diagrams/04_deployment.png", 48, 94, 864, 372)
+    stack = text(slide, "Python 3.12 · FastAPI · SQLAlchemy 2.0 · Nuxt 4.5.2 · Vue 3.5 · TypeScript 5.9\nPostgreSQL 16 · 6 миграций · 3 контейнера Docker Compose · идемпотентный seed", 52, 474, 856, 30, size=10.5, color=GREEN, align=2)
     reveal(slide, n, "deployment", deployment)
+    reveal(slide, n, "stack", stack)
     notes(slide, n)
 
 
 def slide07():
     n = 7
     slide = new_slide(n)
-    full_ie = picture_card(slide, WORK / "diagrams/02_ie_full.png", 48, 94, 864, 386)
-    keys = text(slide, "11 сущностей · PK / FK / AK · все атрибуты и связи показаны полностью · редактируемый источник: work/presentation/diagrams/02_ie_full.svg", 52, 486, 852, 18, size=9.5, color=GRAY)
+    full_ie = picture_card(slide, WORK / "diagrams/02_ie_full.png", 48, 90, 864, 400, padding=2)
+    keys = text(slide, "11 сущностей · все атрибуты · 13 связей с именами FK · линии не пересекаются", 52, 494, 852, 14, size=9, color=GRAY)
     reveal(slide, n, "ie", full_ie)
     reveal(slide, n, "keys", keys)
     notes(slide, n)
@@ -337,8 +333,8 @@ def slide08():
 def slide09():
     n = 9
     slide = new_slide(n)
-    full_schema = picture_card(slide, WORK / "diagrams/03_db_full.png", 48, 94, 864, 386)
-    integrity = text(slide, "bookings_no_overlap: EXCLUDE по room_id и daterange только для confirmed · полуоткрытый интервал [check_in, check_out) · редактируемый источник: work/presentation/diagrams/03_db_full.svg", 52, 486, 852, 18, size=9.5, color=GRAY)
+    full_schema = picture_card(slide, WORK / "diagrams/03_db_full.png", 48, 90, 864, 400, padding=2)
+    integrity = text(slide, "bookings_no_overlap: EXCLUDE по room_id и daterange только для confirmed · [check_in, check_out)\n11 таблиц · 13 связей с именами FK · линии не пересекаются", 52, 489, 852, 20, size=8.5, color=GRAY)
     reveal(slide, n, "exclude", full_schema)
     reveal(slide, n, "dates", integrity)
     notes(slide, n)
@@ -364,12 +360,11 @@ def slide11():
     n = 11
     slide = new_slide(n)
     enums = card(slide, "StrEnum → String(10) + CHECK", "HousekeepingKind: daily, checkout\nHousekeepingSlot: morning, day, evening, dnd\nHousekeepingStatus: planned, done, skipped\n\nPydantic и API отклоняют неизвестное значение.\nPostgreSQL CHECK защищает даже прямой SQL.", 48, 104, 390, 210, size=12, title_size=14, font=MONO)
-    ie = picture_card(slide, ASSETS / "ie_housekeeping.png", 48, 338, 176, 142)
-    ie_note = text(slide, "На IE: kind / slot / status —\nобычные атрибуты без FK", 238, 376, 200, 62, size=11.5, color=GRAY)
+    ie_source = card(slide, "Исходник IE · строки 132–142, 170–171", "Код брони <<FK>> · Код номера <<FK>>\nВид уборки · Время уборки · Статус\nАтрибуты kind / slot / status — без <<FK>>\n\nbookings ||--o{ housekeeping_tasks\nrooms ||--o{ housekeeping_tasks}", 48, 334, 390, 150, fill=MINT, size=10, title_size=12, font=MONO)
     proof_text = "AST-ПРОВЕРКА ИСХОДНИКОВ\n15 StrEnum · 14 CHECK IN · 6 миграций\n11 таблиц в upgrade · 11 сущностей IE\nbookings_status_check:\n  pending, confirmed, declined, cancelled\nSELF-CHECK OK"
     proof = card(slide, "Реальный вывод model_check.txt", proof_text, 466, 104, 446, 190, fill=rgb("23382F"), title_color=rgb("B9D8C3"), body_color=WHITE, size=12, title_size=13, font=MONO)
     live = card(slide, "Живая PostgreSQL · psql", "Таблицы: hotels, rooms, users, bookings, booking_events, promos,\nservices, service_orders, housekeeping_tasks, sessions, email_tokens\n+ alembic_version. Таблиц housekeeping_kinds / booking_statuses нет.", 466, 314, 446, 150, fill=MINT, size=10.5, title_size=13, font=MONO)
-    reveal(slide, n, "enums", [enums] + ie + [ie_note])
+    reveal(slide, n, "enums", [enums, ie_source])
     reveal(slide, n, "proof", [proof, live])
     notes(slide, n)
 
@@ -391,12 +386,11 @@ def slide12():
 def slide13():
     n = 13
     slide = new_slide(n)
-    room = picture_card(slide, ASSETS / "ie_room.png", 48, 104, 210, 242)
-    task = picture_card(slide, ASSETS / "ie_housekeeping.png", 330, 104, 210, 242)
-    links = text(slide, "rooms ||--o{ housekeeping_tasks\nbookings ||--o{ housekeeping_tasks\n\nroom_id → какой номер убираем\nbooking_id → план какого проживания", 48, 368, 492, 106, size=12, color=GREEN, font=MONO)
-    current = card(slide, "В коде сейчас", "Прямой FK room_id уже есть.\nНомер по смыслу убирается и без брони.\nНо booking_id NOT NULL, задачи создаются\nтолько при переходе в confirmed.", 572, 104, 340, 150, size=12, title_size=15)
-    development = card(slide, "Предложение по развитию", "booking_id → NULL для ручной уборки\nСоздание задачи по room_id и дате\nУчёт внеброневых задач на доске\nОтдельный UNIQUE для записей с NULL", 572, 284, 340, 160, fill=rgb("F3EBDD"), title_color=GOLD, size=12, title_size=15)
-    reveal(slide, n, "housekeeping", room + task + [links])
+    full_ie = picture_card(slide, WORK / "diagrams/02_ie_full.png", 48, 96, 616, 310, padding=2)
+    links = text(slide, "rooms ||--o{ housekeeping_tasks → какой номер убираем (room_id)\nbookings ||--o{ housekeeping_tasks → план проживания (booking_id)", 48, 414, 600, 60, size=11.5, color=GREEN, font=MONO)
+    current = card(slide, "В коде сейчас", "Прямой FK room_id уже есть.\nНомер по смыслу убирается и без брони.\nНо booking_id NOT NULL: задачи создаются\nтолько при переходе в confirmed.", 680, 96, 232, 144, size=11, title_size=14)
+    development = card(slide, "Предложение по развитию", "booking_id → NULL для ручной уборки\nСоздание задачи по room_id и дате\nУчёт внеброневых задач на доске\nОтдельный UNIQUE для записей с NULL", 680, 258, 232, 216, fill=rgb("F3EBDD"), title_color=GOLD, size=11, title_size=14)
+    reveal(slide, n, "housekeeping", full_ie + [links])
     reveal(slide, n, "development", [current, development])
     notes(slide, n)
 
@@ -404,11 +398,23 @@ def slide13():
 def slide14():
     n = 14
     slide = new_slide(n)
-    usecase = picture_card(slide, ASSETS / "uc_booking_guest.png", 48, 102, 304, 376)
-    activity = picture_card(slide, ASSETS / "activity_booking_decision.png", 378, 104, 534, 264)
-    lifecycle = card(slide, "booking_lifecycle.change_status", "pending → confirmed / declined / cancelled\nЕдиная точка: событие + письмо + уборки + связанные заказы\ninclude: обязательные шаги · extend: промокод указан", 378, 380, 534, 100, fill=MINT, size=11.5, title_size=13, font=MONO)
+    usecase = picture_card(slide, REPORT / "diagrams/08b_booking_guest.png", 48, 96, 490, 390)
+    relations = card(slide, "<<include>> и <<extend>>", "include — обязательные шаги:\nвыбор · доступность · расчёт · решение\n\nextend — если промокод указан:\nприменение промокода → расчёт", 562, 104, 350, 154, size=11.5, title_size=14, font=MONO)
+    lifecycle = card(slide, "booking_lifecycle.change_status", "pending → confirmed / declined / cancelled\n\nЕдиная точка переходов:\nсобытие + письмо + уборки + заказы", 562, 282, 350, 180, fill=MINT, size=11.5, title_size=13, font=MONO)
     reveal(slide, n, "usecase", usecase)
-    reveal(slide, n, "activity", activity + [lifecycle])
+    reveal(slide, n, "relations", [relations, lifecycle])
+    notes(slide, n)
+
+
+def slide15():
+    n = 15
+    slide = new_slide(n)
+    activity = picture_card(slide, REPORT / "diagrams/08_act_booking.png", 278, 94, 404, 396)
+    lanes = card(slide, "Дорожки процесса", "Гость:\nдаты · гости · контакты\nпромокод · заявка · статус\n\nWeb-приложение:\nрасчёт · проверки · решение", 48, 104, 204, 160, size=11.5, title_size=14)
+    outcomes = card(slide, "Три результата решения", "declined — отказ\npending — ручная проверка\nconfirmed — подтверждение\n\nПри confirmed создаются\nзадачи уборки.", 48, 288, 204, 186, fill=MINT, size=11.5, title_size=13)
+    lifecycle = card(slide, "Единый change_status", "booking_lifecycle\n\nКаждый переход:\nсобытие · письмо\nуборки · заказы\n\nСхема показана\nполностью.", 708, 164, 204, 228, size=11.5, title_size=13, font=MONO)
+    reveal(slide, n, "activity", activity)
+    reveal(slide, n, "decisions", [lanes, outcomes, lifecycle])
     notes(slide, n)
 
 
@@ -431,20 +437,20 @@ def video_slide(n, key, video_name, caption):
     notes(slide, n)
 
 
-def slide15():
-    video_slide(15, "booking", "booking.mp4", "Семейный · 3 ночи · KIVANA-10")
-
-
 def slide16():
-    video_slide(16, "admin", "admin_booking.mp4", "Заявка с комментарием → подтверждение администратором")
+    video_slide(16, "booking", "booking.mp4", "Семейный · 3 ночи · KIVANA-10")
 
 
 def slide17():
-    video_slide(17, "service", "services_housekeeping.mp4", "Сырники × 2 · «Не беспокоить» · заказ и доска уборок")
+    video_slide(17, "admin", "admin_booking.mp4", "Заявка с комментарием → подтверждение администратором")
 
 
 def slide18():
-    n = 18
+    video_slide(18, "service", "services_housekeeping.mp4", "Сырники × 2 · «Не беспокоить» · заказ и доска уборок")
+
+
+def slide19():
+    n = 19
     slide = new_slide(n)
     guest = picture_card(slide, MEDIA / "booking_preview.jpg", 48, 104, 415, 210)
     admin = picture_card(slide, MEDIA / "admin_booking_preview.jpg", 497, 104, 415, 210)
@@ -455,22 +461,22 @@ def slide18():
     notes(slide, n)
 
 
-def slide19():
-    n = 19
+def slide20():
+    n = 20
     slide = new_slide(n, dark=True)
     text(slide, "ЗАКЛЮЧЕНИЕ", 52, 38, 400, 22, size=11, color=rgb("B9D8C3"), bold=True)
     results = card(slide, "Итоги курсовой работы", "Предметная область, аналоги и инструменты исследованы\n11 сущностей · 6 миграций · ограничения целостности\nОрганизационная, IE, физическая и UML-модели\nБронирование · промокоды · история · услуги · уборка\nКабинет гостя и разделы администратора реализованы", 52, 90, 580, 350, fill=rgb("294E40"), title_color=rgb("C7E3CF"), body_color=WHITE, size=15, title_size=20)
     results.TextFrame.VerticalAnchor = 3
     metrics = [
-        metric(slide, "20", "слайдов по отчёту", 662, 90, 250, 160, fill=MINT),
+        metric(slide, "21", "слайд по отчёту", 662, 90, 250, 160, fill=MINT),
         metric(slide, "3", "видео с рабочего сайта", 662, 280, 250, 160, fill=MINT),
     ]
     reveal(slide, n, "results", [results] + metrics)
     notes(slide, n)
 
 
-def slide20():
-    n = 20
+def slide21():
+    n = 21
     slide = new_slide(n, dark=True)
     rect(slide, 100, 140, 760, 260, rgb("294E40"), ACCENT)
     rect(slide, 380, 172, 200, 4, rgb("B9D8C3"), None, False)
@@ -491,7 +497,7 @@ def build():
     presentation.PageSetup.SlideHeight = H
     try:
         for builder in (slide01, slide02, slide03, slide04, slide05, slide06, slide07, slide08, slide09, slide10,
-                        slide11, slide12, slide13, slide14, slide15, slide16, slide17, slide18, slide19, slide20):
+                        slide11, slide12, slide13, slide14, slide15, slide16, slide17, slide18, slide19, slide20, slide21):
             builder()
         assert presentation.Slides.Count == len(SLIDES)
         for slide in presentation.Slides:

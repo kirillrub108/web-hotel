@@ -48,6 +48,10 @@ try:
         assert slide.SlideShowTransition.EntryEffect == 3849
         effects.append({"slide": slide.SlideIndex, "click_groups": click_groups, "animation_effects": slide.TimeLine.MainSequence.Count})
         for shape in slide.Shapes:
+            if shape.Type == 13:
+                crop = (shape.PictureFormat.CropLeft, shape.PictureFormat.CropRight,
+                        shape.PictureFormat.CropTop, shape.PictureFormat.CropBottom)
+                assert all(abs(value) < 0.01 for value in crop), (slide.SlideIndex, shape.Name, crop)
             if shape.Type == 16:
                 media_shapes += 1
                 assert shape.Left == 0 and shape.Top == 0 and shape.Width == 960 and shape.Height == 540

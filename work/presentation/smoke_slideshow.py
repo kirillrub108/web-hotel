@@ -9,7 +9,7 @@ from speech_content import SLIDES
 ROOT = Path(__file__).resolve().parents[2]
 PPTX = ROOT / "docs/defense/Презентация_Kivana_Рубец.pptx"
 OUT = ROOT / "work/presentation/slideshow_smoke.json"
-VIDEO_SLIDES = {15, 16, 17}
+VIDEO_SLIDES = {16, 17, 18}
 
 powerpoint = win32com.client.gencache.EnsureDispatch("PowerPoint.Application")
 powerpoint.Visible = -1
