@@ -32,3 +32,6 @@ work/presentation/ppt_manifest.json
 work/presentation/ppt_overflow.json
 work/presentation/slideshow_smoke.json
 work/presentation/validation_summary.json
+
+# Временные блокировки Office
+docs/defense/~$*
